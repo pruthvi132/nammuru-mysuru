@@ -184,57 +184,60 @@ export function Intro() {
       <div className="intro-tag slant">
         <span className="unslant">{HOSTED ? 'NAMMURU · EARLY ACCESS' : 'EARLY ACCESS'}</span>
       </div>
-      {invited ? (
-        <div className="intro-title intro-title--invite">
-          <div className="intro-kicker">YOU’RE INVITED</div>
-          <h1>{inviter.name.split(' ')[0].toUpperCase()} INVITED YOU</h1>
-          {inviter.role && <p className="intro-invite-role">{inviter.role}</p>}
-          <p>Walk the city of designers and builders. When you’re ready, you go live — no review.</p>
-        </div>
-      ) : (
-        <div className="intro-title">
-          <div className="intro-kicker">NAMMURU</div>
-          <h1>MYSURU</h1>
-          <p className="intro-kn" lang="kn">ನಮ್ಮೂರು ಮೈಸೂರು</p>
-          <p>Walk the palace city. Meet the people who build it.</p>
-          {!me && <p className="intro-note">You’ll arrive invisible. Move in whenever you’re ready.</p>}
-        </div>
-      )}
-      {!invited && <Moments sel={sel} setSel={setSel} ready={ready} onEnter={start} />}
-      <WhoChip />
-      <div className="intro-cta">
-        {ready ? (
-          invited ? (
-            <>
-              <button className="btn-primary slant" onClick={accept} autoFocus>
-                <span className="unslant">ACCEPT INVITE ▸</span>
-              </button>
-              <button className="intro-later" onClick={() => start()}>
-                LOOK AROUND FIRST
-              </button>
-            </>
-          ) : (
-            <button className="btn-primary slant" onClick={() => start()} autoFocus>
-              <span className="unslant">
-                {MOMENTS[sel].id === 'sunrise'
-                  ? 'WALK THE BUND ▸'
-                  : MOMENTS[sel].id === 'lights'
-                    ? 'STAND ON PALACE ROAD ▸'
-                    : me
-                      ? `ENTER ${districtInfo(homeDistrict(me.location)).title} AS ${me.name.split(' ')[0].toUpperCase()} ▸`
-                      : 'ENTER THE PALACE QUARTER ▸'}
-              </span>
-            </button>
-          )
+      {/* one column on phones (title, moments, the way in) so nothing can overlap; on desktop it dissolves */}
+      <div className="intro-stack">
+        {invited ? (
+          <div className="intro-title intro-title--invite">
+            <div className="intro-kicker">YOU’RE INVITED</div>
+            <h1>{inviter.name.split(' ')[0].toUpperCase()} INVITED YOU</h1>
+            {inviter.role && <p className="intro-invite-role">{inviter.role}</p>}
+            <p>Walk the city of designers and builders. When you’re ready, you go live — no review.</p>
+          </div>
         ) : (
-          <div className="loader slant">
-            <div className="loader-fill" style={{ width: `${pct}%` }} />
-            <span className="unslant loader-label">
-              {pct}% <LoadingLine />
-            </span>
+          <div className="intro-title">
+            <div className="intro-kicker">NAMMURU</div>
+            <h1>MYSURU</h1>
+            <p className="intro-kn" lang="kn">ನಮ್ಮೂರು ಮೈಸೂರು</p>
+            <p>Walk the palace city. Meet the people who build it.</p>
+            {!me && <p className="intro-note">You’ll arrive invisible. Move in whenever you’re ready.</p>}
           </div>
         )}
+        {!invited && <Moments sel={sel} setSel={setSel} ready={ready} onEnter={start} />}
+        <div className="intro-cta">
+          {ready ? (
+            invited ? (
+              <>
+                <button className="btn-primary slant" onClick={accept} autoFocus>
+                  <span className="unslant">ACCEPT INVITE ▸</span>
+                </button>
+                <button className="intro-later" onClick={() => start()}>
+                  LOOK AROUND FIRST
+                </button>
+              </>
+            ) : (
+              <button className="btn-primary slant" onClick={() => start()} autoFocus>
+                <span className="unslant">
+                  {MOMENTS[sel].id === 'sunrise'
+                    ? 'WALK THE BUND ▸'
+                    : MOMENTS[sel].id === 'lights'
+                      ? 'STAND ON PALACE ROAD ▸'
+                      : me
+                        ? `ENTER ${districtInfo(homeDistrict(me.location)).title} AS ${me.name.split(' ')[0].toUpperCase()} ▸`
+                        : 'ENTER THE PALACE QUARTER ▸'}
+                </span>
+              </button>
+            )
+          ) : (
+            <div className="loader slant">
+              <div className="loader-fill" style={{ width: `${pct}%` }} />
+              <span className="unslant loader-label">
+                {pct}% <LoadingLine />
+              </span>
+            </div>
+          )}
+        </div>
       </div>
+      <WhoChip />
     </div>
   )
 }

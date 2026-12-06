@@ -7309,6 +7309,7 @@ html.touch .pause-row--primary:focus-visible {
 
 .moment {
   position: relative;
+  font: inherit; /* buttons don't inherit the display face on their own */
   width: 214px;
   min-height: 168px;
   border: 0;
@@ -7534,6 +7535,133 @@ html.touch .pause-row--primary:focus-visible {
   }
   .intro:has(.moments) .intro-title h1 {
     font-size: 64px;
+  }
+}
+
+/* Phones (and short landscape screens): the title, the three moments and the way in are one column pinned to
+   the bottom of what's actually visible (svh, safe area), so in-app browsers with odd viewports can't push
+   them into each other. The three moments share the width instead of scrolling sideways. */
+.intro-stack {
+  display: contents;
+}
+
+@media (max-width: 820px), (max-height: 520px) {
+  .intro-stack {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 0 18px calc(max(env(safe-area-inset-bottom, 0px), 10px) + 16px);
+    pointer-events: none;
+  }
+  .intro-stack > * {
+    pointer-events: auto;
+  }
+  .intro-stack > .intro-title,
+  .intro:has(.moments) .intro-stack > .intro-title {
+    position: static;
+    margin-bottom: 2px;
+  }
+  .intro-stack > .intro-title p {
+    margin-top: 10px;
+    line-height: 1.35;
+  }
+  .intro-stack > .intro-title p.intro-note {
+    margin-top: 6px;
+  }
+  .intro-stack > .moments {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    overflow: visible;
+    padding: 6px 4px 0;
+  }
+  .intro-stack .moment {
+    width: auto;
+    min-height: 96px;
+  }
+  .intro-stack .moment--on {
+    min-height: 96px;
+    transform: skewX(var(--skew)) translateY(-4px);
+  }
+  .intro-stack .moment-body {
+    gap: 3px;
+    padding: 11px 8px 11px 13px;
+  }
+  .intro-stack .moment-k {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .intro-stack .moment-title {
+    font-size: 18px;
+  }
+  .intro-stack .moment-kn {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .intro-stack > .intro-cta {
+    position: static;
+  }
+  /* the column sits higher than the desktop title, so the shade climbs with it */
+  .intro-shade {
+    background: linear-gradient(
+      to top,
+      rgba(28, 31, 43, 0.94) 0%,
+      rgba(28, 31, 43, 0.78) 36%,
+      rgba(28, 31, 43, 0.3) 60%,
+      rgba(28, 31, 43, 0) 74%
+    );
+  }
+  .intro-stack > .intro-cta > .btn-primary,
+  .intro-stack > .intro-cta > .loader {
+    width: calc(100% - 6px);
+    margin-left: 3px;
+  }
+}
+
+/* landscape phones: less height than width, so a smaller title and a narrower row */
+@media (max-height: 520px) {
+  .intro-stack {
+    gap: 10px;
+    padding: 0 18px calc(max(env(safe-area-inset-bottom, 0px), 8px) + 10px)
+      calc(env(safe-area-inset-left, 0px) + 18px);
+  }
+  .intro:has(.moments) .intro-stack .intro-title h1 {
+    font-size: 46px;
+  }
+  .intro-stack .intro-title p.intro-note {
+    display: none;
+  }
+  .intro-stack > .moments {
+    max-width: 600px;
+  }
+  .intro-stack .moment,
+  .intro-stack .moment--on {
+    min-height: 80px;
+  }
+  .intro-stack > .intro-cta > .btn-primary {
+    width: auto;
+  }
+}
+
+/* the title screen focuses its button so Enter works; on a touchscreen that shouldn't draw a focus ring */
+html.touch .intro .btn-primary:focus {
+  outline: none;
+}
+
+@media (max-width: 360px) and (min-height: 521px) {
+  .intro-stack .moment-title {
+    font-size: 16px;
+  }
+  .intro-stack .moment-kn {
+    display: none;
   }
 }
 
