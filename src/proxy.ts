@@ -5,7 +5,7 @@ import { ADMIN_HOSTS, PUBLIC_HOSTS } from '@/lib/site'
 // admin.localhost:3000 locally (browsers send *.localhost to this machine)
 // (CLAUDE.md "SEO + ANALYTICS" / 5E-B):
 // - on an admin host, / is the admin page and the API works as usual; everything else goes to /.
-// - on the public sites (production and dev), /admin doesn't exist (404).
+// - on the public sites, /admin is the review queue too (see below), never indexed.
 // - previews (no admin subdomain) and localhost keep /admin too.
 // The admin page's data is guarded in the database (is_admin()), not here: this only decides addresses.
 
@@ -24,8 +24,10 @@ export function proxy(req: NextRequest) {
     return noindex(NextResponse.redirect(new URL('/', req.url)))
   }
 
+  // Nammuru Mysuru: no admin subdomain yet (a *.vercel.app address can't have one), so the review queue is
+  // at /admin on the public site too. Only admins see anything there (is_admin() in the database); search engines stay out.
   if (PUBLIC_HOSTS.includes(host) && (pathname === '/admin' || pathname.startsWith('/admin/'))) {
-    return noindex(new NextResponse('Not found', { status: 404 }))
+    return noindex(NextResponse.next())
   }
 
   return NextResponse.next()
