@@ -195,7 +195,7 @@ const FILTERS: { id: 'all' | Place['kind']; label: string }[] = [
   { id: 'college', label: 'COLLEGES' },
   { id: 'food', label: 'FOOD' },
   { id: 'street', label: 'STREET' },
-  { id: 'nature', label: 'LAKE' },
+  { id: 'nature', label: 'NATURE' },
 ]
 
 function WalkGuide() {

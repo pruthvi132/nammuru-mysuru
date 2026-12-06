@@ -2,6 +2,7 @@
 import './palace'
 import './gokulam'
 import './manasagangotri'
+import './chamundi'
 import { activateDistrict } from './active'
 
 activateDistrict('palace')

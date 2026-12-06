@@ -17,7 +17,7 @@ const BASE: Mission[] = [
 /** The hosted build has no invite codes or connect requests: say hi in chats, and talk at the katte. */
 const HOSTED_COPY: Partial<Record<MissionId, Partial<Mission>>> = {
   reach: { title: 'SAY HI', hint: 'Open a resident’s card and send them a hello.' },
-  cross: { hint: 'Take the portal to Gokulam or Manasagangotri.' },
+  cross: { hint: 'Take the portal to another part of the city.' },
   invite: { title: 'SAY NAMASKARA', hint: 'Post one line at the katte (K).' },
 }
 

@@ -128,7 +128,7 @@ export function Missions() {
                 </span>
                 {on && (
                   <span className="ms-hint">
-                    {m.id === 'cross' ? `Take the portal to ${district === 'palace' ? 'Gokulam or Manasagangotri' : 'another district'}.` : m.hint}
+                    {m.id === 'cross' ? `Take the portal to ${district === 'palace' ? 'Gokulam, Manasagangotri or Chamundi Hill' : 'another part of the city'}.` : m.hint}
                   </span>
                 )}
               </span>

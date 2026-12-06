@@ -14,6 +14,7 @@ import { ChamundiHill, StPhilomenas } from './mysuru/Skyline'
 let SEED = 77
 let palaceView = true
 let lakeView = false
+let plain: number | null = null
 
 type Far = [x: number, z: number, w: number, d: number, h: number, wall: string]
 
@@ -38,6 +39,8 @@ function farBlocks(): Far[] {
       out.push([s * 34, s * a + s * 20, 11, 11, 6.4 + Math.floor(r() * 2) * 3.2, pick()])
     }
   }
+  // from Chamundi Hill: only the plain in front of the hill
+  if (plain !== null) return out.filter(([, z]) => z > plain!)
   // keep clear of the palace grounds at the end of Palace Road
   if (lakeView) return out.filter(([, z]) => z > -6)
   return palaceView ? out.filter(([, z]) => z > MAIDAN_Z + 5.5) : out
@@ -66,6 +69,7 @@ function TreeMasses() {
     if (Math.abs(x) < 9 || Math.abs(z) < 9) continue
     if (palaceView && z < MAIDAN_Z + 4) continue
     if (lakeView && z < -8 && z > -75) continue // no trees standing in the lake
+    if (plain !== null && z < plain) continue // nor inside Chamundi Hill
     pts.push([x, z, 1.1 + r() * 0.6, 200 + i])
   }
   return (
@@ -81,17 +85,26 @@ function TreeMasses() {
  * Distant Mysuru. `seed` varies the far blocks; `palace` puts Amba Vilas and its fort wall at the end of
  * the street (Palace Quarter only). Chamundi Hill is on every horizon; St Philomena's spires where asked.
  */
-export function Background({ seed = 77, palace = false, church = true, hill, lake = false }: { seed?: number; palace?: boolean; church?: boolean; hill?: [number, number]; lake?: boolean } = {}) {
+export function Background({
+  seed = 77,
+  palace = false,
+  church = true,
+  hill,
+  lake = false,
+  noHill = false,
+  plainFrom,
+}: { seed?: number; palace?: boolean; church?: boolean; hill?: [number, number]; lake?: boolean; noHill?: boolean; plainFrom?: number } = {}) {
   SEED = seed
   palaceView = palace
   lakeView = lake
+  plain = plainFrom ?? null
   return (
     <>
       {palace && <Palace />}
       {farBlocks().map((b, i) => (
         <FarBlock key={i} b={b} />
       ))}
-      <ChamundiHill at={hill} />
+      {!noHill && <ChamundiHill at={hill} />}
       {church && <StPhilomenas />}
       <TreeMasses />
     </>

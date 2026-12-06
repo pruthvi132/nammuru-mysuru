@@ -21,7 +21,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'gokulam', name: 'Gokulam', title: 'GOKULAM', kn: 'ಗೋಕುಲಂ', identity: 'Café · Yoga · Indie builder district', accent: '#1F8A70', built: true },
   { id: 'vijayanagar', name: 'Vijayanagar', title: 'VIJAYANAGAR', kn: 'ವಿಜಯನಗರ', identity: 'New Mysuru · Startup district', accent: C.BMTC_BLUE, built: false },
   { id: 'manasagangotri', name: 'Manasagangotri', title: 'MANASAGANGOTRI', kn: 'ಮಾನಸಗಂಗೋತ್ರಿ', identity: 'Campus · Lake · Students district', accent: '#3E5C8A', built: true },
-  { id: 'chamundi', name: 'Chamundi Hill', title: 'CHAMUNDI HILL', kn: 'ಚಾಮುಂಡಿ ಬೆಟ್ಟ', identity: '1,000 steps up', accent: C.TERRACOTTA, built: false },
+  { id: 'chamundi', name: 'Chamundi Hill', title: 'CHAMUNDI HILL', kn: 'ಚಾಮುಂಡಿ ಬೆಟ್ಟ', identity: 'Temple · Nandi · 1,000 steps', accent: C.TERRACOTTA, built: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!

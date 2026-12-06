@@ -137,8 +137,8 @@ export function Player() {
       if (!first) {
         look.yaw = p.face + Math.PI
         look.pitch = 0.18
-        s.camPos.set(p.x - Math.sin(p.face) * 4.2, 2.2, p.z - Math.cos(p.face) * 4.2)
-        s.lookAt.set(p.x, 1.5, p.z)
+        s.camPos.set(p.x - Math.sin(p.face) * 4.2, s.pos.y + 2.2, p.z - Math.cos(p.face) * 4.2)
+        s.lookAt.set(p.x, s.pos.y + 1.5, p.z)
       }
       route.path = []
       s.district = game.district
@@ -152,8 +152,8 @@ export function Player() {
       s.facing = face
       look.yaw = j.yaw
       look.pitch = j.pitch
-      s.camPos.set(j.x - Math.sin(face) * 4.2, 2.2, j.z - Math.cos(face) * 4.2)
-      s.lookAt.set(j.x, 1.5, j.z)
+      s.camPos.set(j.x - Math.sin(face) * 4.2, s.pos.y + 2.2, j.z - Math.cos(face) * 4.2)
+      s.lookAt.set(j.x, s.pos.y + 1.5, j.z)
       route.path = []
       jump.to = null
     }
@@ -335,6 +335,8 @@ export function Player() {
       const dist = Math.max(0.9, Math.min(want, hit - 0.35))
       v.goal.copy(v.head).addScaledVector(v.dir, dist)
       v.goal.y = Math.max(v.goal.y, s.pos.y + 0.4)
+      // on a hill, never let the camera sink into the slope behind you
+      v.goal.y = Math.max(v.goal.y, active.def.ground(v.goal.x, v.goal.z) + 0.9)
       s.camPos.lerp(v.goal, 1 - Math.exp(-rate * dt))
       s.lookAt.lerp(v.head, 1 - Math.exp(-Math.max(rate, 6) * 1.4 * dt))
       camera.fov = damp(camera.fov, running && speed > 4 ? 60 : 56, 4, dt)
