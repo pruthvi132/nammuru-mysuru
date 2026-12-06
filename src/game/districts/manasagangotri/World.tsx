@@ -14,7 +14,7 @@ import { College } from '../../world/mysuru/College'
 import { StaticMerge } from '../../world/StaticMerge'
 import { Portal } from '../../world/Portal'
 import { KerbLines } from '../gokulam/World'
-import { BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
+import { mgColliders, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
 
 const EXT = 120
 const KOTA = '#CFC6B4'
@@ -211,7 +211,7 @@ export function ManasagangotriWorld() {
           <College key={c.id} {...c} />
         ))}
         {MG_TREES.map((t) =>
-          t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} />,
+          t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} room={mgColliders} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} room={mgColliders} />,
         )}
         <PostSign
           p={[-6, BASE, -7.6]}

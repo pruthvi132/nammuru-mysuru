@@ -11,5 +11,6 @@ export const jump: { to: Jump | null } = { to: null }
 export const yawTo = (x: number, z: number, tx: number, tz: number) => Math.atan2(-(tx - x), -(tz - z))
 
 export function requestJump(district: DistrictId, x: number, z: number, tx: number, tz: number, pitch = 0.16) {
-  jump.to = { district, x, z, yaw: yawTo(x, z, tx, tz), pitch }
+  // the same range the look controls allow; steeper and the follow camera ends up in the ground or a wall
+  jump.to = { district, x, z, yaw: yawTo(x, z, tx, tz), pitch: Math.min(0.8, Math.max(-0.2, pitch)) }
 }

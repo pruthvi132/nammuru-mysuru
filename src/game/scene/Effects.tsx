@@ -1,11 +1,12 @@
 'use client'
 
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
-import { ToneMappingMode } from 'postprocessing'
+import { EffectPass, ToneMappingMode } from 'postprocessing'
+import { useThree } from '@react-three/fiber'
 import { C } from '@/lib/palette'
 import { useMemo } from 'react'
 import { flag, isTouch, profile, showQualityDebug, useDebugToggles, useQuality } from '../device'
-import { Grade } from './grade'
+import { Grade, Sanitize } from './grade'
 
 // design.md §7.2 — AO grounds everything; bloom only catches true light
 // sources (high threshold); ACES; a light warm grade and vignette.
@@ -15,11 +16,15 @@ export function Effects() {
   const t = useDebugToggles()
   const dbg = showQualityDebug
   const grade = useMemo(() => new Grade(), [])
+  const camera = useThree((s) => s.camera)
+  // its own pass (not merged with the bloom's), so the bloom reads the cleaned frame
+  const sanitize = useMemo(() => new EffectPass(camera, new Sanitize()), [camera])
   if (post === 'off') return null
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
       {/* AO grounds the whole look; only the lowest adaptive step drops it */}
       {ao ? <N8AO aoRadius={2.2} intensity={2.4} distanceFalloff={1.2} color={C.SHADOW_TINT} quality={ao} halfRes /> : <></>}
+      <primitive object={sanitize} />
       {post === 'nobloom' || (dbg && !t.bloom) ? <></> : <Bloom luminanceThreshold={2.6} luminanceSmoothing={0.2} intensity={0.45} mipmapBlur />}
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <primitive object={grade} />

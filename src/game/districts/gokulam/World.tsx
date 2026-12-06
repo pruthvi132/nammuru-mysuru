@@ -19,6 +19,7 @@ import { College } from '../../world/mysuru/College'
 import { StaticMerge } from '../../world/StaticMerge'
 import { Portal } from '../../world/Portal'
 import {
+  gokulamColliders,
   BREW_LAB,
   BUNGALOWS,
   GOKULAM_COLLEGES,
@@ -459,7 +460,7 @@ export function GokulamWorld() {
           <College key={c.id} {...c} />
         ))}
         {GOKULAM_TREES.map((t) =>
-          t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} />,
+          t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} />,
         )}
         <YogaMats />
         <Scooter x={-31} z={-9.8} rot={Math.PI / 2} color={C.WALL_POWDER} />

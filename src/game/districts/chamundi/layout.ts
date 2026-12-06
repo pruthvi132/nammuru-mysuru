@@ -67,7 +67,8 @@ export function terrainHeight(x: number, z: number) {
   }
   if (onStair(x, z) || onTerrace(x, z)) return walk
   // the summit plateau, then the far side of the hill falling away
-  let h = z <= TOP_Z ? RISE + Math.max(0, (-z - 52) * -0.15) : RISE * hillT(z)
+  // (past z = −52 the far side drops away; before it the drawn plateau sits exactly on the paved summit)
+  let h = z <= TOP_Z ? RISE - Math.max(0, -z - 52) * 0.15 : RISE * hillT(z)
   // the ridge runs east–west and tapers past the play area
   if (ax > 40) h *= Math.max(0.35, 1 - (ax - 40) / 140)
   // rock and scrub: rough everywhere off the paths

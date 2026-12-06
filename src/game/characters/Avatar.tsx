@@ -41,10 +41,12 @@ const STRIDE: Record<Rig, { walk: number; run: number }> = {
 function glassMaterial() {
   const m = new THREE.MeshPhysicalMaterial({
     color: '#DCEBFA',
-    roughness: 0.06,
+    // not mirror-smooth: a sun glint off a 0.06 surface is brighter than a half-float buffer can hold,
+    // and that one Inf pixel, spread by the bloom, blacked out the whole screen on Safari
+    roughness: 0.2,
     metalness: 0,
     clearcoat: 1,
-    clearcoatRoughness: 0.05,
+    clearcoatRoughness: 0.18,
     envMapIntensity: 2.2,
     transparent: true,
     opacity: 0.12,
@@ -57,6 +59,7 @@ function glassMaterial() {
         float fres = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), 2.4);
         gl_FragColor.rgb += vec3(0.78, 0.9, 1.0) * fres * 0.95;
         gl_FragColor.a = clamp(diffuseColor.a + fres * 0.8, 0.0, 1.0);
+        gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(16.0));
       }`,
     )
   }

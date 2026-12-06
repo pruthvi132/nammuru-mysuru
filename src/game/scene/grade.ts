@@ -37,3 +37,24 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
     )
   }
 }
+
+/**
+ * Keeps the rendered frame finite before the bloom reads it. A single Inf or NaN pixel (a specular glint
+ * past half-float range, a 0/0 in some shader) is spread across the screen by the bloom's blur, and
+ * Safari then shows a black frame. Runs as its own pass so the bloom sees the cleaned image.
+ */
+export class Sanitize extends Effect {
+  constructor() {
+    super(
+      'Sanitize',
+      `
+void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+  vec3 c = inputColor.rgb;
+  if (any(isnan(c)) || any(isinf(c))) c = vec3(0.0);
+  float a = inputColor.a;
+  if (isnan(a) || isinf(a)) a = 1.0;
+  outputColor = vec4(clamp(c, 0.0, 64.0), clamp(a, 0.0, 1.0));
+}`,
+    )
+  }
+}

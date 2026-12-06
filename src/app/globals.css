@@ -7651,6 +7651,37 @@ html.touch .pause-row--primary:focus-visible {
   }
 }
 
+/* Phones in the city: the bottom edge holds, from the bottom up, the invisible bar (when you're a guest),
+   the dock, then the story card. A prompt (the portal's TRAVEL, a person's SAY HI) takes the dock's place
+   while it's up, so nothing is ever drawn over something you might tap. */
+@media (max-width: 820px), (max-height: 520px) {
+  body:has(.ghostbar) .nm-dock {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
+  }
+  body:has(.prompt) .nm-dock {
+    opacity: 0;
+    pointer-events: none;
+  }
+  body:has(.ghostbar) .prompt {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+  }
+  body:has(.ghostbar) .nm-story-card {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 134px);
+  }
+  body:has(.ghostbar):has(.prompt) .nm-story-card {
+    display: none;
+  }
+  /* the top-right column is narrow next to the place name: a smaller lights pill, and toasts below it */
+  .hud-lights {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+  }
+  .toast {
+    top: calc(env(safe-area-inset-top, 0px) + 112px);
+  }
+}
+
 /* the title screen focuses its button so Enter works; on a touchscreen that shouldn't draw a focus ring */
 html.touch .intro .btn-primary:focus {
   outline: none;
@@ -8156,6 +8187,57 @@ body:has(.nm-dock) .hud-hint {
 }
 
 /* --- story card at a landmark -------------------------------------------------------------------- */
+
+/* links on a card: the real place on a map, more to read, the temple's own booking */
+.nm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.nm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 10px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--cream);
+  text-decoration: none;
+  box-shadow: 0 3px 0 rgba(12, 14, 22, 0.5);
+  pointer-events: auto;
+  cursor: var(--cur-link);
+}
+
+.nm-link--map {
+  background: var(--saffron);
+}
+
+.nm-link--book {
+  background: #8e2a3a;
+  color: #fff1d6;
+}
+
+.nm-link:hover {
+  transform: translateY(-1px);
+}
+
+.nm-link .keycap {
+  font-size: 10px;
+  padding: 1px 5px;
+}
+
+.nm-story-card.nm-story-card--held {
+  animation: none;
+  opacity: 1;
+}
+
 
 .nm-story-card {
   position: fixed;

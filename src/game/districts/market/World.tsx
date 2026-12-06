@@ -16,6 +16,7 @@ import { Portal } from '../../world/Portal'
 import { Scooter } from '../../world/Props'
 import { KerbLines } from '../gokulam/World'
 import {
+  mkColliders,
   CART,
   EATERIES,
   GATE,
@@ -741,7 +742,7 @@ export function MarketWorld() {
           <LampPost key={`${x},${z}`} x={x} z={z} />
         ))}
         {MK_TREES.map((t) =>
-          t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} />,
+          t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} room={mkColliders} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} room={mkColliders} />,
         )}
         <PostSign p={[-30.5, BASE, 7.4]} rot={Math.PI} spec={{ title: 'SAYYAJI RAO ROAD', kn: 'ಸಯ್ಯಾಜಿ ರಾವ್ ರಸ್ತೆ', sub: 'DEVARAJA MOHALLA, MYSURU', bg: '#2F6B4F', fg: '#FFF6E5' }} />
         <Background seed={233} hill={[150, 260]} />

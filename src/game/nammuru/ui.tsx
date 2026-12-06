@@ -9,7 +9,8 @@ import { districtInfo, DISTRICTS, homeDistrict, type DistrictId } from '../distr
 import { isTyping, requestLook } from '../player/input'
 import { requestJump } from '../player/jump'
 import { useClock } from '../scene/time'
-import { KIND_LABEL, PLACES, placeByLabel, type Place } from './places'
+import { isTouch } from '../device'
+import { KIND_LABEL, PLACES, placeByLabel, placeLinks, type Place } from './places'
 import {
   BACKEND,
   markSeen,
@@ -227,7 +228,7 @@ function WalkGuide() {
   const district = useGame((s) => s.district)
   useClock((s) => s.hour)
   const lights = untilLights()
-  const list = PLACES.filter((p) => f === 'all' || p.kind === f)
+  const list = PLACES.filter((p) => !p.quiet && (f === 'all' || p.kind === f))
   const groups = DISTRICTS.filter((d) => d.built)
     .map((d) => ({ d, items: list.filter((p) => p.district === d.id) }))
     .filter((g) => g.items.length)
@@ -264,6 +265,7 @@ function WalkGuide() {
                     </p>
                   )}
                   <p className="nm-story">{p.story}</p>
+                  <PlaceLinks p={p} />
                 </div>
                 <button className="btn-primary slant nm-go" onClick={() => goTo(p)}>
                   <span className="unslant">{p.district === district ? 'GO ▸' : 'TRAVEL ▸'}</span>
@@ -279,6 +281,21 @@ function WalkGuide() {
 
 // --- story card at landmarks ----------------------------------------------------------------------
 
+/** The real place on a map, more to read, anything to book: opens in a new tab (the Maps app on a phone). */
+function PlaceLinks({ p, keyHint }: { p: Place; keyHint?: boolean }) {
+  const links = placeLinks(p)
+  if (!links.length) return null
+  return (
+    <div className="nm-links">
+      {links.map((l) => (
+        <a key={l.kind} className={`nm-link nm-link--${l.kind}`} href={l.url} target="_blank" rel="noopener noreferrer">
+          {l.label} ↗{keyHint && l.kind === 'map' && <span className="keycap">O</span>}
+        </a>
+      ))}
+    </div>
+  )
+}
+
 export function StoryCard() {
   const phase = useGame((s) => s.phase)
   const landmark = useGame((s) => s.landmark)
@@ -287,16 +304,38 @@ export function StoryCard() {
   const panel = useNammuru((s) => s.panel)
   const told = useNammuru((s) => s.told)
   const [shown, setShown] = useState<Place | null>(null)
+  const [held, setHeld] = useState(false)
 
-  // one story at a time, for 9 s
+  // one story at a time: 9 s, or 15 s when it has a map or more to read (time to reach for the link)
   const hide = useRef(0)
   const toldAt = useRef(0)
+  const lasts = (p: Place) => (placeLinks(p).length ? 15000 : 9000)
   const show = (p: Place) => {
     setShown(p)
+    setHeld(false)
     clearTimeout(hide.current)
-    hide.current = window.setTimeout(() => setShown(null), 9000)
+    hide.current = window.setTimeout(() => setShown(null), lasts(p))
   }
   useEffect(() => () => clearTimeout(hide.current), [])
+  // a finger or pointer on the links keeps the card; letting go gives it a few more seconds
+  const hold = () => {
+    clearTimeout(hide.current)
+    setHeld(true)
+  }
+  const release = () => {
+    clearTimeout(hide.current)
+    hide.current = window.setTimeout(() => setShown(null), 3500)
+  }
+  // O opens the map for the card you're reading (with the mouse captured, the link can't be clicked)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code !== 'KeyO' || e.repeat || !shown || (e.target instanceof HTMLElement && e.target.closest('input, textarea'))) return
+      const map = placeLinks(shown).find((l) => l.kind === 'map')
+      if (map) window.open(map.url, '_blank', 'noopener')
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [shown])
 
   // a jump from the guide tells its place's story when you land (wherever the landmark radius ends)
   useEffect(() => {
@@ -318,7 +357,11 @@ export function StoryCard() {
 
   if (phase !== 'play' || !shown || busy || panel) return null
   return (
-    <div className="nm-story-card" key={shown.id}>
+    <div
+      className={`nm-story-card${held ? ' nm-story-card--held' : ''}`}
+      key={shown.id}
+      style={{ animationDuration: `${lasts(shown)}ms` }}
+    >
       <span className={`nm-kind nm-kind--${shown.kind}`}>{KIND_LABEL[shown.kind]}</span>
       <h4 className="nm-story-title">{shown.name ?? shown.label}</h4>
       {shown.kn && (
@@ -327,6 +370,9 @@ export function StoryCard() {
         </p>
       )}
       <p className="nm-story">{shown.story}</p>
+      <div onPointerEnter={hold} onPointerDown={hold} onPointerLeave={release}>
+        <PlaceLinks p={shown} keyHint={!isTouch} />
+      </div>
     </div>
   )
 }

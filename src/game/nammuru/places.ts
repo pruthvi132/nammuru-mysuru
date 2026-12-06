@@ -1,6 +1,10 @@
 import type { DistrictId } from '../districts/registry'
 import { FOOT_Z, GOPURAM, MAHISHASURA, NANDI, STAIR, TOP_Z, VIEW } from '../districts/chamundi/layout'
-import { CART, GATE, GURU, MARKET_FRONT, SHOP_FRONT, STALLS, eatery } from '../districts/market/layout'
+import { CART, GATE, GURU, MARKET_FRONT, MK_PORTAL, SHOP_FRONT, STALLS, eatery } from '../districts/market/layout'
+import { PALACE_PORTAL } from '../districts/palace'
+import { GOKULAM_PORTAL } from '../districts/gokulam/layout'
+import { GATE_Z, MG_PORTAL } from '../districts/manasagangotri/layout'
+import { CH_PORTAL } from '../districts/chamundi/layout'
 
 // THE WALK GUIDE (Nammuru): places worth stopping at, one true line each, and where to stand to see them.
 // Stories are checked facts about the real places; the cafés and studios in the game are made up and say so.
@@ -20,6 +24,25 @@ export type Place = {
   stand: [number, number]
   look: [number, number]
   pitch?: number
+  /** the real place, as you'd type it into Google Maps (made-up places have none) */
+  map?: string
+  /** a Wikipedia title to read more */
+  wiki?: string
+  /** anything to book there (the temple's own e-services, say) */
+  book?: { label: string; url: string }
+  /** tells its story on the street but isn't listed in the guide (the portals) */
+  quiet?: boolean
+}
+
+export type PlaceLink = { kind: 'map' | 'more' | 'book'; label: string; url: string }
+
+/** What a card can open: the real place on a map, more to read, anything to book. */
+export function placeLinks(p: Place): PlaceLink[] {
+  const out: PlaceLink[] = []
+  if (p.map) out.push({ kind: 'map', label: 'OPEN IN MAPS', url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.map)}` })
+  if (p.wiki) out.push({ kind: 'more', label: 'READ MORE', url: `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(p.wiki)}&go=Go` })
+  if (p.book) out.push({ kind: 'book', label: p.book.label, url: p.book.url })
+  return out
 }
 
 export const PLACES: Place[] = [
@@ -276,9 +299,9 @@ PLACES.push(
     kn: 'ಚಾಮುಂಡೇಶ್ವರಿ ದೇವಸ್ಥಾನ',
     kind: 'heritage',
     story: 'The Wadiyars’ family goddess. Krishnaraja Wadiyar III rebuilt the seven-tier gopuram, about 40 metres tall, in the 1820s.',
-    stand: [-3, TOP_Z - 2.6],
+    stand: [0, TOP_Z + 5],
     look: [GOPURAM.x, GOPURAM.z],
-    pitch: -0.48,
+    pitch: -0.2,
   },
   {
     id: 'mahishasura',
@@ -288,9 +311,9 @@ PLACES.push(
     kn: 'ಮಹಿಷಾಸುರ',
     kind: 'heritage',
     story: 'Sword in one hand, cobra in the other. The story says the goddess defeated him on this hill, and Mysuru’s name goes back to his.',
-    stand: [MAHISHASURA.x + 6.2, TOP_Z - 1.6],
+    stand: [MAHISHASURA.x + 12, MAHISHASURA.z + 5],
     look: [MAHISHASURA.x, MAHISHASURA.z],
-    pitch: -0.42,
+    pitch: -0.2,
   },
   {
     id: 'view',
@@ -428,6 +451,234 @@ PLACES.push(
     pitch: 0.16,
   },
 )
+
+// --- the rest of what you can walk up to -------------------------------------------------------------
+// Real streets and buildings say so; the cafés, flats and studios drawn for the game say they're made up.
+PLACES.push(
+  {
+    id: 'sayyajirao',
+    name: 'Sayyaji Rao Road',
+    district: 'palace',
+    label: 'SAYYAJI RAO CIRCLE',
+    kn: 'ಸಯ್ಯಾಜಿ ರಾವ್ ರಸ್ತೆ',
+    kind: 'street',
+    story: 'The old town’s main street is named for Sayajirao Gaekwad III of Baroda, a friend of Mysuru’s Maharaja, after his visit in 1893. Baroda has a Chamaraja Road in return.',
+    stand: [0, 7],
+    look: [0, -30],
+    map: 'Sayyaji Rao Road, Mysuru',
+    wiki: 'Sayajirao Road',
+  },
+  {
+    id: 'townhall',
+    name: 'Town Hall gardens',
+    district: 'palace',
+    label: 'TOWN HALL GARDENS',
+    kn: 'ಟೌನ್ ಹಾಲ್',
+    kind: 'heritage',
+    story: 'Named for the real Town Hall opposite the clock tower: the Rangacharlu Memorial Hall, begun in 1884 in memory of Dewan C. V. Rangacharlu. The garden here is drawn for the game.',
+    stand: [7, 7],
+    look: [20, 20],
+    map: 'Rangacharlu Memorial Hall, Mysuru',
+    wiki: 'C V Rangacharlu Memorial Hall',
+  },
+  {
+    id: 'busstop',
+    name: 'City bus stop',
+    district: 'palace',
+    label: 'CITY BUS STOP',
+    kn: 'ಬಸ್ ನಿಲ್ದಾಣ',
+    kind: 'street',
+    story: 'KSRTC’s city buses run the old town. The city bus stand is a few minutes’ walk from the palace and the Town Hall.',
+    stand: [24, 2.5],
+    look: [24, 8],
+    map: 'Mysore City Bus Stand',
+  },
+  {
+    id: 'aramane',
+    name: 'Aramane Tiffin Room',
+    district: 'palace',
+    label: 'ARAMANE TIFFIN ROOM',
+    kn: 'ಅರಮನೆ ಟಿಫಿನ್ ರೂಂ',
+    kind: 'food',
+    story: 'Masala dose, kesari bath and filter coffee from early morning. Aramane means palace; this tiffin room is made up, but the old town is full of ones like it.',
+    stand: [14.5, -3],
+    look: [14.5, -11],
+  },
+  {
+    id: 'chandana',
+    name: 'Chandana Labs',
+    district: 'palace',
+    label: 'CHANDANA LABS',
+    kn: 'ಚಂದನ ಲ್ಯಾಬ್ಸ್',
+    kind: 'street',
+    story: 'A startup in an old two-storey house, the way plenty of Mysuru teams begin. Chandana means sandalwood; the company is made up.',
+    stand: [-15, 4.5],
+    look: [-15, 12],
+  },
+  {
+    id: 'flowerstall',
+    name: 'Flower and kumkum stall',
+    district: 'palace',
+    label: 'FLOWER & KUMKUM STALL',
+    kn: 'ಹೂವು ಕುಂಕುಮ',
+    kind: 'street',
+    story: 'Marigold, jasmine and kumkum for the morning pooja. The biggest heaps in town are at Devaraja Market.',
+    stand: [-34, -3],
+    look: [-34, -8],
+    map: 'Devaraja Market, Mysuru',
+  },
+  {
+    id: 'residency',
+    name: 'Chamundi Residency',
+    district: 'palace',
+    label: 'CHAMUNDI RESIDENCY',
+    kn: 'ಚಾಮುಂಡಿ ರೆಸಿಡೆನ್ಸಿ',
+    kind: 'street',
+    story: 'Flats above shops, washing on the balconies, a water tank on every roof. The building is made up; the street isn’t.',
+    stand: [-16, -4],
+    look: [-16, -12],
+  },
+  {
+    id: 'banyan',
+    name: 'Banyan Brew',
+    district: 'gokulam',
+    label: 'BANYAN BREW',
+    kn: 'ಬನಿಯನ್ ಬ್ರೂ',
+    kind: 'food',
+    story: 'Coffee on a terrace for the yoga crowd. Banyan Brew is made up; Gokulam’s real cafés are on the same few streets.',
+    stand: [-34, 5],
+    look: [-34, 12],
+  },
+  {
+    id: 'gokulampark',
+    name: 'Gokulam park',
+    district: 'gokulam',
+    label: 'GOKULAM PARK',
+    kn: 'ಗೋಕುಲಂ ಉದ್ಯಾನ',
+    kind: 'nature',
+    story: 'Neighbourhood parks fill up at walking hours, early and after five. This one is drawn for the game.',
+    stand: [20, 15],
+    look: [27.5, 24],
+  },
+  {
+    id: 'annapoorna',
+    name: 'Hotel Annapoorna',
+    district: 'gokulam',
+    label: 'HOTEL ANNAPOORNA',
+    kn: 'ಹೋಟೆಲ್ ಅನ್ನಪೂರ್ಣ',
+    kind: 'food',
+    story: 'Meals, ragi mudde and filter coffee. The hotel is made up; ragi mudde, a ball of finger millet eaten with saaru, is the real thing.',
+    stand: [20, -4.5],
+    look: [20, -12],
+  },
+  {
+    id: 'fourthcross',
+    name: '4th Cross, Gokulam',
+    district: 'gokulam',
+    label: '4TH CROSS',
+    kn: '4ನೇ ಕ್ರಾಸ್',
+    kind: 'street',
+    story: 'Gokulam’s quiet cross streets are lined with homestays for the yoga students who come for months at a time.',
+    stand: [0, -14],
+    look: [0, -34],
+    map: 'Gokulam, Mysuru',
+  },
+  {
+    id: 'mggate',
+    name: 'Manasagangotri',
+    district: 'manasagangotri',
+    label: 'MANASAGANGOTRI GATE',
+    kn: 'ಮಾನಸಗಂಗೋತ್ರಿ',
+    kind: 'college',
+    story: 'The University of Mysore’s main campus. The poet Kuvempu gave it the name; he was the university’s vice-chancellor from 1956 to 1960.',
+    stand: [0, GATE_Z - 6],
+    look: [0, GATE_Z],
+    pitch: 0.05,
+    map: 'Manasagangotri, Mysuru',
+    wiki: 'Manasagangotri',
+  },
+  {
+    id: 'foot',
+    name: 'Foot of the hill',
+    district: 'chamundi',
+    label: 'FOOT OF THE HILL',
+    kn: 'ಬೆಟ್ಟದ ತಪ್ಪಲು',
+    kind: 'street',
+    story: 'Flower and pooja stalls where the steps begin. Set off early to beat the heat.',
+    stand: [0, FOOT_Z + 8],
+    look: [0, FOOT_Z - 10],
+    map: 'Chamundi Hill steps, Mysuru',
+  },
+  {
+    id: 'kumkum',
+    name: 'Kumkum and turmeric',
+    district: 'market',
+    label: 'KUMKUM CONES',
+    kn: 'ಕುಂಕುಮ ಅರಿಶಿನ',
+    kind: 'street',
+    story: 'Kumkum and turmeric heaped into cones, for temples and for home. Sold by the scoop.',
+    stand: [stall('kumkum'), MARKET_FRONT + 5.4],
+    look: [stall('kumkum'), MARKET_FRONT],
+    map: 'Devaraja Market, Mysuru',
+  },
+)
+
+// every district's portal tells you what it is, but the guide doesn't list five of them
+for (const [district, pose] of [
+  ['palace', PALACE_PORTAL],
+  ['gokulam', GOKULAM_PORTAL],
+  ['manasagangotri', MG_PORTAL],
+  ['chamundi', CH_PORTAL],
+  ['market', MK_PORTAL],
+] as const) {
+  PLACES.push({
+    id: `portal-${district}`,
+    name: 'The portal',
+    district,
+    label: 'PORTAL PLAZA',
+    kn: 'ಪ್ರಯಾಣ',
+    kind: 'street',
+    story: 'Walk into the ring and pick where to go: the palace, Gokulam, the lake, the hill or the market. In the game they’re a step apart.',
+    stand: [pose.x, pose.z - 6.5],
+    look: [pose.x, pose.z],
+    quiet: true,
+  })
+}
+
+// the real places on a map, and more to read where there is more
+const DARSHAN = 'https://itms.kar.nic.in/hrcehome/eservices_search.php?activity=eservices&catcode=21&group_id=0&tid=58'
+const LINKS: Record<string, Pick<Place, 'map' | 'wiki' | 'book'>> = {
+  palace: { map: 'Mysore Palace', wiki: 'Mysore Palace' },
+  clock: { map: 'Dodda Gadiyara, Mysuru', wiki: 'Dodda Gadiyara' },
+  elephant: { wiki: 'Mysore Dasara' },
+  mysorepak: { map: 'Sayyaji Rao Road, Mysuru', wiki: 'Mysore pak' },
+  maharajas: { map: "Maharaja's College, Mysuru", wiki: "Maharaja's College, Mysore" },
+  mmc: { map: 'Mysore Medical College and Research Institute', wiki: 'Mysore Medical College and Research Institute' },
+  maharanis: { map: "Maharani's College, Mysuru" },
+  cava: { map: 'Chamarajendra Academy of Visual Arts, Mysuru', wiki: 'Chamarajendra Academy of Visual Arts' },
+  vvce: { map: 'Vidyavardhaka College of Engineering, Mysuru', wiki: 'Vidyavardhaka College of Engineering' },
+  nie: { map: 'The National Institute of Engineering, Mysuru', wiki: 'National Institute of Engineering, Mysore' },
+  kere: { map: 'Kukkarahalli Lake, Mysuru', wiki: 'Kukkarahalli Lake' },
+  crawford: { map: 'Crawford Hall, Mysuru', wiki: 'University of Mysore' },
+  sjce: { map: 'JSS Science and Technology University, Mysuru', wiki: 'JSS Science and Technology University' },
+  aiish: { map: 'All India Institute of Speech and Hearing, Mysuru', wiki: 'All India Institute of Speech and Hearing' },
+  steps: { map: 'Chamundi Hill steps, Mysuru', wiki: 'Chamundi Hills' },
+  nandi: { map: 'Nandi statue, Chamundi Hill, Mysuru', wiki: 'Chamundi Hills' },
+  temple: { map: 'Sri Chamundeshwari Temple, Chamundi Hill, Mysuru', wiki: 'Chamundeshwari Temple', book: { label: 'TICKETS & SEVAS', url: DARSHAN } },
+  mahishasura: { map: 'Mahishasura statue, Chamundi Hill, Mysuru', wiki: 'Mahishasura' },
+  view: { map: 'Chamundi Hill, Mysuru', wiki: 'Chamundi Hills' },
+  devaraja: { map: 'Devaraja Market, Mysuru', wiki: 'Devaraja Market' },
+  guru: { map: 'Guru Sweet Mart, Sayyaji Rao Road, Mysuru', wiki: 'Mysore pak' },
+  mallige: { map: 'Devaraja Market, Mysuru', wiki: 'Mysore Mallige' },
+  betel: { map: 'Devaraja Market, Mysuru', wiki: 'Mysore betel leaf' },
+  rasabale: { map: 'Devaraja Market, Mysuru', wiki: 'Nanjanagud banana' },
+  mylari: { map: 'Original Vinayaka Mylari, Nazarbad, Mysuru' },
+  hanumanthu: { map: 'Hotel Hanumanthu, Mandi Mohalla, Mysuru' },
+  rrr: { map: 'Hotel RRR, Gandhi Square, Mysuru' },
+  gtr: { map: 'Gayathri Tiffin Room, Chamundipuram, Mysuru' },
+  churumuri: { wiki: 'Churumuri' },
+}
+for (const p of PLACES) Object.assign(p, LINKS[p.id] ?? {})
 
 export const KIND_LABEL: Record<Place['kind'], string> = {
   heritage: 'HERITAGE',
