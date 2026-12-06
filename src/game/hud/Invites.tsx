@@ -33,7 +33,7 @@ async function hand(s: Slot) {
     try {
       await navigator.share({
         title: 'Nammuru Mysuru',
-        text: 'You’re invited to the city of designers and builders.',
+        text: 'You’re invited to Nammuru Mysuru, a walkable Mysuru where the people building things here meet. Make your card and you’re in.',
         url,
       })
       return sent()

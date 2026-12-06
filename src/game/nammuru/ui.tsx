@@ -107,7 +107,7 @@ export function NammuruDock() {
   const unread = WEB ? trayUnread : hostedUnread
   const here = useNammuru((s) => s.here)
   const residents = useNammuru((s) => s.residents)
-  const busy = useGame((s) => !!s.openId || s.searchOpen || s.paused || s.portalOpen || !!s.travel)
+  const busy = useGame((s) => !!s.openId || s.searchOpen || s.paused || s.portalOpen || !!s.travel || s.profileOpen || s.statusOpen || s.invitesOpen || s.connectOpen)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
