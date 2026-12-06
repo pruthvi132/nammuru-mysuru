@@ -130,7 +130,7 @@ begin
   return jsonb_build_object(
     'state', 'ok',
     'inviter_name', coalesce(who.name, 'The founders'),
-    'inviter_role', coalesce(who.role, 'Designers of Bengaluru')
+    'inviter_role', coalesce(who.role, 'People of Mysuru')
   );
 end $$;
 
@@ -164,7 +164,7 @@ begin
     p_profile ->> 'name',
     p_profile ->> 'role',
     nullif(p_profile ->> 'company', ''),
-    coalesce(nullif(p_profile ->> 'location', ''), 'Koramangala'),
+    coalesce(nullif(p_profile ->> 'location', ''), 'Palace Quarter'),
     nullif(p_profile ->> 'building', ''),
     nullif(p_profile ->> 'previously', ''),
     coalesce((p_profile ->> 'open_to_work')::boolean, false),

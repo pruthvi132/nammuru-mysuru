@@ -88,7 +88,7 @@ for (let i = 0; i < 30 && silent.closed() === null; i++) await wait(500)
 check('refused: connects but never says hello (closed after 5 s)', closing && silent.closed() === CLOSE.HELLO_TIMEOUT)
 
 // --- who's online never reaches a non-member -------------------------------------------------------
-for (const path of ['/city', '/assign?d=koramangala']) {
+for (const path of ['/city', '/assign?d=palace']) {
   const anon = await fetch(`${base}${path}`)
   const forged = await fetch(`${base}${path}`, { headers: { Authorization: `Bearer ${attackerSigned}` } })
   const body = await anon.text()

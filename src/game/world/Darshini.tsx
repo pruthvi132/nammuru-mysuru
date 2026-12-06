@@ -10,7 +10,7 @@ const G = 4.2 // ground floor height
 const U = 3.2 // upper floor height
 
 /**
- * Namma Darshini — the corner tiffin café and the social hub of the block.
+ * Aramane Tiffin Room — the corner tiffin café and the social hub of the block.
  * Open-fronted ground floor with a steel counter, standing tables on the pavement.
  * Local +Z faces 80 Feet Road.
  */
@@ -56,7 +56,7 @@ export function Darshini() {
         p={[0, 3.6, front + 0.22]}
         w={10}
         h={1.05}
-        spec={{ title: 'NAMMA DARSHINI', kn: 'ನಮ್ಮ ದರ್ಶಿನಿ', sub: 'FILTER COFFEE · IDLI · VADA · DOSA', bg: C.KERB_YELLOW, fg: C.SIGN_RED }}
+        spec={{ title: 'ARAMANE TIFFIN ROOM', kn: 'ಅರಮನೆ ಟಿಫಿನ್ ರೂಂ', sub: 'MYSORE MASALA DOSE · KESARI BATH · FILTER COFFEE', bg: C.KERB_YELLOW, fg: C.SIGN_RED }}
         frame={C.SIGN_RED}
       />
       <Awning p={[0, 2.98, front]} w={10.4} depth={1.7} a={C.WALL_WHITE} b={C.TERRACOTTA} />

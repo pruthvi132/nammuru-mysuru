@@ -5,8 +5,8 @@ export type SpotId = 'darshini' | 'shops' | 'park' | 'busstop' | 'coconut' | 'pe
 
 export const SPOTS: Record<SpotId, { label: string; blurb: string; slots: [number, number, number][] }> = {
   darshini: {
-    label: 'NAMMA DARSHINI',
-    blurb: 'Filter coffee at the standing tables',
+    label: 'ARAMANE TIFFIN ROOM',
+    blurb: 'Filter coffee and a masala dose',
     slots: [
       [18, -5.85, Math.PI],
       [18.65, -7.0, -0.9],
@@ -15,7 +15,7 @@ export const SPOTS: Record<SpotId, { label: string; blurb: string; slots: [numbe
     ],
   },
   shops: {
-    label: '80 FEET ROAD',
+    label: 'SAYYAJI RAO ROAD',
     blurb: 'Outside the shops on the main road',
     slots: [
       [33.0, -6.3, Math.PI],
@@ -25,8 +25,8 @@ export const SPOTS: Record<SpotId, { label: string; blurb: string; slots: [numbe
     ],
   },
   park: {
-    label: '5TH BLOCK PARK',
-    blurb: 'Under the rain tree',
+    label: 'TOWN HALL GARDENS',
+    blurb: 'By Dodda Gadiyara, the clock tower',
     slots: [
       [16.0, 15.6, 0],
       [24.0, 20.0, -Math.PI / 2],
@@ -35,8 +35,8 @@ export const SPOTS: Record<SpotId, { label: string; blurb: string; slots: [numbe
     ],
   },
   busstop: {
-    label: 'BUS STOP',
-    blurb: 'Waiting for the 500D',
+    label: 'CITY BUS STOP',
+    blurb: 'Waiting for the 201 to Chamundi Hill',
     slots: [
       [25.2, 5.6, Math.PI],
       [23.0, 5.6, Math.PI - 0.3],
@@ -53,7 +53,7 @@ export const SPOTS: Record<SpotId, { label: string; blurb: string; slots: [numbe
     ],
   },
   peepal: {
-    label: 'PEEPAL LABS',
+    label: 'CHANDANA LABS',
     blurb: 'At the startup house gate',
     slots: [
       [-17.4, 7.3, Math.PI],
@@ -62,7 +62,7 @@ export const SPOTS: Record<SpotId, { label: string; blurb: string; slots: [numbe
     ],
   },
   residency: {
-    label: 'SRINIVASA RESIDENCY',
+    label: 'CHAMUNDI RESIDENCY',
     blurb: 'Outside the apartment gate',
     slots: [
       [-14.0, -6.9, 0.3],
@@ -71,7 +71,7 @@ export const SPOTS: Record<SpotId, { label: string; blurb: string; slots: [numbe
     ],
   },
   junction: {
-    label: '5TH BLOCK JUNCTION',
+    label: 'SAYYAJI RAO CIRCLE',
     blurb: 'Right at the crossroads',
     slots: [
       [6.6, 9.4, -2.4],
@@ -85,17 +85,14 @@ export const SPOTS: Record<SpotId, { label: string; blurb: string; slots: [numbe
 export const SPOT_IDS = Object.keys(SPOTS) as SpotId[]
 
 export const NEIGHBOURHOODS = [
-  'Koramangala',
-  'Indiranagar',
-  'HSR Layout',
-  'Whitefield',
-  'Jayanagar',
-  'JP Nagar',
-  'BTM Layout',
-  'Bellandur',
-  'Malleshwaram',
+  'Palace Quarter',
+  'Gokulam',
+  'Vijayanagar',
+  'Kuvempunagar',
+  'Saraswathipuram',
+  'Jayalakshmipuram',
+  'VV Mohalla',
   'Hebbal',
-  'Frazer Town',
-  'Electronic City',
+  'Bogadi',
   'Elsewhere',
 ]

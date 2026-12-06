@@ -47,7 +47,7 @@ export function Bench({ p, rot = 0 }: { p: [number, number]; rot?: number }) {
   )
 }
 
-/** 5th Block Park — railings, lawn, terracotta walking loop, benches, hedges. */
+/** Town Hall Gardens — railings, lawn, terracotta walking loop around Dodda Gadiyara, benches, hedges. */
 export function Park() {
   const { x0, x1, z0, z1, gate } = PARK
   const cx = (x0 + x1) / 2

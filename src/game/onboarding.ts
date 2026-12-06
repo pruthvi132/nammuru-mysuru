@@ -85,7 +85,7 @@ const EMPTY: Draft = {
   portfolio: '',
   linkedin: '',
   x: '',
-  location: 'Koramangala',
+  location: 'Palace Quarter',
   spot: '',
   pendingSubmit: false,
   pendingInvite: '',

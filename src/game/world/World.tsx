@@ -1,7 +1,7 @@
 'use client'
 
 import { FILLERS } from '../layout'
-import { KORA_PORTAL } from '../districts/koramangala'
+import { PALACE_PORTAL } from '../districts/palace'
 import { Portal } from './Portal'
 import { Apartment } from './Apartment'
 import { Background } from './Background'
@@ -16,6 +16,8 @@ import { StartupHouse } from './StartupHouse'
 import { StaticMerge } from './StaticMerge'
 import { StreetPoles } from './StreetPoles'
 import { StreetTrees } from './Trees'
+import { PalaceLights } from './mysuru/Palace'
+import { ClockHands, ClockTower, MarketStall, Tonga } from './mysuru/Street'
 
 export function World() {
   return (
@@ -34,10 +36,15 @@ export function World() {
         <StreetPoles />
         <StreetTrees />
         <StreetLife />
-        <Background />
+        <ClockTower />
+        <MarketStall />
+        <Tonga />
+        <Background palace />
       </StaticMerge>
       <Kerbs />
-      <Portal pose={KORA_PORTAL} />
+      <ClockHands />
+      <PalaceLights />
+      <Portal pose={PALACE_PORTAL} />
     </>
   )
 }

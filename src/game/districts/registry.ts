@@ -3,7 +3,7 @@ import { C } from '@/lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur'
+export type DistrictId = 'palace' | 'gokulam' | 'vijayanagar' | 'kuvempunagar' | 'chamundi'
 
 export type DistrictInfo = {
   id: DistrictId
@@ -17,24 +17,24 @@ export type DistrictInfo = {
 }
 
 export const DISTRICTS: DistrictInfo[] = [
-  { id: 'koramangala', name: 'Koramangala', title: 'KORAMANGALA', kn: 'ಕೋರಮಂಗಲ', identity: 'Startup · Design · Founder district', accent: C.FLAME, built: true },
-  { id: 'hsr', name: 'HSR Layout', title: 'HSR LAYOUT', kn: 'ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್', identity: 'Builder · Indie district', accent: '#1F8A70', built: true },
-  { id: 'bellandur', name: 'Bellandur', title: 'BELLANDUR', kn: 'ಬೆಳ್ಳಂದೂರು', identity: 'Tech corridor district', accent: C.BMTC_BLUE, built: false },
-  { id: 'whitefield', name: 'Whitefield', title: 'WHITEFIELD', kn: 'ವೈಟ್‌ಫೀಲ್ಡ್', identity: 'Enterprise · Tech district', accent: '#3E5C8A', built: false },
-  { id: 'domlur', name: 'Domlur', title: 'DOMLUR', kn: 'ದೊಮ್ಮಲೂರು', identity: 'Old meets new', accent: C.TERRACOTTA, built: false },
+  { id: 'palace', name: 'Palace Quarter', title: 'PALACE QUARTER', kn: 'ಅರಮನೆ ಪ್ರದೇಶ', identity: 'Heritage · Craft · Founder district', accent: C.SILK_MAROON, built: true },
+  { id: 'gokulam', name: 'Gokulam', title: 'GOKULAM', kn: 'ಗೋಕುಲಂ', identity: 'Café · Yoga · Indie builder district', accent: '#1F8A70', built: true },
+  { id: 'vijayanagar', name: 'Vijayanagar', title: 'VIJAYANAGAR', kn: 'ವಿಜಯನಗರ', identity: 'New Mysuru · Startup district', accent: C.BMTC_BLUE, built: false },
+  { id: 'kuvempunagar', name: 'Kuvempunagar', title: 'KUVEMPUNAGAR', kn: 'ಕುವೆಂಪುನಗರ', identity: 'Students · Makers district', accent: '#3E5C8A', built: false },
+  { id: 'chamundi', name: 'Chamundi Hill', title: 'CHAMUNDI HILL', kn: 'ಚಾಮುಂಡಿ ಬೆಟ್ಟ', identity: '1,000 steps up', accent: C.TERRACOTTA, built: false },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
 
-/** Where a person lives in the game. Unknown / legacy locations count as Koramangala. */
+/** Where a person lives in the game. Unknown / legacy locations count as the Palace Quarter. */
 export function districtOfLocation(location: string): DistrictInfo {
   return DISTRICTS.find((d) => d.name.toLowerCase() === location.toLowerCase()) ?? DISTRICTS[0]
 }
 
 /**
  * Where someone says they are. profiles.location is one text field (≤ 40): a district's name, another
- * area of Bengaluru as typed ("Jayanagar"), or another city with a leading "@" ("@Pune"). Anything that
- * isn't a built district visits Koramangala.
+ * area of Mysuru as typed ("Saraswathipuram"), or another city with a leading "@" ("@Pune"). Anything that
+ * isn't a built district visits the Palace Quarter.
  */
 export type PlaceKind = 'district' | 'blr' | 'city'
 export const CITY_MARK = '@'
@@ -47,12 +47,12 @@ export function placeKind(location: string): PlaceKind {
 /** The place as typed, without the city mark. */
 export const placeName = (location: string) => (location.startsWith(CITY_MARK) ? location.slice(1) : location)
 
-/** For display: "Jayanagar, Bengaluru" · "Pune". */
+/** For display: "Saraswathipuram, Mysuru" · "Pune". */
 export const placeLabel = (location: string) =>
-  placeKind(location) === 'city' ? placeName(location) : `${placeName(location)}, Bengaluru`
+  placeKind(location) === 'city' ? placeName(location) : `${placeName(location)}, Mysuru`
 
-/** The district a person actually appears in right now (visitors stay in Koramangala). */
+/** The district a person actually appears in right now (visitors stay in the Palace Quarter). */
 export function homeDistrict(location: string): DistrictId {
   const d = districtOfLocation(location)
-  return d.built ? d.id : 'koramangala'
+  return d.built ? d.id : 'palace'
 }

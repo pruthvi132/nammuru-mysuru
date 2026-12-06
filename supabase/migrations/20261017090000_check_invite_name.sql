@@ -17,7 +17,7 @@ begin
   return jsonb_build_object(
     'state', 'ok',
     'inviter_name', coalesce(who.name, 'The founders'),
-    'inviter_role', coalesce(who.role, 'People of Bengaluru')
+    'inviter_role', coalesce(who.role, 'People of Mysuru')
   );
 end $$;
 

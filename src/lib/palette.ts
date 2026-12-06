@@ -50,6 +50,25 @@ export const C = {
   BOUGAIN: '#E0559A',
   SIGN_RED: '#A8321F',
   INTERIOR: '#5B4A40',
+
+  // Mysuru (People of Mysuru additions). The palace: grey granite under deep pink marble domes and
+  // one gilded dome. The city: Mysore silk, sandalwood, kumkum, turmeric and jasmine.
+  PALACE_GRANITE: '#AEABA5',
+  PALACE_GRANITE_DARK: '#93908A',
+  PALACE_DOME: '#C9727A',
+  PALACE_GOLD: '#D6A23A',
+  HERITAGE_CREAM: '#EFDCB4',
+  SANDSTONE: '#D8B98C',
+  OCHRE: '#D9A54A',
+  SILK_MAROON: '#8E2A3A',
+  SILK_GOLD: '#E2B547',
+  SANDAL: '#C9A16B',
+  KUMKUM: '#C4252F',
+  TURMERIC: '#E8B21C',
+  MARIGOLD: '#F08A1D',
+  JASMINE: '#F4EEDC',
+  HILL_GREEN: '#6F8A5A',
+  BULB: '#FFC873',
 } as const
 
 export const UI = {

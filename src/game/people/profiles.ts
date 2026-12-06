@@ -1,13 +1,14 @@
 import type { Status } from '../status'
 // SAMPLE PROFILES — fictional people and companies, for prototyping only.
-// Replace with real, consented designer profiles before sharing publicly.
+// Replace with real, consented profiles (or connect Supabase) before sharing publicly.
+// Spots are in the Palace Quarter's coordinates (layout.ts) or Gokulam's (districts/gokulam/layout.ts).
 
 export type Profile = {
   id: string
   name: string
   role: string
   company: string
-  /** Where in Bengaluru they say they're from (not where they stand in the scene). */
+  /** Where in Mysuru they say they're from (not where they stand in the scene). */
   location: string
   building?: string
   previously?: string
@@ -35,7 +36,7 @@ export const PEOPLE: Profile[] = [
     name: 'ANANYA RAO',
     role: 'Product Designer',
     company: 'Kettle',
-    location: 'Koramangala',
+    location: 'Palace Quarter',
     building: 'Doodle Desk',
     previously: 'Hopscotch',
     skills: ['Figma', 'Prototyping', 'Fintech'],
@@ -49,9 +50,9 @@ export const PEOPLE: Profile[] = [
     status: { emoji: '👀', text: 'Looking for a frontend co-founder', expiresAt: null },
     name: 'PRIYA NAIR',
     role: 'Founder',
-    company: 'Thali Studio',
-    location: 'Domlur',
-    building: 'Thali — a design system for Indic apps',
+    company: 'Ganjifa Studio',
+    location: 'Vijayanagar',
+    building: 'Ganjifa — a design system for Indic apps',
     skills: ['Design systems', 'Indic typography', 'Hiring'],
     openToWork: false,
     links: {},
@@ -63,7 +64,7 @@ export const PEOPLE: Profile[] = [
     name: 'NIKHIL JOSHI',
     role: 'Partner',
     company: 'Banyan Ventures',
-    location: 'Whitefield',
+    location: 'Hebbal',
     skills: ['Seed investing', 'Consumer', 'SaaS'],
     openToWork: false,
     links: {},
@@ -75,7 +76,7 @@ export const PEOPLE: Profile[] = [
     name: 'ARJUN MENON',
     role: 'Design Engineer',
     company: 'Loop Labs',
-    location: 'HSR Layout',
+    location: 'Gokulam',
     building: 'Tokenizer — Figma tokens to code',
     skills: ['React', 'Design tokens', 'Figma plugins'],
     openToWork: true,
@@ -89,7 +90,7 @@ export const PEOPLE: Profile[] = [
     name: 'KARTHIK SHETTY',
     role: 'Motion Designer',
     company: 'Freelance',
-    location: 'Koramangala',
+    location: 'Palace Quarter',
     building: 'Kinetic type experiments',
     skills: ['Motion', 'After Effects', 'Type'],
     openToWork: true,
@@ -108,9 +109,9 @@ export const PEOPLE: Profile[] = [
     status: { emoji: '💼', text: 'Hiring two product designers this month!', expiresAt: null },
     name: 'MEERA IYER',
     role: 'Brand Designer',
-    company: 'Peepal Labs',
-    location: 'Koramangala',
-    building: 'Peepal Labs rebrand',
+    company: 'Chandana Labs',
+    location: 'Palace Quarter',
+    building: 'Chandana Labs rebrand',
     previously: 'Studio Kaapi',
     skills: ['Branding', 'Illustration', 'Identity'],
     openToWork: false,
@@ -124,8 +125,8 @@ export const PEOPLE: Profile[] = [
     name: 'ROHAN GOWDA',
     role: 'Indie Hacker',
     company: 'Solo',
-    location: 'HSR Layout',
-    building: 'BusBuddy — live bus ETAs',
+    location: 'Gokulam',
+    building: 'BusBuddy — live city bus ETAs',
     skills: ['Mobile', 'Maps', 'Shipping fast'],
     openToWork: false,
     links: {},
@@ -137,7 +138,7 @@ export const PEOPLE: Profile[] = [
     name: 'VIKRAM REDDY',
     role: 'Head of Product',
     company: 'Juno Pay',
-    location: 'Bellandur',
+    location: 'Kuvempunagar',
     previously: 'Two startups, one exit',
     skills: ['Product strategy', 'Payments', 'Growth'],
     openToWork: false,
@@ -154,7 +155,7 @@ export const PEOPLE: Profile[] = [
     name: 'AISHWARYA DAS',
     role: 'Design Systems Lead',
     company: 'Sutra',
-    location: 'HSR Layout',
+    location: 'Gokulam',
     building: 'Open-source icon set',
     skills: ['Design systems', 'Icons', 'Accessibility'],
     openToWork: true,
@@ -164,11 +165,11 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'farah',
-    status: { emoji: '', text: 'New in Bengaluru, say hi!', expiresAt: null },
+    status: { emoji: '', text: 'New in Mysuru, say hi!', expiresAt: null },
     name: 'FARAH KHAN',
     role: 'Interaction Designer',
     company: 'Orbit Forge',
-    location: 'Koramangala',
+    location: 'Palace Quarter',
     building: 'Mission-control UI',
     skills: ['Interaction', 'Data viz', 'Spacetech'],
     openToWork: false,
@@ -181,7 +182,7 @@ export const PEOPLE: Profile[] = [
     name: "SAM D'SOUZA",
     role: 'Creative Technologist',
     company: 'Byte Mela',
-    location: 'Koramangala',
+    location: 'Palace Quarter',
     building: 'Robots that sketch',
     skills: ['Creative coding', 'Robotics', '3D'],
     openToWork: true,

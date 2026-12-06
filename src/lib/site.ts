@@ -2,10 +2,11 @@
 // Server-side only where it matters (VERCEL_ENV isn't sent to the browser).
 
 /** The one address search engines should know. Every other host (dev, previews, *.vercel.app) is noindex. */
-export const SITE_URL = 'https://peopleofbengaluru.com'
+// Change to your own domain once you have one (and the hosts below with it).
+export const SITE_URL = 'https://people-of-mysuru.vercel.app'
 
 /** The review queue lives on its own subdomain (src/proxy.ts): production, dev (staging data), and local (admin.localhost). */
-export const ADMIN_HOSTS = ['admin.peopleofbengaluru.com', 'dev.admin.peopleofbengaluru.com', 'admin.localhost']
+export const ADMIN_HOSTS = ['admin.people-of-mysuru.vercel.app', 'admin.localhost']
 
 /** The game this page belongs to (browser only): admin.x → x, dev.admin.x → dev.x (same scheme and port), else this origin. */
 export function gameOrigin() {
@@ -15,20 +16,20 @@ export function gameOrigin() {
 }
 
 /** The public sites' hosts, where /admin doesn't exist. */
-export const PUBLIC_HOSTS = ['peopleofbengaluru.com', 'www.peopleofbengaluru.com', 'dev.peopleofbengaluru.com']
+export const PUBLIC_HOSTS = ['people-of-mysuru.vercel.app']
 
-export const SITE_NAME = 'People of Bengaluru'
+export const SITE_NAME = 'People of Mysuru'
 
-export const SITE_TITLE = 'People of Bengaluru — walk the city, meet its designers and builders'
+export const SITE_TITLE = 'People of Mysuru — walk the palace city, meet its designers and builders'
 
 export const SITE_DESCRIPTION =
-  'A stylised 3D Bengaluru you can walk through. Every character is a real designer or builder: find them in Koramangala and HSR Layout, see what they’re building, and say hi.'
+  'A stylised 3D Mysuru you can walk through. Every character is a real designer or builder: find them around the Palace and in Gokulam, see what they’re building, and say hi.'
 
 /** Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. Empty: no analytics. Loads only on production (see ANALYTICS_ON). */
 export const GA_ID = ''
 
 /**
- * True only on the Vercel production deployment (peopleofbengaluru.com). Dev, previews and local
+ * True only on the Vercel production deployment (SITE_URL). Dev, previews and local
  * are never indexed and never send analytics. Read at build time; Vercel sets VERCEL_ENV itself.
  */
 export const IS_PRODUCTION = process.env.VERCEL_ENV === 'production'

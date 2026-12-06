@@ -1,10 +1,11 @@
 import { C } from '@/lib/palette'
 import type { SignSpec } from './textures'
 
-// Koramangala 5th Block — one hand-placed intersection (design.md §6.4).
-// The N–S road runs along Z, the E–W "80 Feet Road" along X. Origin = junction.
-//   NE: Namma Darshini + shop row     NW: Srinivasa Residency
-//   SW: Peepal Labs (startup house)   SE: 5th Block Park + bus stop
+// Mysuru, the Palace Quarter (Devaraja Mohalla) — one hand-placed intersection (design.md §6.4).
+// Palace Road runs along Z toward Amba Vilas Palace (−Z, in the Background); Sayyaji Rao Road along X.
+// Origin = junction.
+//   NE: Aramane Tiffin Room + shop row     NW: Chamundi Residency + market stall
+//   SW: Chandana Labs (startup house)      SE: Town Hall Gardens (Dodda Gadiyara) + bus stop
 
 export const ROAD = 5.25 // road half-width to kerb face
 export const BASE = 0.15 // sidewalk / lot height
@@ -50,7 +51,7 @@ export const SHOPS: ShopSpec[] = [
     x: 24,
     floors: 2,
     wall: C.WALL_POWDER,
-    sign: { title: "IYENGAR'S BAKERY", kn: 'ಅಯ್ಯಂಗಾರ್ ಬೇಕರಿ', sub: 'HOT CHIPS · CAKES · PUFFS', bg: C.KERB_YELLOW, fg: C.SIGN_RED },
+    sign: { title: "IYENGAR'S BAKERY", kn: 'ಅಯ್ಯಂಗಾರ್ ಬೇಕರಿ', sub: 'KHARA BUN · DIL PASAND · CAKES', bg: C.KERB_YELLOW, fg: C.SIGN_RED },
     shutter: 'open',
     goods: [C.WALL_BUTTER, '#C98A3A', C.WALL_PINK, C.WALL_WHITE],
     balcony: true,
@@ -59,10 +60,10 @@ export const SHOPS: ShopSpec[] = [
   {
     x: 30,
     floors: 2,
-    wall: C.WALL_PINK,
-    sign: { title: 'GANESH MEDICALS', kn: 'ಗಣೇಶ್ ಮೆಡಿಕಲ್ಸ್', sub: 'OPEN 24 HOURS', bg: C.AUTO_GREEN, fg: '#FFF6E5' },
+    wall: C.HERITAGE_CREAM,
+    sign: { title: 'MYSORE SILK HOUSE', kn: 'ಮೈಸೂರು ರೇಷ್ಮೆ', sub: 'PURE SILK SAREES · ZARI BORDERS', bg: C.SILK_MAROON, fg: C.SILK_GOLD },
     shutter: 'open',
-    goods: [C.WALL_WHITE, C.WALL_POWDER, C.AUTO_GREEN, C.WALL_SALMON],
+    goods: [C.SILK_MAROON, C.SILK_GOLD, C.AUTO_GREEN, C.WALL_PINK],
     balcony: false,
     seed: 102,
   },
@@ -70,9 +71,9 @@ export const SHOPS: ShopSpec[] = [
     x: 36,
     floors: 3,
     wall: C.WALL_MINT,
-    sign: { title: 'SAI MOBILES', kn: 'ಸಾಯಿ ಮೊಬೈಲ್ಸ್', sub: 'RECHARGE · REPAIR · ACCESSORIES', bg: C.FLAME, fg: '#FFF6E5' },
+    sign: { title: 'GANDHADA ANGADI', kn: 'ಗಂಧದ ಅಂಗಡಿ', sub: 'SANDALWOOD · AGARBATTI · ROSEWOOD INLAY', bg: C.SANDAL, fg: '#3A2A1C' },
     shutter: 'half',
-    goods: [C.GRILLE, C.BMTC_BLUE, C.KERB_YELLOW, C.WALL_WHITE],
+    goods: [C.SANDAL, C.WOOD, C.KERB_YELLOW, C.WALL_WHITE],
     balcony: true,
     seed: 103,
   },
@@ -80,9 +81,9 @@ export const SHOPS: ShopSpec[] = [
     x: 42,
     floors: 2,
     wall: C.WALL_BUTTER,
-    sign: { title: 'NEW STAR TAILORS', kn: 'ನ್ಯೂ ಸ್ಟಾರ್ ಟೈಲರ್ಸ್', sub: 'LADIES & GENTS', bg: C.BMTC_BLUE, fg: '#FFF6E5' },
-    shutter: 'closed',
-    goods: [C.TERRACOTTA, C.WALL_POWDER, C.WALL_PINK, C.WALL_MINT],
+    sign: { title: 'MYSORE PAK STORES', kn: 'ಮೈಸೂರು ಪಾಕ್', sub: 'GHEE MYSORE PAK · NIPPATTU · CHIROTI', bg: C.TURMERIC, fg: C.SIGN_RED },
+    shutter: 'open',
+    goods: [C.TURMERIC, C.OCHRE, C.WALL_BUTTER, C.SIGN_RED],
     balcony: false,
     seed: 104,
   },
@@ -111,8 +112,8 @@ export const APARTMENT: BuildingSpec = {
   rot: 0,
   w: 14,
   d: 12,
-  floors: 5,
-  wall: C.WALL_BUTTER,
+  floors: 4,
+  wall: C.HERITAGE_CREAM,
   trim: C.WALL_WHITE,
   accent: C.TERRACOTTA,
   stilt: true,
@@ -130,9 +131,9 @@ export const BUS_STOP = { x: 24, z: 6.9, rot: Math.PI }
 const H = Math.PI / 2
 export const FILLERS: BuildingSpec[] = [
   { x: -14.5, z: -31, rot: H, w: 12, d: 11, floors: 3, wall: C.WALL_POWDER, accent: C.WALL_WHITE, seed: 3 },
-  { x: 14.5, z: -31, rot: -H, w: 12, d: 11, floors: 4, wall: C.WALL_SALMON, stilt: true, seed: 4 },
-  { x: 14.5, z: -46, rot: -H, w: 12, d: 11, floors: 3, wall: C.WALL_MINT, accent: C.WALL_BUTTER, seed: 5 },
-  { x: -14.5, z: -46, rot: H, w: 12, d: 11, floors: 4, wall: C.WALL_PINK, accent: C.WALL_WHITE, seed: 6 },
+  { x: 14.5, z: -31, rot: -H, w: 12, d: 11, floors: 3, wall: C.SANDSTONE, stilt: true, seed: 4 },
+  { x: 14.5, z: -46, rot: -H, w: 12, d: 11, floors: 2, wall: C.WALL_MINT, accent: C.WALL_BUTTER, seed: 5 },
+  { x: -14.5, z: -46, rot: H, w: 12, d: 11, floors: 3, wall: C.HERITAGE_CREAM, accent: C.TERRACOTTA, seed: 6 },
   { x: -14.5, z: 30.5, rot: H, w: 12, d: 11, floors: 3, wall: C.WALL_SALMON, accent: C.WALL_WHITE, seed: 9 },
   { x: -31.5, z: -14, rot: 0, w: 12, d: 11, floors: 3, wall: C.WALL_MINT, accent: C.TERRACOTTA, seed: 10 },
   { x: -31.5, z: 14, rot: Math.PI, w: 12, d: 11, floors: 2, wall: C.WALL_POWDER, accent: C.WALL_WHITE, seed: 11 },
@@ -141,7 +142,6 @@ export const FILLERS: BuildingSpec[] = [
 
 export type TreeSpec = { x: number; z: number; s: number; seed: number; kind: 'rain' | 'gulmohar' }
 export const TREES: TreeSpec[] = [
-  { x: 20, z: 20, s: 1.35, seed: 11, kind: 'rain' },
   { x: -6.8, z: -33, s: 1.0, seed: 12, kind: 'rain' },
   { x: 6.8, z: 34, s: 1.05, seed: 13, kind: 'rain' },
   { x: 38, z: -6.8, s: 0.95, seed: 14, kind: 'rain' },
@@ -163,13 +163,17 @@ export const POLE_RUNS: [number, number, number, number][][] = [
 ] as [number, number, number, number][][]
 
 export const LANDMARKS = [
-  { x: 24, z: 6.5, r: 3.5, label: 'BUS STOP' },
-  { x: 0, z: 0, r: 5.5, label: '5TH BLOCK JUNCTION' },
-  { x: 14.5, z: -9, r: 8, label: 'NAMMA DARSHINI' },
-  { x: 34, z: -9, r: 12, label: '80 FEET ROAD' },
-  { x: 20, z: 20, r: 13, label: '5TH BLOCK PARK' },
-  { x: -15, z: 11, r: 9, label: 'PEEPAL LABS' },
-  { x: -16, z: -11, r: 9, label: 'SRINIVASA RESIDENCY' },
+  { x: 24, z: 6.5, r: 3.5, label: 'CITY BUS STOP' },
+  { x: 0, z: 0, r: 5.5, label: 'SAYYAJI RAO CIRCLE' },
+  { x: 14.5, z: -9, r: 8, label: 'ARAMANE TIFFIN ROOM' },
+  { x: 34, z: -9, r: 12, label: 'SAYYAJI RAO ROAD' },
+  { x: 20, z: 20, r: 5, label: 'DODDA GADIYARA' },
+  { x: 20, z: 20, r: 13, label: 'TOWN HALL GARDENS' },
+  { x: -15, z: 11, r: 9, label: 'CHANDANA LABS' },
+  { x: -34, z: -7, r: 4.5, label: 'FLOWER & KUMKUM STALL' },
+  { x: -16, z: -11, r: 9, label: 'CHAMUNDI RESIDENCY' },
+  { x: -3.6, z: -27, r: 5, label: 'TONGA STAND' },
+  { x: 0, z: -40, r: 9, label: 'PALACE ROAD' },
 ]
 
 // ---------------------------------------------------------------------------
@@ -234,10 +238,10 @@ export const COCONUT_CART = { x: 6.6, z: 18.2, rot: 0 }
 export const SCOOTERS = [
   { x: -20.6, z: -12.4, rot: 0.15, color: C.WALL_POWDER }, // apartment stilt parking
   { x: -18.7, z: -12.7, rot: -0.1, color: C.SIGN_RED },
-  { x: 29.6, z: -6.7, rot: Math.PI + 0.08, color: C.WALL_WHITE }, // outside Ganesh Medicals
+  { x: 29.6, z: -6.7, rot: Math.PI + 0.08, color: C.WALL_WHITE }, // outside Mysore Silk House
   { x: 30.7, z: -6.6, rot: Math.PI - 0.06, color: C.RAIL_GREEN },
   { x: 40.2, z: -6.7, rot: Math.PI + 0.1, color: C.WALL_BUTTER },
-  { x: -11.4, z: 6.9, rot: 0.12, color: C.FLAME }, // outside Peepal Labs
+  { x: -11.4, z: 6.9, rot: 0.12, color: C.FLAME }, // outside Chandana Labs
 ]
 
 export const STREET_SIGNS = [
@@ -245,21 +249,21 @@ export const STREET_SIGNS = [
     x: 6.4,
     z: -6.4,
     rot: -Math.PI / 4,
-    spec: { title: '80 FEET ROAD', kn: '80 ಅಡಿ ರಸ್ತೆ', sub: 'KORAMANGALA 5TH BLOCK', bg: '#2F6B4F', fg: '#FFF6E5' },
+    spec: { title: 'SAYYAJI RAO ROAD', kn: 'ಸಯ್ಯಾಜಿ ರಾವ್ ರಸ್ತೆ', sub: 'DEVARAJA MOHALLA, MYSURU', bg: '#2F6B4F', fg: '#FFF6E5' },
   },
   {
     x: -6.4,
     z: 6.4,
     rot: (3 * Math.PI) / 4,
-    spec: { title: '4TH MAIN ROAD', kn: '4ನೇ ಮುಖ್ಯ ರಸ್ತೆ', sub: 'KORAMANGALA 5TH BLOCK', bg: '#2F6B4F', fg: '#FFF6E5' },
+    spec: { title: 'PALACE ROAD', kn: 'ಅರಮನೆ ರಸ್ತೆ', sub: 'TO AMBA VILAS PALACE ▸', bg: '#2F6B4F', fg: '#FFF6E5' },
   },
 ]
 
 export const POSTERS = [
-  { x: -12.6, z: -8.27, rot: 0, spec: { title: 'YOGA CLASSES', kn: 'ಯೋಗ ತರಗತಿ', sub: '6 AM · 5TH BLOCK PARK', bg: C.KERB_YELLOW, fg: '#1C1F2B' } },
-  { x: -10.6, z: -8.27, rot: 0, spec: { title: 'DESIGN MEETUP', sub: 'SAT 11 AM · NAMMA DARSHINI', bg: '#1C1F2B', fg: '#FFB020' } },
-  { x: -8.27, z: 16, rot: Math.PI / 2, spec: { title: 'MATHS TUITION', sub: 'STD 1–10 · STATE & CBSE', bg: C.WALL_POWDER, fg: '#1C1F2B' } },
-  { x: -8.27, z: 19.4, rot: Math.PI / 2, spec: { title: '2BHK FOR RENT', sub: 'NO BACHELORS · CALL 98450 •••••', bg: C.WALL_WHITE, fg: C.SIGN_RED } },
+  { x: -12.6, z: -8.27, rot: 0, spec: { title: 'YOGA CLASSES', kn: 'ಯೋಗ ತರಗತಿ', sub: '6 AM · TOWN HALL GARDENS', bg: C.KERB_YELLOW, fg: '#1C1F2B' } },
+  { x: -10.6, z: -8.27, rot: 0, spec: { title: 'DESIGN MEETUP', sub: 'SAT 11 AM · ARAMANE TIFFIN ROOM', bg: '#1C1F2B', fg: '#FFB020' } },
+  { x: -8.27, z: 16, rot: Math.PI / 2, spec: { title: 'VEENA CLASSES', kn: 'ವೀಣೆ ತರಗತಿ', sub: 'MYSORE BANI · ALL AGES', bg: C.SILK_MAROON, fg: C.SILK_GOLD } },
+  { x: -8.27, z: 19.4, rot: Math.PI / 2, spec: { title: 'DASARA EXHIBITION', kn: 'ದಸರಾ ವಸ್ತುಪ್ರದರ್ಶನ', sub: 'EVERY EVENING · NEAR THE PALACE', bg: C.WALL_WHITE, fg: C.SIGN_RED } },
 ]
 
 export const RANGOLI = [
@@ -277,10 +281,20 @@ export const MANHOLES: [number, number][] = [
 ]
 
 export const DUSTBIN = { x: -6.3, z: -6.7 }
+
+/** Flower & kumkum stall — a corner of Devaraja Market: heaps of kumkum and turmeric, jasmine, marigolds. */
+export const MARKET_STALL = { x: -34, z: -7.4, rot: 0 }
+/** Tonga (horse carriage) waiting on Palace Road, nose toward the palace. */
+export const TONGA = { x: -3.6, z: -27, rot: 0 }
+/** Dodda Gadiyara — the Silver Jubilee clock tower, standing in the gardens. */
+export const CLOCK_TOWER = { x: 20, z: 20 }
 export const CRATES = { x: 26.7, z: -7.6 }
 
 box(COCONUT_CART.x - 0.65, COCONUT_CART.x + 0.65, COCONUT_CART.z - 1.0, COCONUT_CART.z + 1.5, 0, 2.6)
 for (const s of SCOOTERS) box(s.x - 0.4, s.x + 0.4, s.z - 0.95, s.z + 0.95, 0, 1.2)
 for (const s of STREET_SIGNS) box(s.x - 0.15, s.x + 0.15, s.z - 0.15, s.z + 0.15, 0, 3)
 box(DUSTBIN.x - 0.35, DUSTBIN.x + 0.35, DUSTBIN.z - 0.35, DUSTBIN.z + 0.35, 0, 1)
+box(MARKET_STALL.x - 1.9, MARKET_STALL.x + 1.9, MARKET_STALL.z - 0.9, MARKET_STALL.z + 0.7, 0, 3)
+box(TONGA.x - 0.75, TONGA.x + 0.75, TONGA.z - 3.3, TONGA.z + 1.6, 0, 2.6)
+box(CLOCK_TOWER.x - 2.1, CLOCK_TOWER.x + 2.1, CLOCK_TOWER.z - 2.1, CLOCK_TOWER.z + 2.1, 0, 30)
 box(CRATES.x - 0.3, CRATES.x + 0.3, CRATES.z - 0.25, CRATES.z + 0.25, 0, 1)

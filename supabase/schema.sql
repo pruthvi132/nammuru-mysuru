@@ -16,7 +16,7 @@ create table if not exists public.profiles (
   name          text not null check (char_length(name) between 2 and 40),
   role          text not null check (char_length(role) between 2 and 60),
   company       text check (char_length(company) <= 60),
-  location      text not null default 'Koramangala' check (char_length(location) <= 40),
+  location      text not null default 'Palace Quarter' check (char_length(location) <= 40),
   building      text check (char_length(building) <= 80),
   previously    text check (char_length(previously) <= 80),
   open_to_work  boolean not null default false,
@@ -206,7 +206,7 @@ begin
   return jsonb_build_object(
     'state', 'ok',
     'inviter_name', coalesce(who.name, 'The founders'),
-    'inviter_role', coalesce(who.role, 'Designers of Bengaluru')
+    'inviter_role', coalesce(who.role, 'People of Mysuru')
   );
 end $$;
 
@@ -240,7 +240,7 @@ begin
     p_profile ->> 'name',
     p_profile ->> 'role',
     nullif(p_profile ->> 'company', ''),
-    coalesce(nullif(p_profile ->> 'location', ''), 'Koramangala'),
+    coalesce(nullif(p_profile ->> 'location', ''), 'Palace Quarter'),
     nullif(p_profile ->> 'building', ''),
     nullif(p_profile ->> 'previously', ''),
     coalesce((p_profile ->> 'open_to_work')::boolean, false),
@@ -511,7 +511,7 @@ begin
     p ->> 'name',
     p ->> 'role',
     nullif(p ->> 'company', ''),
-    coalesce(nullif(p ->> 'location', ''), 'Koramangala'),
+    coalesce(nullif(p ->> 'location', ''), 'Palace Quarter'),
     nullif(p ->> 'building', ''),
     nullif(p ->> 'previously', ''),
     coalesce((p ->> 'open_to_work')::boolean, false),
@@ -1893,7 +1893,7 @@ begin
   return jsonb_build_object(
     'state', 'ok',
     'inviter_name', coalesce(who.name, 'The founders'),
-    'inviter_role', coalesce(who.role, 'People of Bengaluru')
+    'inviter_role', coalesce(who.role, 'People of Mysuru')
   );
 end $$;
 

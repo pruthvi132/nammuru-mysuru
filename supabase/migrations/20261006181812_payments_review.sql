@@ -49,7 +49,7 @@ begin
     p ->> 'name',
     p ->> 'role',
     nullif(p ->> 'company', ''),
-    coalesce(nullif(p ->> 'location', ''), 'Koramangala'),
+    coalesce(nullif(p ->> 'location', ''), 'Palace Quarter'),
     nullif(p ->> 'building', ''),
     nullif(p ->> 'previously', ''),
     coalesce((p ->> 'open_to_work')::boolean, false),

@@ -62,8 +62,8 @@ export function Intro() {
       ) : (
         <div className="intro-title">
           <div className="intro-kicker">PEOPLE OF</div>
-          <h1>BENGALURU</h1>
-          <p>Walk the city. Meet the people who design it.</p>
+          <h1>MYSURU</h1>
+          <p>Walk the palace city. Meet the people who build it.</p>
           {!me && <p className="intro-note">You’ll arrive invisible — become visible whenever you’re ready.</p>}
         </div>
       )}
@@ -80,7 +80,7 @@ export function Intro() {
             </>
           ) : (
             <button className="btn-primary slant" onClick={start} autoFocus>
-              <span className="unslant">{me ? `ENTER ${districtInfo(homeDistrict(me.location)).title} AS ${me.name.split(' ')[0].toUpperCase()} ▸` : 'ENTER KORAMANGALA ▸'}</span>
+              <span className="unslant">{me ? `ENTER ${districtInfo(homeDistrict(me.location)).title} AS ${me.name.split(' ')[0].toUpperCase()} ▸` : 'ENTER THE PALACE QUARTER ▸'}</span>
             </button>
           )
         ) : (

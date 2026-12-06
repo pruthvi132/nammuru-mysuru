@@ -6,7 +6,7 @@ import { Box, Sign } from './kit'
 
 const STEEL = { c: C.GRILLE, rough: 0.45, metal: 0.45, grade: false }
 
-/** BMTC bus shelter. Local +Z faces the road. */
+/** City bus shelter. Local +Z faces the road. */
 export function BusStop() {
   const { x, z, rot } = BUS_STOP
   return (
@@ -25,7 +25,7 @@ export function BusStop() {
         p={[0, 3.18, 1.08]}
         w={3.4}
         h={0.62}
-        spec={{ title: 'BUS STOP', kn: 'ಬಸ್ ನಿಲ್ದಾಣ', bg: C.BMTC_BLUE, fg: '#FFF6E5' }}
+        spec={{ title: 'CITY BUS STOP', kn: 'ನಗರ ಬಸ್ ನಿಲ್ದಾಣ', bg: C.BMTC_BLUE, fg: '#FFF6E5' }}
         frame={C.WALL_WHITE}
         depth={0.08}
       />
@@ -35,7 +35,7 @@ export function BusStop() {
         p={[1.1, 1.35, -0.76]}
         w={1.6}
         h={1.2}
-        spec={{ title: '500D  201  335E', kn: 'ಮಾರ್ಗಗಳು', sub: 'SILK BOARD · MAJESTIC · HSR', bg: C.WALL_WHITE, fg: C.BMTC_BLUE }}
+        spec={{ title: '201 · CHAMUNDI HILL', kn: 'ಚಾಮುಂಡಿ ಬೆಟ್ಟ', sub: 'CITY BUS STAND · K.R. CIRCLE · GOKULAM', bg: C.WALL_WHITE, fg: C.BMTC_BLUE }}
         frame={C.BMTC_BLUE}
         depth={0.04}
       />

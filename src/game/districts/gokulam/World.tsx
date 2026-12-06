@@ -20,11 +20,11 @@ import { Portal } from '../../world/Portal'
 import {
   BREW_LAB,
   BUNGALOWS,
-  HSR_FILLERS,
-  HSR_PORTAL,
-  HSR_SHOPS,
-  HSR_SHOP_Z,
-  HSR_TREES,
+  GOKULAM_FILLERS,
+  GOKULAM_PORTAL,
+  GOKULAM_SHOPS,
+  GOKULAM_SHOP_Z,
+  GOKULAM_TREES,
   MAIN,
   MEDIAN,
   MEDIAN_GAP,
@@ -42,10 +42,10 @@ function slab(x0: number, x1: number, z0: number, z1: number, m: THREE.Material,
   return <mesh geometry={rbox(x1 - x0, y, z1 - z0, 0.03)} material={m} position={[(x0 + x1) / 2, y / 2, (z0 + z1) / 2]} receiveShadow />
 }
 
-function HSRGround() {
+function GokulamGround() {
   const road = texMat('asphalt', () => repeated(asphaltTex(), (EXT * 2) / 10, (EXT * 2) / 10), { rough: 0.92, vary: true })
-  const walk = texMat('hsr-pavers', () => repeated(paverTex(), EXT, EXT), { rough: 0.9 })
-  const grass = texMat('hsr-median', () => repeated(grassTex(), 60, 1), { rough: 0.95 })
+  const walk = texMat('gokulam-pavers', () => repeated(paverTex(), EXT, EXT), { rough: 0.9 })
+  const grass = texMat('gokulam-median', () => repeated(grassTex(), 60, 1), { rough: 0.95 })
   const paint = mat(C.ROAD_PAINT, { rough: 0.9, grade: false })
   const marks: [number, number, number, number, number][] = [] // x, z, w, l, rot
   for (let x = -EXT; x < EXT; x += 6) {
@@ -154,7 +154,7 @@ function BrewLab() {
           p={[0, G + 0.55, d / 2 + 0.1]}
           w={6.4}
           h={1.05}
-          spec={{ title: 'BREW LAB', kn: 'ಬ್ರೂ ಲ್ಯಾಬ್', sub: 'SPECIALTY COFFEE · ROASTED IN BENGALURU', bg: '#2B2F45', fg: C.WALL_BUTTER }}
+          spec={{ title: 'BANYAN BREW', kn: 'ಆಲದ ಮರ ಕಾಫಿ', sub: 'SPECIALTY COFFEE · CHIKKAMAGALURU BEANS', bg: '#2B2F45', fg: C.WALL_BUTTER }}
           frame={C.TERRACOTTA}
         />
         <Box s={[w + 0.24, 0.22, d + 0.24]} p={[0, G + 0.02, 0]} c={C.TERRACOTTA} />
@@ -215,11 +215,11 @@ function ShipClub() {
           p={[0, FH - 0.55, d / 2 + 0.12]}
           w={9}
           h={0.9}
-          spec={{ title: 'SHIP CLUB', kn: 'ಶಿಪ್ ಕ್ಲಬ್', sub: 'CO-WORKING FOR BUILDERS · OPEN 24/7', bg: TEAL, fg: '#FFF6E5' }}
+          spec={{ title: 'THE SHALA HOUSE', kn: 'ಶಾಲಾ ಹೌಸ್', sub: 'YOGA AT 6 · CO-WORKING FROM 9', bg: TEAL, fg: '#FFF6E5' }}
           frame={C.WALL_WHITE}
         />
         <group position={[w / 2 + 0.25, FH * 2, d / 2 - 0.4]} rotation={[0, Math.PI / 2, 0]}>
-          <Sign p={[0, 0, 0]} w={4.6} h={1.1} spec={{ title: 'BUILD · SHIP · REPEAT', bg: '#2B2F45', fg: UI.SAFFRON }} frame={TEAL} />
+          <Sign p={[0, 0, 0]} w={4.6} h={1.1} spec={{ title: 'BREATHE · BUILD · REPEAT', bg: '#2B2F45', fg: UI.SAFFRON }} frame={TEAL} />
         </group>
         <Door p={[-7.2, 0, d / 2]} w={1.2} h={2.4} c={TEAL} frame="#2B2F45" />
       </group>
@@ -247,7 +247,7 @@ function ShipClub() {
   )
 }
 
-// --- The mural wall: HSR's signature ---------------------------------------------------
+// --- The mural wall: Gokulam's signature -----------------------------------------------
 
 function muralTexture(width: number, height: number) {
   const W = 2048
@@ -260,7 +260,7 @@ function muralTexture(width: number, height: number) {
   g.fillStyle = C.WALL_WHITE
   g.fillRect(0, 0, W, H)
   // big hand-painted shapes in the palette
-  const blocks = [C.FLAME, C.KERB_YELLOW, '#1F8A70', C.WALL_POWDER, C.WALL_PINK, C.TERRACOTTA, C.BMTC_BLUE]
+  const blocks = [C.SILK_MAROON, C.TURMERIC, '#1F8A70', C.PALACE_DOME, C.MARIGOLD, C.TERRACOTTA, C.BMTC_BLUE]
   for (let i = 0; i < 9; i++) {
     g.fillStyle = blocks[i % blocks.length]
     const x = (i / 9) * W + r() * 40
@@ -295,20 +295,21 @@ function muralTexture(width: number, height: number) {
     if (w > maxW) g.font = font((size * maxW) / w)
   }
   const panelW = ((MURAL.gate[0] - MURAL.x0) / span) * W * 0.9
-  fit('BUILD IN PUBLIC', H * 0.4, panelW, (sz) => `italic 800 ${sz}px ${display}`)
+  fit('MADE IN MYSURU', H * 0.4, panelW, (sz) => `italic 800 ${sz}px ${display}`)
   g.lineWidth = H * 0.05
   g.strokeStyle = '#2B2F45'
-  g.strokeText('BUILD IN PUBLIC', W * leftMid, H * 0.44)
+  g.strokeText('MADE IN MYSURU', W * leftMid, H * 0.44)
   g.fillStyle = '#FFF6E5'
-  g.fillText('BUILD IN PUBLIC', W * leftMid, H * 0.44)
-  fit('ಕಟ್ಟು · ಹಂಚು · ಬೆಳೆ', H * 0.26, ((MURAL.x1 - MURAL.gate[1]) / span) * W * 0.85, (sz) => `700 ${sz}px ${kn}`)
+  g.fillText('MADE IN MYSURU', W * leftMid, H * 0.44)
+  // "Nidhanave pradhana": slow and steady comes first. A Karnataka saying, and Mysuru's whole pace.
+  fit('ನಿಧಾನವೇ ಪ್ರಧಾನ', H * 0.3, ((MURAL.x1 - MURAL.gate[1]) / span) * W * 0.85, (sz) => `700 ${sz}px ${kn}`)
   g.lineWidth = H * 0.035
   g.strokeStyle = '#FFF6E5'
-  g.strokeText('ಕಟ್ಟು · ಹಂಚು · ಬೆಳೆ', W * rightMid, H * 0.42)
+  g.strokeText('ನಿಧಾನವೇ ಪ್ರಧಾನ', W * rightMid, H * 0.42)
   g.fillStyle = '#2B2F45'
-  g.fillText('ಕಟ್ಟು · ಹಂಚು · ಬೆಳೆ', W * rightMid, H * 0.42)
+  g.fillText('ನಿಧಾನವೇ ಪ್ರಧಾನ', W * rightMid, H * 0.42)
   g.font = `italic 800 ${H * 0.11}px ${display}`
-  g.fillText('BUILD · SHARE · GROW', W * rightMid, H * 0.7)
+  g.fillText('SLOW IS A SUPERPOWER', W * rightMid, H * 0.7)
   // painted speckle so it reads as paint, not print
   for (let i = 0; i < 6000; i++) {
     g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)'
@@ -369,7 +370,7 @@ function MuralWall() {
 
 function SectorPark() {
   const { x0, x1, z0, z1 } = SECTOR_PARK
-  const lawn = texMat('hsr-lawn', () => repeated(grassTex(), (x1 - x0) / 4, (z1 - z0) / 4), { rough: 0.95 })
+  const lawn = texMat('gokulam-lawn', () => repeated(grassTex(), (x1 - x0) / 4, (z1 - z0) / 4), { rough: 0.95 })
   const path = { c: C.PATH, rough: 0.9, grade: false, shadow: false }
   return (
     <>
@@ -418,35 +419,36 @@ function Bungalow(b: (typeof BUNGALOWS)[number]) {
   )
 }
 
-export function HSRWorld() {
+export function GokulamWorld() {
   return (
     <>
       <StaticMerge>
-        <HSRGround />
+        <GokulamGround />
         <BrewLab />
         <ShipClub />
         <MuralWall />
         <SectorPark />
-        {HSR_SHOPS.map((s) => (
+        {GOKULAM_SHOPS.map((s) => (
           <group key={s.x} position={[0, 0, 0]}>
-            <ShopUnit {...s} z={HSR_SHOP_Z} />
+            <ShopUnit {...s} z={GOKULAM_SHOP_Z} />
           </group>
         ))}
         {BUNGALOWS.map((b) => (
           <Bungalow key={b.seed} {...b} />
         ))}
-        {HSR_FILLERS.map((b) => (
+        {GOKULAM_FILLERS.map((b) => (
           <Building key={b.seed} {...b} />
         ))}
-        {HSR_TREES.map((t) =>
+        {GOKULAM_TREES.map((t) =>
           t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} />,
         )}
         <Scooter x={-31} z={-9.8} rot={Math.PI / 2} color={C.WALL_POWDER} />
         <Scooter x={19.6} z={-10} rot={Math.PI + 0.1} color={C.FLAME} />
-        <Background seed={131} metro={66} />
+        {/* Chamundi Hill closes the view down 4th Cross */}
+        <Background seed={131} church={false} hill={[40, -300]} />
       </StaticMerge>
       <KerbLines runs={KERBS} />
-      <Portal pose={HSR_PORTAL} />
+      <Portal pose={GOKULAM_PORTAL} />
     </>
   )
 }

@@ -113,7 +113,7 @@ function QuestionStep({ d, patch }: { d: Draft; patch: (p: Partial<Draft>) => vo
         label="YOUR ANSWER"
         value={d.appWhy}
         onChange={(appWhy) => patch({ appWhy })}
-        placeholder="I’ve been designing in Bengaluru for six years and…"
+        placeholder="I’ve been designing in Mysuru for six years and…"
         max={ANSWER_MAX}
       />
       <span className="cr-q-private">ONLY THE REVIEWERS SEE THIS · NEVER SHOWN IN THE CITY</span>
@@ -483,7 +483,7 @@ function PayStep({ d }: { d: Draft }) {
 }
 
 const ELSEWHERE: { kind: Exclude<PlaceKind, "district">; title: string; placeholder: string; label: string }[] = [
-  { kind: "blr", title: "OTHER IN BENGALURU", placeholder: "Jayanagar, Indiranagar, Malleshwaram…", label: "WHICH AREA?" },
+  { kind: "blr", title: "OTHER IN MYSURU", placeholder: "Saraswathipuram, Jayalakshmipuram, Hebbal…", label: "WHICH AREA?" },
   { kind: "city", title: "OTHER CITY", placeholder: "Pune, Mumbai, Delhi…", label: "WHICH CITY?" },
 ];
 
@@ -529,14 +529,14 @@ function HangoutStep({ d, patch }: { d: Draft; patch: (p: Partial<Draft>) => voi
       )}
       {district && !district.built && (
         <span className="cr-gender-note" style={{ margin: "8px 0 0" }}>
-          {district.title} isn’t built yet. You’ll be visiting Koramangala until it is.
+          {district.title} isn’t built yet. You’ll be visiting the Palace Quarter until it is.
         </span>
       )}
       {other && (
         <span className="cr-gender-note" style={{ margin: "8px 0 0" }}>
           {kind === "city"
-            ? "You’ll be visiting Bengaluru: you’ll hang out in Koramangala."
-            : "Your area isn’t built yet. You’ll be visiting Koramangala until it is."}
+            ? "You’ll be visiting Mysuru: you’ll hang out in the Palace Quarter."
+            : "Your area isn’t built yet. You’ll be visiting the Palace Quarter until it is."}
         </span>
       )}
     </div>

@@ -15,7 +15,7 @@ const W = 10
 const PITCH = (28 * Math.PI) / 180
 
 /**
- * Peepal Labs — an old Bengaluru house turned startup office.
+ * Chandana Labs — an old Mysuru house turned startup office.
  * Mint walls, Mangalore-tile gable roof, veranda with a balcony above.
  * Local +Z = front (faces 80 Feet Road after rotation).
  */
@@ -119,7 +119,7 @@ export function StartupHouse() {
         r={[0, Math.PI, 0]}
         w={3.2}
         h={0.95}
-        spec={{ title: 'PEEPAL LABS', sub: 'DESIGN · AI · TOOLS — NOW HIRING', bg: UI.INK, fg: UI.SAFFRON }}
+        spec={{ title: 'CHANDANA LABS', kn: 'ಚಂದನ ಲ್ಯಾಬ್ಸ್', sub: 'DESIGN · AI · TOOLS — NOW HIRING', bg: UI.INK, fg: UI.SAFFRON }}
         frame={C.WOOD}
         depth={0.08}
       />
