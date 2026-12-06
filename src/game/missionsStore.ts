@@ -88,7 +88,7 @@ const hostedSaidHi = () => {
 /** What the game already knows, mission by mission. */
 function facts(): Partial<Record<MissionId, boolean>> {
   return {
-    note: !!useMyStatus.getState().status,
+    note: HOSTED ? (useNammuru.getState().me?.work.length ?? 0) > 0 : !!useMyStatus.getState().status,
     reach: HOSTED ? hostedSaidHi() : useConnect.getState().items.some((c) => c.dir === 'out'),
     invite: HOSTED ? useNammuru.getState().posted : useInvites.getState().slots.some((s) => s.state !== 'available'),
   }
@@ -113,7 +113,7 @@ if (typeof window !== 'undefined') {
     useMyStatus.subscribe(check)
     useConnect.subscribe((s, p) => s.items !== p.items && check())
     useInvites.subscribe((s, p) => s.slots !== p.slots && check())
-    useNammuru.subscribe((s, p) => (s.talk !== p.talk || s.posted !== p.posted) && check())
+    useNammuru.subscribe((s, p) => (s.talk !== p.talk || s.posted !== p.posted || s.me !== p.me) && check())
     // through the portal: counts once you're out the other side
     useGame.subscribe((s, p) => {
       if (s.travel?.stage === 'reveal' && p.travel?.stage !== 'reveal') useMissions.getState().complete('cross')

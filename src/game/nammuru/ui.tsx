@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { HOSTED } from '@/lib/hosting'
 import { useGame } from '../store'
 import { useOnboarding } from '../onboarding'
-import { districtInfo, DISTRICTS, type DistrictId } from '../districts/registry'
+import { districtInfo, DISTRICTS, homeDistrict, type DistrictId } from '../districts/registry'
 import { isTyping, requestLook } from '../player/input'
 import { requestJump } from '../player/jump'
 import { useClock } from '../scene/time'
@@ -19,6 +19,12 @@ import {
   threadWith,
   useNammuru,
   katteLines,
+  MAX_WORK,
+  saveWork,
+  WORK_KINDS,
+  type Resident,
+  type Work,
+  type WorkKind,
 } from './platform'
 
 // NAMMURU UI: the dock (guide · katte · chats · your card), the walk guide, story cards at landmarks,
@@ -90,7 +96,7 @@ export function NammuruDock() {
     const onKey = (e: KeyboardEvent) => {
       const g = useGame.getState()
       if (g.phase !== 'play' || isTyping(e) || e.repeat || g.searchOpen || g.paused || g.portalOpen || g.travel) return
-      const map: Record<string, 'walk' | 'katte' | 'chats'> = { KeyG: 'walk', KeyK: 'katte', KeyT: 'chats' }
+      const map: Record<string, 'walk' | 'katte' | 'chats' | 'work'> = { KeyG: 'walk', KeyK: 'katte', KeyT: 'chats', KeyB: 'work' }
       const want = map[e.code]
       if (!want) {
         if (e.code === 'Escape' && useNammuru.getState().panel) {
@@ -109,7 +115,7 @@ export function NammuruDock() {
   if (!HOSTED || phase !== 'play') return null
   const liveIds = Object.keys(here)
   const faces = liveIds.slice(0, 4)
-  const tab = (id: 'walk' | 'katte' | 'chats', label: string, key: string, dot = false) => (
+  const tab = (id: 'walk' | 'katte' | 'chats' | 'work', label: string, key: string, dot = false) => (
     <button className={`nm-tab slant${panel === id ? ' nm-tab--on' : ''}`} onClick={() => openPanel(panel === id ? null : id)}>
       <span className="unslant">
         {label}
@@ -135,6 +141,7 @@ export function NammuruDock() {
       )}
       <div className="nm-tabs">
         {tab('walk', 'GUIDE', 'G')}
+        {tab('work', 'WORK', 'B')}
         {tab('katte', 'KATTE', 'K')}
         {state === 'member' && tab('chats', 'CHATS', 'T', unread)}
         {state === 'member' && me && (
@@ -495,6 +502,222 @@ function Thread({ other }: { other: string }) {
   )
 }
 
+// --- the work wall ----------------------------------------------------------------------------------
+
+const KIND_COLOUR: Record<string, string> = {
+  design: '#E0533D',
+  code: '#2F6B8F',
+  product: '#7A4FB5',
+  film: '#1F8A70',
+  writing: '#B8842A',
+  art: '#C2407A',
+  other: '#5A6275',
+}
+const kindLabel = (k: string) => WORK_KINDS.find((x) => x.id === k)?.label ?? 'Other'
+const domainOf = (link: string) => {
+  try {
+    return new URL(link).hostname.replace(/^www\./, '')
+  } catch {
+    return ''
+  }
+}
+
+/** Walk (or travel) to a resident: to where they're walking now, else to their spot. */
+export function findResident(id: string) {
+  const s = useNammuru.getState()
+  const r = s.residents.find((x) => x.id === id)
+  const g = useGame.getState()
+  const where = (s.here[id] as DistrictId | undefined) ?? (r ? homeDistrict(r.location) : g.district)
+  openPanel(null)
+  if (where !== g.district) g.startTravel(where, id)
+  else g.track(id)
+}
+
+function WorkCard({ w, who }: { w: Work; who: Resident }) {
+  const { uid, me, state } = useNammuru.getState()
+  const mine = who.id === uid
+  return (
+    <article className="nm-work">
+      <a className="nm-work-cover" href={w.link} target="_blank" rel="noopener noreferrer" style={{ ['--k' as string]: KIND_COLOUR[w.kind] }}>
+        <span className="nm-work-kind">{kindLabel(w.kind)}</span>
+        <span className="nm-work-title">{w.title}</span>
+        <span className="nm-work-domain">{domainOf(w.link)} ↗</span>
+      </a>
+      {w.line && <p className="nm-work-line">{w.line}</p>}
+      <div className="nm-work-by">
+        <Face id={who.id} name={who.name} size={24} />
+        <span className="nm-work-name">
+          {mine ? 'You' : who.name}
+          <em>{ago(w.t)}</em>
+        </span>
+        {!mine && (
+          <span className="nm-work-acts">
+            <button className="pp-btn slant" onClick={() => findResident(who.id)} title={`Walk to ${who.name}`}>
+              <span className="unslant">FIND</span>
+            </button>
+            {state === 'member' && me && (
+              <button className="pp-btn slant" onClick={() => openPanel('chats', who.id)}>
+                <span className="unslant">SAY HI</span>
+              </button>
+            )}
+          </span>
+        )}
+      </div>
+    </article>
+  )
+}
+
+function ShareWork({ onDone }: { onDone: () => void }) {
+  const me = useNammuru((s) => s.me)
+  const [title, setTitle] = useState('')
+  const [link, setLink] = useState('')
+  const [line, setLine] = useState('')
+  const [kind, setKind] = useState<WorkKind>('design')
+  const [err, setErr] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  if (!me) return null
+  const full = me.work.length >= MAX_WORK
+  const save = async () => {
+    const url = link.trim().startsWith('http') ? link.trim() : `https://${link.trim()}`
+    if (!title.trim()) return setErr('Give it a title.')
+    if (!/^https:\/\/[^\s.]+\.[^\s]+$/i.test(url)) return setErr('Add a link that starts with https:// (Behance, Dribbble, GitHub, Figma, YouTube, your site…).')
+    setSaving(true)
+    setErr(null)
+    try {
+      const item: Work = { id: Math.random().toString(36).slice(2, 10), title: title.trim().slice(0, 80), link: url.slice(0, 300), kind, line: line.trim().slice(0, 160), t: Date.now() }
+      await saveWork([item, ...me.work].slice(0, MAX_WORK))
+      useGame.getState().showToast('ON THE WALL · EVERYONE IN THE CITY CAN SEE IT', 'good')
+      onDone()
+    } catch {
+      setErr('Couldn’t save it. Check your connection and try again.')
+    }
+    setSaving(false)
+  }
+  return (
+    <div className="nm-share">
+      {full && <p className="nm-note">You have {MAX_WORK} pieces up. Take one down to add another.</p>}
+      <label className="nm-field">
+        <span>TITLE</span>
+        <input value={title} maxLength={80} placeholder="Redesigning the KSRTC ticket app" onChange={(e) => setTitle(e.target.value)} autoFocus />
+      </label>
+      <label className="nm-field">
+        <span>LINK</span>
+        <input value={link} maxLength={300} placeholder="https://www.behance.net/…" inputMode="url" onChange={(e) => setLink(e.target.value)} />
+      </label>
+      <label className="nm-field">
+        <span>ONE LINE ABOUT IT · OPTIONAL</span>
+        <input value={line} maxLength={160} placeholder="What it is, what you’d like feedback on" onChange={(e) => setLine(e.target.value)} />
+      </label>
+      <div className="nm-filters nm-filters--tight">
+        {WORK_KINDS.map((k) => (
+          <button key={k.id} className={`chip slant${kind === k.id ? ' chip--on' : ''}`} onClick={() => setKind(k.id)}>
+            <span className="unslant chip-name">{k.label.toUpperCase()}</span>
+          </button>
+        ))}
+      </div>
+      {err && <p className="nm-err">{err}</p>}
+      <div className="nm-share-acts">
+        <button className="pp-btn slant" onClick={onDone}>
+          <span className="unslant">CANCEL</span>
+        </button>
+        <button className="btn-primary slant" disabled={saving || full} onClick={save}>
+          <span className="unslant">{saving ? 'SAVING…' : 'PUT IT ON THE WALL ▸'}</span>
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function WorkWall() {
+  const residents = useNammuru((s) => s.residents)
+  const state = useNammuru((s) => s.state)
+  const me = useNammuru((s) => s.me)
+  const [kind, setKind] = useState<'all' | WorkKind>('all')
+  const [sharing, setSharing] = useState(false)
+  const all = residents
+    .flatMap((r) => r.work.map((w) => ({ w, who: r })))
+    .filter((x) => kind === 'all' || x.w.kind === kind)
+    .sort((a, b) => b.w.t - a.w.t)
+  const remove = async (id: string) => {
+    if (!me) return
+    try {
+      await saveWork(me.work.filter((w) => w.id !== id))
+    } catch {
+      useGame.getState().showToast('COULDN’T TAKE IT DOWN · TRY AGAIN', 'bad')
+    }
+  }
+  return (
+    <Sheet title="WORK WALL" kn="ನಮ್ಮ ಕೆಲಸ · what Mysuru is making" wide>
+      <p className="nm-lede">Projects, case studies, repos, reels. Open one, then find the person in the city and talk about it.</p>
+      {state === 'member' && me && !sharing && (
+        <div className="nm-share-cta">
+          <button className="btn-primary slant" onClick={() => setSharing(true)}>
+            <span className="unslant">SHARE YOUR WORK +</span>
+          </button>
+          {me.work.length > 0 && (
+            <span className="nm-mine">
+              Yours on the wall:{' '}
+              {me.work.map((w) => (
+                <span key={w.id} className="nm-mine-one">
+                  {w.title}
+                  <button onClick={() => remove(w.id)} aria-label={`Take down ${w.title}`} title="Take it down">
+                    ✕
+                  </button>
+                </span>
+              ))}
+            </span>
+          )}
+        </div>
+      )}
+      {state === 'member' && !me && <p className="nm-note">Move in first (V), then share your work here.</p>}
+      {sharing && <ShareWork onDone={() => setSharing(false)} />}
+      {!sharing && (
+        <>
+          <div className="nm-filters">
+            {[{ id: 'all' as const, label: 'ALL' }, ...WORK_KINDS.map((k) => ({ id: k.id, label: k.label.toUpperCase() }))].map((k) => (
+              <button key={k.id} className={`chip slant${kind === k.id ? ' chip--on' : ''}`} onClick={() => setKind(k.id)}>
+                <span className="unslant chip-name">{k.label}</span>
+              </button>
+            ))}
+          </div>
+          <div className="nm-scroll nm-wall">
+            {all.length === 0 ? (
+              <p className="nm-empty">{kind === 'all' ? 'Nothing on the wall yet. Be the first: a project, a case study, a repo, a reel.' : 'Nothing of this kind yet.'}</p>
+            ) : (
+              all.map(({ w, who }) => <WorkCard key={`${who.id}:${w.id}`} w={w} who={who} />)
+            )}
+          </div>
+        </>
+      )}
+    </Sheet>
+  )
+}
+
+/** A resident's shared work, in their card. */
+export function WorkList({ id }: { id: string }) {
+  const r = useNammuru((s) => s.residents.find((x) => x.id === id))
+  if (!r?.work.length) return null
+  return (
+    <section className="pp-section">
+      <h3>WORK</h3>
+      <ul className="pp-work">
+        {r.work.map((w) => (
+          <li key={w.id}>
+            <a href={w.link} target="_blank" rel="noopener noreferrer">
+              <span className="pp-work-kind" style={{ background: KIND_COLOUR[w.kind] }}>
+                {kindLabel(w.kind)}
+              </span>
+              <b>{w.title}</b>
+              <em>{domainOf(w.link)} ↗</em>
+            </a>
+            {w.line && <p>{w.line}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 // --- the profile panel's action -------------------------------------------------------------------
 
 /** In a resident's card: say hi (hosted build). Samples are made up and say so. */
@@ -540,6 +763,7 @@ export function NammuruPanels() {
       {panel === 'walk' && <WalkGuide />}
       {panel === 'katte' && <Katte />}
       {panel === 'chats' && <Chats />}
+      {panel === 'work' && <WorkWall />}
     </>
   )
 }

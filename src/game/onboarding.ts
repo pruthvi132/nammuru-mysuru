@@ -455,6 +455,8 @@ async function saveHosted(): Promise<{ ok: boolean; error?: string }> {
       links: { portfolio: p.portfolio ?? undefined, linkedin: p.linkedin ?? undefined, x: p.x ?? undefined },
       openToWork: p.open_to_work,
       note: useNammuru.getState().me?.note ?? null,
+      // the card form doesn't edit shared work: keep what's there
+      work: useNammuru.getState().me?.work ?? [],
     })
   } catch (e) {
     const code = (e as { code?: string })?.code

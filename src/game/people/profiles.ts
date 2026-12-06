@@ -14,6 +14,8 @@ export type Profile = {
   previously?: string
   /** Where they studied (Mysuru has a lot of colleges, and people ask). */
   college?: string
+  /** Work they've shared (hosted build): links out, newest first. */
+  work?: { id: string; title: string; link: string; kind: string; line: string; t: number }[]
   openToWork: boolean
   skills: string[]
   links: { portfolio?: string; linkedin?: string; x?: string }

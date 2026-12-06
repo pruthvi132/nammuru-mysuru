@@ -11,7 +11,7 @@ import { ConnectBlock, ConnectFlow } from './Connections'
 import { useNet } from '../net/useNet'
 import { districtInfo, placeLabel, type DistrictId } from '../districts/registry'
 import { HOSTED } from '@/lib/hosting'
-import { SayHi } from '../nammuru/ui'
+import { SayHi, WorkList } from '../nammuru/ui'
 
 const byId = (id: string | null) => (id ? getPeople().find((p) => p.id === id) : undefined)
 
@@ -166,6 +166,7 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
             <p>{p.previously}</p>
           </section>
         )}
+        {HOSTED && <WorkList id={p.id} />}
         {p.college && (
           <section className="pp-section">
             <h3>STUDIED AT</h3>

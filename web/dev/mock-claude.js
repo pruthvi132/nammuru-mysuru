@@ -19,13 +19,14 @@
   const subs = new Set()
   const save = () => {
     localStorage.setItem(KEY, JSON.stringify(store))
-    bc.postMessage({ t: 'db' })
+    // send the whole store: another page's localStorage can lag behind this message
+    bc.postMessage({ t: 'db', store })
     fire()
   }
   const fire = () => queueMicrotask(() => subs.forEach((f) => f()))
   bc.addEventListener('message', (e) => {
     if (e.data.t === 'db') {
-      store = load()
+      store = e.data.store ?? load()
       fire()
     }
   })

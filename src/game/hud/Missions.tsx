@@ -18,7 +18,7 @@ import { openPanel } from '../nammuru/platform'
 function go(id: MissionId) {
   const g = useGame.getState()
   if (PREVIEW) return useMissions.getState().complete(id)
-  if (id === 'note') return g.setStatusOpen(true)
+  if (id === 'note') return HOSTED ? openPanel('work') : g.setStatusOpen(true)
   if (id === 'invite') return HOSTED ? openPanel('katte') : g.setInvitesOpen(true)
   if (id === 'cross') {
     g.setPortalFor(null)

@@ -21,6 +21,27 @@ import { BOUNDS } from '@shared/net/config'
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Any = any
 
+/** A piece of work a resident shares: a link out, with a title and a line about it. */
+export type Work = {
+  id: string
+  title: string
+  link: string
+  kind: WorkKind
+  line: string
+  t: number
+}
+export type WorkKind = 'design' | 'code' | 'product' | 'film' | 'writing' | 'art' | 'other'
+export const WORK_KINDS: { id: WorkKind; label: string }[] = [
+  { id: 'design', label: 'Design' },
+  { id: 'code', label: 'Code' },
+  { id: 'product', label: 'Product' },
+  { id: 'film', label: 'Film & photo' },
+  { id: 'writing', label: 'Writing' },
+  { id: 'art', label: 'Art' },
+  { id: 'other', label: 'Other' },
+]
+export const MAX_WORK = 6
+
 export type Resident = {
   id: string
   name: string
@@ -29,6 +50,7 @@ export type Resident = {
   building: string
   previously: string
   college: string
+  work: Work[]
   location: string
   spot: string
   character: string
@@ -50,7 +72,7 @@ type State = {
   residents: Resident[]
   /** ids of residents in the city right now, and where */
   here: Record<string, string>
-  panel: null | 'katte' | 'chats' | 'walk'
+  panel: null | 'katte' | 'chats' | 'walk' | 'work'
   chatWith: string | null
   /** talk docs: mine, and everyone who has written to me */
   talk: Record<string, { to: string[]; msgs: Record<string, { x: string; t: number }[]> }>
@@ -108,6 +130,7 @@ function sanitize(id: string, d: Record<string, unknown>): Resident {
     building: str(d.building, 120),
     previously: str(d.previously, 80),
     college: str(d.college, 80),
+    work: readWork(d.work),
     location: str(d.location, 40) || 'Palace Quarter',
     spot: str(d.spot, 40),
     character: str(d.character, 40) || 'designer',
@@ -118,6 +141,22 @@ function sanitize(id: string, d: Record<string, unknown>): Resident {
     joinedAt: typeof d.joinedAt === 'number' ? d.joinedAt : Date.now(),
     updatedAt: typeof d.updatedAt === 'number' ? d.updatedAt : Date.now(),
   }
+}
+
+function readWork(v: unknown): Work[] {
+  if (!Array.isArray(v)) return []
+  const kinds = new Set(WORK_KINDS.map((k) => k.id))
+  return (v as Record<string, unknown>[])
+    .map((w) => ({
+      id: str(w?.id, 24) || Math.random().toString(36).slice(2, 10),
+      title: str(w?.title, 80),
+      link: https(w?.link) ?? '',
+      kind: (kinds.has(w?.kind as WorkKind) ? w.kind : 'other') as WorkKind,
+      line: str(w?.line, 160),
+      t: typeof w?.t === 'number' ? w.t : 0,
+    }))
+    .filter((w) => w.title && w.link)
+    .slice(0, MAX_WORK)
 }
 
 /** A resident as the directory's row shape, so the city's own people code places and draws them. */
@@ -145,8 +184,19 @@ function toRow(r: Resident): ProfileRow {
   } as unknown as ProfileRow
 }
 
+const openedAt = Date.now()
+const seenWork = new Set<string>()
+
 function applyResidents(list: Resident[]) {
   const { uid } = useNammuru.getState()
+  // someone shared new work while you're here: say so once
+  for (const r of list)
+    for (const w of r.work) {
+      const key = `${r.id}:${w.id}`
+      if (seenWork.has(key)) continue
+      seenWork.add(key)
+      if (r.id !== uid && w.t > openedAt) useGame.getState().showToast(`${r.name.toUpperCase()} SHARED NEW WORK · PRESS B`, 'info')
+    }
   const me = list.find((r) => r.id === uid) ?? null
   const rows = list.map(toRow)
   const slots = place(rows)
@@ -155,7 +205,7 @@ function applyResidents(list: Resident[]) {
   useDirectory.setState({
     real: rows
       .filter((r) => r.id !== uid)
-      .map((r) => ({ ...rowToProfile(r, slots.get(r.id)!), college: byId.get(r.id)?.college || undefined })),
+      .map((r) => ({ ...rowToProfile(r, slots.get(r.id)!), college: byId.get(r.id)?.college || undefined, work: byId.get(r.id)?.work ?? [] })),
     me: me ? toRow(me) : null,
     userId: uid,
     loaded: true,
@@ -204,6 +254,15 @@ export async function saveCard(card: Omit<Resident, 'id' | 'joinedAt' | 'updated
   if (!db || !uid) throw new Error('not signed in')
   const body = { ...card, joinedAt: me?.joinedAt ?? Date.now(), updatedAt: Date.now() }
   await queue(() => db.doc(`residents/${uid}`).set(JSON.parse(JSON.stringify(body))))
+}
+
+/** Replace your list of shared work (newest first). */
+export async function saveWork(work: Work[]) {
+  const { uid, me } = useNammuru.getState()
+  if (!db || !uid || !me) throw new Error('no card')
+  const clean = JSON.parse(JSON.stringify(work.slice(0, MAX_WORK)))
+  useNammuru.setState({ me: { ...me, work: clean } })
+  await queue(() => db.doc(`residents/${uid}`).update({ work: clean, updatedAt: Date.now() }))
 }
 
 // --- live city (room presence) --------------------------------------------------------------------
