@@ -13,6 +13,9 @@ export type VerifyResult = 'ok' | 'wrong' | 'error'
 
 export const cleanCode = (raw: string) => raw.replace(/\D/g, '').slice(0, CODE_LENGTH)
 
+/** Where the email's sign-in link brings you back to: this page (the game, or /admin). */
+export const linkBack = () => (typeof window === 'undefined' ? undefined : window.location.origin + window.location.pathname)
+
 export async function verifyEmailCode(email: string, code: string): Promise<VerifyResult> {
   if (!supabase) return 'error'
   const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: cleanCode(code), type: 'email' })

@@ -7,8 +7,9 @@ const key = process.env.SUPABASE_PUBLISHABLE_KEY
 export const supabase: SupabaseClient | null =
   url && key
     ? createClient(url, key, {
-        // sign-in is by emailed code only (src/lib/otp.ts): a link in the URL never signs anyone in
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: 'pkce' },
+        // sign-in is by emailed code (src/lib/otp.ts) or, while Supabase sends its default email (no custom SMTP,
+        // so the template can't show the code), by the email's sign-in link: opened on any device, it signs that browser in
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' },
       })
     : null
 

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { supabase } from '@/lib/supabase'
+import { linkBack } from '@/lib/otp'
 import { DEFAULT_CHARACTER, genderOf, type Gender } from './characters/roster'
 import { refreshDirectory, useDirectory } from './people/directory'
 import { getDistrict } from './districts/active'
@@ -277,7 +278,7 @@ export async function sendEmailCode(email: string) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return useOnboarding.setState({ error: 'That email doesn’t look right.' })
   ob.patch({ pendingSubmit: true })
   useOnboarding.setState({ mail: 'sending', error: null })
-  const { error } = await supabase.auth.signInWithOtp({ email: email.trim() })
+  const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: linkBack() } })
   if (error) useOnboarding.setState({ mail: 'error', error: error.message })
   else useOnboarding.setState({ mail: 'sent' })
 }
