@@ -146,7 +146,7 @@ export const PEOPLE: Profile[] = [
     character: 'pm',
     path: [
       [-6.4, -11],
-      [-6.4, -30],
+      [-6.4, -25],
     ],
     pause: 3,
   },

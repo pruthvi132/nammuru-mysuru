@@ -61,8 +61,9 @@ export function Intro() {
         </div>
       ) : (
         <div className="intro-title">
-          <div className="intro-kicker">PEOPLE OF</div>
+          <div className="intro-kicker">NAMMURU</div>
           <h1>MYSURU</h1>
+          <p className="intro-kn" lang="kn">ನಮ್ಮೂರು ಮೈಸೂರು</p>
           <p>Walk the palace city. Meet the people who build it.</p>
           {!me && <p className="intro-note">You’ll arrive invisible — become visible whenever you’re ready.</p>}
         </div>

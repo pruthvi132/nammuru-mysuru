@@ -1,5 +1,6 @@
 import { C } from '@/lib/palette'
 import type { SignSpec } from './textures'
+import type { CollegeSpec } from './world/mysuru/College'
 
 // Mysuru, the Palace Quarter (Devaraja Mohalla) — one hand-placed intersection (design.md §6.4).
 // Palace Road runs along Z toward Amba Vilas Palace (−Z, in the Background); Sayyaji Rao Road along X.
@@ -130,15 +131,54 @@ export const BUS_STOP = { x: 24, z: 6.9, rot: Math.PI }
 
 const H = Math.PI / 2
 export const FILLERS: BuildingSpec[] = [
-  { x: -14.5, z: -31, rot: H, w: 12, d: 11, floors: 3, wall: C.WALL_POWDER, accent: C.WALL_WHITE, seed: 3 },
-  { x: 14.5, z: -31, rot: -H, w: 12, d: 11, floors: 3, wall: C.SANDSTONE, stilt: true, seed: 4 },
   { x: 14.5, z: -46, rot: -H, w: 12, d: 11, floors: 2, wall: C.WALL_MINT, accent: C.WALL_BUTTER, seed: 5 },
-  { x: -14.5, z: -46, rot: H, w: 12, d: 11, floors: 3, wall: C.HERITAGE_CREAM, accent: C.TERRACOTTA, seed: 6 },
   { x: -14.5, z: 30.5, rot: H, w: 12, d: 11, floors: 3, wall: C.WALL_SALMON, accent: C.WALL_WHITE, seed: 9 },
   { x: -31.5, z: -14, rot: 0, w: 12, d: 11, floors: 3, wall: C.WALL_MINT, accent: C.TERRACOTTA, seed: 10 },
-  { x: -31.5, z: 14, rot: Math.PI, w: 12, d: 11, floors: 2, wall: C.WALL_POWDER, accent: C.WALL_WHITE, seed: 11 },
   { x: 38.5, z: 14, rot: Math.PI, w: 10, d: 10, floors: 3, wall: C.WALL_PINK, accent: C.WALL_WHITE, seed: 12, tanks: 1 },
 ]
+
+/** Palace Road is college road: Maharaja's, Mysore Medical College and Maharani's line it; CAVA is on Sayyaji Rao Road. */
+export const COLLEGES: CollegeSpec[] = [
+  {
+    id: 'maharajas', x: -14.5, z: -31, rot: H, w: 14, d: 11, floors: 2, style: 'classical', wall: C.HERITAGE_CREAM,
+    sign: { title: "MAHARAJA'S COLLEGE", kn: 'ಮಹಾರಾಜ ಕಾಲೇಜು', sub: 'UNIVERSITY OF MYSORE', bg: C.SILK_MAROON, fg: C.SILK_GOLD },
+    board: { lx: 4.8 },
+  },
+  {
+    id: 'mmc', x: 14.5, z: -31, rot: -H, w: 14, d: 11, floors: 2, style: 'saracenic', wall: C.SANDSTONE, accent: C.PALACE_DOME,
+    sign: { title: 'MYSORE MEDICAL COLLEGE', kn: 'ಮೈಸೂರು ವೈದ್ಯಕೀಯ ಕಾಲೇಜು', sub: '& RESEARCH INSTITUTE · 1924', bg: '#2F5D7A', fg: '#FFF6E5' },
+    board: { lx: -4.8, w: 4 },
+  },
+  {
+    id: 'maharanis', x: -14.5, z: -46, rot: H, w: 12, d: 11, floors: 2, style: 'classical', wall: C.WALL_SALMON,
+    sign: { title: "MAHARANI'S COLLEGE", kn: 'ಮಹಾರಾಣಿ ಕಾಲೇಜು', sub: 'ARTS · SCIENCE · COMMERCE', bg: C.SILK_MAROON, fg: C.SILK_GOLD },
+    board: { lx: -4.4, bz: 3.0 },
+  },
+  {
+    id: 'cava', x: -31.5, z: 14, rot: Math.PI, w: 13, d: 11, floors: 2, style: 'art', wall: C.HERITAGE_CREAM,
+    sign: { title: 'CAVA', kn: 'ಚಾಮರಾಜೇಂದ್ರ ದೃಶ್ಯಕಲಾ ಅಕಾಡೆಮಿ', sub: 'ACADEMY OF VISUAL ARTS · 1906', bg: '#1C1F2B', fg: C.TURMERIC },
+    board: { lx: -4.8 },
+  },
+]
+
+/** Everywhere else Mysuru goes to study, on a fingerpost at the circle. */
+export const COLLEGE_SIGNPOST = {
+  x: 7.2,
+  z: 6.8,
+  rot: 0,
+  boards: [
+    'UNIVERSITY OF MYSORE',
+    'SJCE · JSS STU',
+    'NIE',
+    'VVCE · GOKULAM',
+    'JSS MEDICAL COLLEGE',
+    "ST PHILOMENA'S COLLEGE",
+    "YUVARAJA'S COLLEGE",
+    'AIISH',
+    'SDMIMD',
+    'AMRITA MYSURU',
+  ].map((title) => ({ title, bg: '#2F6B4F', fg: '#FFF6E5' })),
+}
 
 export type TreeSpec = { x: number; z: number; s: number; seed: number; kind: 'rain' | 'gulmohar' }
 export const TREES: TreeSpec[] = [
@@ -172,6 +212,10 @@ export const LANDMARKS = [
   { x: -15, z: 11, r: 9, label: 'CHANDANA LABS' },
   { x: -34, z: -7, r: 4.5, label: 'FLOWER & KUMKUM STALL' },
   { x: -16, z: -11, r: 9, label: 'CHAMUNDI RESIDENCY' },
+  { x: -8, z: -31, r: 8, label: "MAHARAJA'S COLLEGE" },
+  { x: 8, z: -31, r: 8, label: 'MYSORE MEDICAL COLLEGE' },
+  { x: -8, z: -46, r: 7, label: "MAHARANI'S COLLEGE" },
+  { x: -31.5, z: 7, r: 8, label: 'CAVA · ACADEMY OF VISUAL ARTS' },
   { x: -3.6, z: -27, r: 5, label: 'TONGA STAND' },
   { x: 0, z: -40, r: 9, label: 'PALACE ROAD' },
 ]
@@ -224,6 +268,39 @@ box(21.8, 26.2, 7.2, 7.95, 0, 3) // bus stop back panel + bench
 box(21.8, 26.2, 5.6, 7.95, 2.5, 3.2) // roof (camera)
 
 for (const b of FILLERS) footprint(b.x, b.z, b.w, b.d, b.rot)
+
+/** A box given in a building's own frame (local +Z = its street front), turned into the world. */
+export function localBox(out: AABB[], b: { x: number; z: number; rot: number }, lx0: number, lx1: number, lz0: number, lz1: number, y0 = 0, y1 = 30) {
+  const c = Math.cos(b.rot)
+  const s = Math.sin(b.rot)
+  const xs: number[] = []
+  const zs: number[] = []
+  for (const lx of [lx0, lx1])
+    for (const lz of [lz0, lz1]) {
+      xs.push(b.x + c * lx + s * lz)
+      zs.push(b.z - s * lx + c * lz)
+    }
+  out.push({ min: [Math.min(...xs), y0, Math.min(...zs)], max: [Math.max(...xs), y1, Math.max(...zs)] })
+}
+
+/** Where a college's name board stands, in its own frame (shared by the board and its colliders). */
+export const boardOf = (c: CollegeSpec) => ({ lx: c.board.lx, z: c.d / 2 + (c.board.bz ?? 2.2), w: c.board.w ?? 3.6 })
+
+/** Colliders for a college: its block, and the portico / entrance bay / canopy pillars in front. */
+export function collegeColliders(out: AABB[], c: CollegeSpec) {
+  const f = c.d / 2
+  localBox(out, c, -c.w / 2, c.w / 2, -f, f)
+  const b = boardOf(c)
+  for (const sx of [-1, 1]) localBox(out, c, b.lx + sx * (b.w / 2 - 0.15) - 0.12, b.lx + sx * (b.w / 2 - 0.15) + 0.12, b.z - 0.2, b.z + 0.08, 0, 3)
+  if (c.style === 'modern') for (const sx of [-2, 2]) localBox(out, c, sx - 0.25, sx + 0.25, f + 1.85, f + 2.35, 0, 3.3)
+  else if (c.style === 'saracenic') localBox(out, c, -2.1, 2.1, f, f + 1.3)
+  else {
+    for (const cx of [-2.4, -0.8, 0.8, 2.4]) localBox(out, c, cx - 0.32, cx + 0.32, f + 1.28, f + 1.92)
+    if (c.style === 'art') for (const sx of [4.0, 5.3]) localBox(out, c, sx - 0.45, sx + 0.45, f + 0.85, f + 1.75, 0, 2.4)
+  }
+}
+for (const c of COLLEGES) collegeColliders(colliders, c)
+box(COLLEGE_SIGNPOST.x - 0.25, COLLEGE_SIGNPOST.x + 0.25, COLLEGE_SIGNPOST.z - 0.25, COLLEGE_SIGNPOST.z + 0.25, 0, 6)
 
 for (const t of TREES) box(t.x - 0.45 * t.s, t.x + 0.45 * t.s, t.z - 0.45 * t.s, t.z + 0.45 * t.s, 0, 4)
 

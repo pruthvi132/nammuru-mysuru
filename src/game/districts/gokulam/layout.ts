@@ -1,6 +1,8 @@
 import { C } from '@/lib/palette'
 import { BASE, type AABB, type BuildingSpec, type ShopSpec, type TreeSpec } from '../../layout'
 import { portalColliders } from '../palace'
+import { collegeColliders } from '../../layout'
+import type { CollegeSpec } from '../../world/mysuru/College'
 
 // Gokulam 3rd Stage, Mysuru — the café, yoga and indie builder district.
 // Calmer and greener than the Palace Quarter: a wide avenue (Gokulam Main Road) with a planted
@@ -67,12 +69,28 @@ export const BUNGALOWS: (BuildingSpec & { gate: number })[] = [
 
 /** Blocks that frame the streets — not hero buildings. */
 export const GOKULAM_FILLERS: BuildingSpec[] = [
-  { x: 15, z: -32, rot: -H, w: 12, d: 11, floors: 4, wall: C.WALL_SALMON, stilt: true, seed: 311 },
-  { x: -15, z: -45, rot: H, w: 10, d: 9, floors: 3, wall: C.WALL_MINT, accent: C.WALL_WHITE, seed: 312 },
-  { x: 15, z: -45, rot: -H, w: 10, d: 9, floors: 3, wall: C.WALL_BUTTER, seed: 313 },
   { x: -34, z: 30, rot: Math.PI, w: 12, d: 11, floors: 3, wall: C.WALL_BUTTER, accent: C.TERRACOTTA, seed: 314 },
   { x: -16, z: 33, rot: Math.PI, w: 12, d: 10, floors: 4, wall: C.WALL_POWDER, stilt: true, seed: 315 },
   { x: 2, z: 36, rot: Math.PI, w: 12, d: 10, floors: 3, wall: C.WALL_SALMON, accent: C.WALL_WHITE, seed: 316 },
+]
+
+/** 4th Cross is the engineering colleges' road: VVCE (really in Gokulam 3rd Stage), SJCE and NIE. */
+export const GOKULAM_COLLEGES: CollegeSpec[] = [
+  {
+    id: 'vvce', x: 15, z: -32, rot: -H, w: 12, d: 11, floors: 4, style: 'modern', wall: '#E4DFD5', accent: C.SILK_MAROON,
+    sign: { title: 'VIDYAVARDHAKA COLLEGE OF ENGINEERING', kn: 'ವಿದ್ಯಾವರ್ಧಕ ಎಂಜಿನಿಯರಿಂಗ್ ಕಾಲೇಜು', sub: 'VVCE · GOKULAM 3RD STAGE', bg: C.SILK_MAROON, fg: '#FFF6E5' },
+    board: { lx: 4.4, bz: 2.0, w: 4.2 },
+  },
+  {
+    id: 'sjce', x: -15, z: -45, rot: H, w: 10, d: 9, floors: 3, style: 'modern', wall: '#DCD6CB', accent: '#2F5D7A',
+    sign: { title: 'SJCE', kn: 'ಎಸ್‌ಜೆಸಿಇ', sub: 'JSS SCIENCE & TECHNOLOGY UNIVERSITY', bg: '#2F5D7A', fg: '#FFF6E5' },
+    board: { lx: -3.9, bz: 2.0, w: 3.2 },
+  },
+  {
+    id: 'nie', x: 15, z: -45, rot: -H, w: 10, d: 9, floors: 3, style: 'modern', wall: '#E6E0D2', accent: C.OCHRE,
+    sign: { title: 'NIE', kn: 'ಎನ್‌ಐಇ', sub: 'THE NATIONAL INSTITUTE OF ENGINEERING', bg: '#1C1F2B', fg: C.TURMERIC },
+    board: { lx: 3.9, bz: 2.0, w: 3.2 },
+  },
 ]
 
 // Rain trees line the sector road and 27th Main; gulmohars in the median.
@@ -148,6 +166,7 @@ for (const b of BUNGALOWS) {
   }
 }
 for (const b of GOKULAM_FILLERS) footprint(b.x, b.z, b.w, b.d, b.rot)
+for (const c of GOKULAM_COLLEGES) collegeColliders(gokulamColliders, c)
 for (const t of GOKULAM_TREES) {
   const r = t.kind === 'gulmohar' ? 0.3 : 0.45 * t.s
   box(t.x - r, t.x + r, t.z - r, t.z + r, 0, 4)

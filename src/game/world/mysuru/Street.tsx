@@ -11,7 +11,7 @@ import { daylight } from '../../scene/time'
 import { repeated, rng, stripeTex } from '../../textures'
 import { Box, Cyl, Sign, type V3 } from '../kit'
 
-// The Palace Quarter's street life (People of Mysuru): Dodda Gadiyara, the flower & kumkum stall, the tonga.
+// The Palace Quarter's street life (Nammuru Mysuru): Dodda Gadiyara, the flower & kumkum stall, the tonga.
 
 // --- Dodda Gadiyara: the Silver Jubilee clock tower ----------------------------------------------
 

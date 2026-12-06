@@ -1,8 +1,10 @@
 <div align="center">
 
-# People of Mysuru
+# Nammuru Mysuru · ನಮ್ಮೂರು ಮೈಸೂರು
 
 ### Walk the palace city. Meet the people who build it.
+
+*Nammuru* is Kannada for "our town".
 
 A stylised 3D Mysuru you walk through in the browser. Every character is a real designer or builder. Find them around the Palace and in Gokulam, see what they're building, and say hi.
 
@@ -24,10 +26,12 @@ Built on [People of City](FOUNDATION.md), the open foundation behind People of B
 - **A tonga** waiting on Palace Road.
 - **The 201 to Chamundi Hill** at the city bus stop.
 - **On the horizon:** Chamundi Hill with the temple gopura on top, and St Philomena's twin spires.
+- **College road.** Maharaja's College, Mysore Medical College and Maharani's College line Palace Road; CAVA (the Chamarajendra Academy of Visual Arts) is on Sayyaji Rao Road. Each has its name board out front, in Kannada and English.
+- **The college signpost** at Sayyaji Rao Circle points to the rest: University of Mysore, SJCE · JSS STU, NIE, VVCE, JSS Medical College, St Philomena's, Yuvaraja's, AIISH, SDMIMD, Amrita Mysuru.
 
-**Gokulam (3rd Stage)**, through the portal: Banyan Brew, the Shala House (yoga at 6, co-working from 9), Hotel Annapoorna, an elaneeru stand, independent houses, and the mural wall: *MADE IN MYSURU · ನಿಧಾನವೇ ಪ್ರಧಾನ*.
+**Gokulam (3rd Stage)**, through the portal: 4th Cross is the engineering colleges' road, with VVCE (which really is in Gokulam 3rd Stage), SJCE and NIE. Also Banyan Brew, the Shala House (yoga at 6, co-working from 9), Hotel Annapoorna, an elaneeru stand, independent houses, and the mural wall: *MADE IN MYSURU · ನಿಧಾನವೇ ಪ್ರಧಾನ*.
 
-**Coming soon** in the portal: Vijayanagar, Kuvempunagar, Chamundi Hill.
+**Coming soon** in the portal: Vijayanagar, Manasagangotri (the University of Mysore campus), Chamundi Hill.
 
 <table>
 <tr>
@@ -35,7 +39,11 @@ Built on [People of City](FOUNDATION.md), the open foundation behind People of B
 <td><img src="docs/mysuru/sayyaji-rao-road.jpg" alt="Shops on Sayyaji Rao Road: Iyengar's Bakery, Mysore Silk House, Gandhada Angadi"></td>
 </tr>
 <tr>
-<td><img src="docs/mysuru/tonga.jpg" alt="A tonga on Palace Road"></td>
+<td><img src="docs/mysuru/college-road.jpg" alt="Maharaja's and Maharani's College name boards on Palace Road"></td>
+<td><img src="docs/mysuru/college-signpost.jpg" alt="The college signpost at Sayyaji Rao Circle"></td>
+</tr>
+<tr>
+<td><img src="docs/mysuru/cava.jpg" alt="CAVA, the Chamarajendra Academy of Visual Arts, with its mural and sculptures"></td>
 <td><img src="docs/mysuru/gokulam-mural.jpg" alt="The Gokulam mural: Made in Mysuru, Nidhanave Pradhana"></td>
 </tr>
 </table>
@@ -66,7 +74,7 @@ Before sharing: `npm test && npx tsc --noEmit -p . && npm run build`
 
 1. Import this repo into [Vercel](https://vercel.com/new). It's a standard Next.js app.
 2. Optional: add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` in the project's environment variables for the social layer.
-3. When you have a domain, set it in `src/lib/site.ts` (`SITE_URL`, hosts) and `src/lib/server/env.ts` (`PRODUCTION_URL`). They're set to `people-of-mysuru.vercel.app` for now.
+3. When you have a domain, set it in `src/lib/site.ts` (`SITE_URL`, hosts) and `src/lib/server/env.ts` (`PRODUCTION_URL`). They're set to `nammuru-mysuru.vercel.app` for now.
 
 ## Where Mysuru lives in the code
 
@@ -76,6 +84,7 @@ Before sharing: `npm test && npx tsc --noEmit -p . && npm run build`
 | Illumination schedule | `src/game/scene/illumination.ts` |
 | Chamundi Hill, St Philomena's | `src/game/world/mysuru/Skyline.tsx` |
 | Clock tower, stall, tonga | `src/game/world/mysuru/Street.tsx` |
+| Colleges, name boards, signpost | `src/game/world/mysuru/College.tsx`; which college stands where: `COLLEGES` in `src/game/layout.ts`, `GOKULAM_COLLEGES` in `src/game/districts/gokulam/layout.ts` |
 | Palace Quarter layout, signs | `src/game/layout.ts`, `src/game/districts/palace.ts` |
 | Gokulam | `src/game/districts/gokulam/` |
 | Districts list | `src/game/districts/registry.ts` |

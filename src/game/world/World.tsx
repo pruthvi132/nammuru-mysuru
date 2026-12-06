@@ -1,6 +1,6 @@
 'use client'
 
-import { FILLERS } from '../layout'
+import { COLLEGES, COLLEGE_SIGNPOST, FILLERS } from '../layout'
 import { PALACE_PORTAL } from '../districts/palace'
 import { Portal } from './Portal'
 import { Apartment } from './Apartment'
@@ -17,6 +17,7 @@ import { StaticMerge } from './StaticMerge'
 import { StreetPoles } from './StreetPoles'
 import { StreetTrees } from './Trees'
 import { PalaceLights } from './mysuru/Palace'
+import { College, CollegeSignpost } from './mysuru/College'
 import { ClockHands, ClockTower, MarketStall, Tonga } from './mysuru/Street'
 
 export function World() {
@@ -36,6 +37,10 @@ export function World() {
         <StreetPoles />
         <StreetTrees />
         <StreetLife />
+        {COLLEGES.map((c) => (
+          <College key={c.id} {...c} />
+        ))}
+        <CollegeSignpost {...COLLEGE_SIGNPOST} />
         <ClockTower />
         <MarketStall />
         <Tonga />

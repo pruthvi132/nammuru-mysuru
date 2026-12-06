@@ -51,7 +51,7 @@ export const C = {
   SIGN_RED: '#A8321F',
   INTERIOR: '#5B4A40',
 
-  // Mysuru (People of Mysuru additions). The palace: grey granite under deep pink marble domes and
+  // Mysuru (Nammuru Mysuru additions). The palace: grey granite under deep pink marble domes and
   // one gilded dome. The city: Mysore silk, sandalwood, kumkum, turmeric and jasmine.
   PALACE_GRANITE: '#AEABA5',
   PALACE_GRANITE_DARK: '#93908A',

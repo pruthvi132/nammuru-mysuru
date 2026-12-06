@@ -15,11 +15,13 @@ import { Scooter } from '../../world/Props'
 import { ShopUnit } from '../../world/ShopRow'
 import { Bush, Gulmohar, RainTree } from '../../world/Trees'
 import { Background } from '../../world/Background'
+import { College } from '../../world/mysuru/College'
 import { StaticMerge } from '../../world/StaticMerge'
 import { Portal } from '../../world/Portal'
 import {
   BREW_LAB,
   BUNGALOWS,
+  GOKULAM_COLLEGES,
   GOKULAM_FILLERS,
   GOKULAM_PORTAL,
   GOKULAM_SHOPS,
@@ -438,6 +440,9 @@ export function GokulamWorld() {
         ))}
         {GOKULAM_FILLERS.map((b) => (
           <Building key={b.seed} {...b} />
+        ))}
+        {GOKULAM_COLLEGES.map((c) => (
+          <College key={c.id} {...c} />
         ))}
         {GOKULAM_TREES.map((t) =>
           t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} />,

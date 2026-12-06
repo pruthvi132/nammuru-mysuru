@@ -11,7 +11,7 @@ import { palaceGlow, palaceLitTarget } from '../../scene/illumination'
 import { useGame } from '../../store'
 import { Box, Cyl, type V3 } from '../kit'
 
-// AMBA VILAS — Mysore Palace, at the far end of Palace Road (People of Mysuru).
+// AMBA VILAS — Mysore Palace, at the far end of Palace Road (Nammuru Mysuru).
 // Background only: you see it down the street, over the fort wall, never walk to it.
 // Three storeys of grey granite, deep pink marble domes on the towers, and a five-storey central
 // tower under a gilded dome. Facade faces +Z (toward the city). Everything is built from the kit, so

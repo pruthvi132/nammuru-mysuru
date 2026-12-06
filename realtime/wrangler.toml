@@ -98,7 +98,7 @@ invocation_logs = false
 ENV_NAME = "production"
 SUPABASE_URL = "https://YOUR_PRODUCTION_PROJECT_REF.supabase.co"
 SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YOUR_KEY"
-ALLOWED_ORIGINS = "https://people-of-mysuru.vercel.app"
+ALLOWED_ORIGINS = "https://nammuru-mysuru.vercel.app"
 
 [[env.production.durable_objects.bindings]]
 name = "ROOM"

@@ -3,7 +3,7 @@ import { C } from '@/lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'palace' | 'gokulam' | 'vijayanagar' | 'kuvempunagar' | 'chamundi'
+export type DistrictId = 'palace' | 'gokulam' | 'vijayanagar' | 'manasagangotri' | 'chamundi'
 
 export type DistrictInfo = {
   id: DistrictId
@@ -20,7 +20,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'palace', name: 'Palace Quarter', title: 'PALACE QUARTER', kn: 'ಅರಮನೆ ಪ್ರದೇಶ', identity: 'Heritage · Craft · Founder district', accent: C.SILK_MAROON, built: true },
   { id: 'gokulam', name: 'Gokulam', title: 'GOKULAM', kn: 'ಗೋಕುಲಂ', identity: 'Café · Yoga · Indie builder district', accent: '#1F8A70', built: true },
   { id: 'vijayanagar', name: 'Vijayanagar', title: 'VIJAYANAGAR', kn: 'ವಿಜಯನಗರ', identity: 'New Mysuru · Startup district', accent: C.BMTC_BLUE, built: false },
-  { id: 'kuvempunagar', name: 'Kuvempunagar', title: 'KUVEMPUNAGAR', kn: 'ಕುವೆಂಪುನಗರ', identity: 'Students · Makers district', accent: '#3E5C8A', built: false },
+  { id: 'manasagangotri', name: 'Manasagangotri', title: 'MANASAGANGOTRI', kn: 'ಮಾನಸಗಂಗೋತ್ರಿ', identity: 'University of Mysore campus', accent: '#3E5C8A', built: false },
   { id: 'chamundi', name: 'Chamundi Hill', title: 'CHAMUNDI HILL', kn: 'ಚಾಮುಂಡಿ ಬೆಟ್ಟ', identity: '1,000 steps up', accent: C.TERRACOTTA, built: false },
 ]
 

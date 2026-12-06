@@ -8,7 +8,7 @@ import { mat } from '../../materials'
 import { rng } from '../../textures'
 import { Box, Cyl } from '../kit'
 
-// Mysuru's horizon (People of Mysuru): silhouettes only, dissolving into the haze (design.md §6.3).
+// Mysuru's horizon (Nammuru Mysuru): silhouettes only, dissolving into the haze (design.md §6.3).
 // Chamundi Hill to the south-east with the temple tower on top; St Philomena's twin spires to the north.
 
 /** A long, low ridge: a flattened half-sphere with a few soft bumps, low-poly and flat-shaded. */

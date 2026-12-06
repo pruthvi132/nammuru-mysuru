@@ -1,4 +1,4 @@
-// AMBA VILAS ILLUMINATION (People of Mysuru). Mysore Palace switches on its bulbs from 7 to 8 pm on
+// AMBA VILAS ILLUMINATION (Nammuru Mysuru). Mysore Palace switches on its bulbs from 7 to 8 pm on
 // Sundays and public holidays, and every evening through Dasara. The city runs on Mysuru's real clock
 // (time.ts), so in the game the palace lights up when it does in the city.
 //

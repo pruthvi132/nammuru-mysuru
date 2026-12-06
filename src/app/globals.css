@@ -7281,3 +7281,12 @@ html.touch .pause-row--primary:focus-visible {
   background: var(--saffron);
   border-left-color: var(--saffron);
 }
+
+/* Nammuru Mysuru: the name in Kannada under the title */
+.intro-title .intro-kn {
+  font-family: var(--font-kannada), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--saffron, #ffb020);
+  margin-top: 2px;
+}

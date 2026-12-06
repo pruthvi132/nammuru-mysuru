@@ -27,6 +27,9 @@ registerDistrict({
     { x: 27, z: 10.5, r: 9, label: 'THE MURAL WALL' },
     { x: 27.5, z: 24, r: 10, label: 'GOKULAM PARK' },
     { x: 20, z: -11, r: 8, label: 'HOTEL ANNAPOORNA' },
+    { x: 8, z: -32, r: 7.5, label: 'VVCE' },
+    { x: -8.5, z: -45, r: 6.5, label: 'SJCE · JSS STU' },
+    { x: 8.5, z: -45, r: 6.5, label: 'NIE' },
     { x: 0, z: -24, r: 12, label: '4TH CROSS' },
     { x: 0, z: 0, r: 46, label: 'GOKULAM MAIN ROAD' },
   ],
@@ -40,6 +43,7 @@ registerDistrict({
     'gokulam-mural': { label: 'THE MURAL WALL', blurb: 'In front of "Nidhanave Pradhana"', slots: [[20, 10.6, 0], [33, 10.6, 0.3], [24, 10.5, -0.3]] },
     'gokulam-park': { label: 'GOKULAM PARK', blurb: 'Under the rain tree', slots: [[22.5, 20, -0.6], [31, 28.5, 2.4], [26, 22.8, 0.2]] },
     'gokulam-mess': { label: 'HOTEL ANNAPOORNA', blurb: 'Lunch on Gokulam Main Road', slots: [[20.5, -10.2, 0], [14, -10.2, 0.3], [26.5, -10.2, -0.3]] },
+    'gokulam-vvce': { label: 'VVCE', blurb: 'Outside the college gate', slots: [[6.4, -27.2, Math.PI / 2], [6.4, -36.4, Math.PI / 2 + 0.3], [6.7, -29, Math.PI / 2 - 0.3]] },
     'gokulam-cross': { label: '4TH CROSS', blurb: 'Under the avenue trees', slots: [[-6.6, -20, Math.PI / 2], [6.6, -30, -Math.PI / 2], [6.6, -18, -Math.PI / 2]] },
   },
   breaks: [
