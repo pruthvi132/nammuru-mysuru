@@ -6,10 +6,25 @@ import { createClient, type SupabaseClient, type User } from '@supabase/supabase
 
 let client: SupabaseClient | null = null
 
+/**
+ * What SUPABASE_SECRET_KEY looks like, without ever revealing it: 'ok' for a secret key (sb_secret_…) or a
+ * legacy service_role key (a JWT), otherwise what's wrong with it. Pasting the wrong thing into Vercel is the
+ * usual reason the server can't reach the database.
+ */
+export function secretKeyShape(): 'ok' | 'missing' | 'has_spaces' | 'publishable_key' | 'not_a_secret_key' {
+  const raw = process.env.SUPABASE_SECRET_KEY ?? ''
+  const key = raw.trim()
+  if (!key) return 'missing'
+  if (key.startsWith('sb_publishable_')) return 'publishable_key'
+  const looksRight = /^sb_secret_[A-Za-z0-9_-]{10,}$/.test(key) || /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(key)
+  if (!looksRight) return 'not_a_secret_key'
+  return raw === key ? 'ok' : 'has_spaces'
+}
+
 export function admin(): SupabaseClient {
   if (client) return client
   const url = process.env.SUPABASE_URL
-  const key = process.env.SUPABASE_SECRET_KEY
+  const key = process.env.SUPABASE_SECRET_KEY?.trim()
   if (!url || !key) throw new Error('SUPABASE_URL / SUPABASE_SECRET_KEY not set')
   client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
   return client

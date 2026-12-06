@@ -417,7 +417,9 @@ export async function sendApplication(): Promise<{ ok: boolean; error?: string }
         ? 'That email already has an account. Sign in first, then apply.'
       : res.state === 'invalid'
         ? 'Some answers are too short or too long. Check them and try again.'
-        : 'Something went wrong. Try again in a moment.'
+        : res.state === 'server_setup'
+          ? 'The city’s server isn’t set up yet, so applications can’t be saved. Your answers are kept: try again later.'
+          : 'Something went wrong. Try again in a moment.'
   useOnboarding.setState({ error: msg })
   return { ok: false, error: msg }
 }

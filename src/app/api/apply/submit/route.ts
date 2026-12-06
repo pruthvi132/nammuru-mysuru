@@ -2,7 +2,7 @@ import { after } from 'next/server'
 import { APPLICATIONS_FREE } from '@/lib/apply'
 import { sendTemplate } from '@/lib/server/email/send'
 import { siteOrigin } from '@/lib/server/env'
-import { admin, json } from '@/lib/server/supabaseAdmin'
+import { admin, json, secretKeyShape } from '@/lib/server/supabaseAdmin'
 
 // Apply to join, while it's free (src/lib/apply.ts): no email confirmation first. The account for that
 // email is found or created here (unconfirmed; the emailed sign-in code confirms it when they sign in once approved),
@@ -27,6 +27,11 @@ export async function POST(req: Request) {
     return json({ ok: false, state: 'invalid' }, 400)
   }
 
+  // the host's settings are wrong (see /api/health): say so, rather than a vague error
+  if (secretKeyShape() !== 'ok' && secretKeyShape() !== 'has_spaces') {
+    console.error('[apply] SUPABASE_SECRET_KEY:', secretKeyShape())
+    return json({ ok: false, state: 'server_setup' }, 503)
+  }
   const db = admin()
   const submit = () =>
     db.rpc('submit_application_for', { p_email: email, p_answers: body.answers, p_profile: body.profile })
