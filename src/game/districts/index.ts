@@ -3,6 +3,7 @@ import './palace'
 import './gokulam'
 import './manasagangotri'
 import './chamundi'
+import './market'
 import { activateDistrict } from './active'
 
 activateDistrict('palace')

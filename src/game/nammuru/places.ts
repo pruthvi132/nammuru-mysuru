@@ -1,5 +1,6 @@
 import type { DistrictId } from '../districts/registry'
 import { FOOT_Z, GOPURAM, MAHISHASURA, NANDI, STAIR, TOP_Z, VIEW } from '../districts/chamundi/layout'
+import { CART, GATE, GURU, MARKET_FRONT, SHOP_FRONT, STALLS, eatery } from '../districts/market/layout'
 
 // THE WALK GUIDE (Nammuru): places worth stopping at, one true line each, and where to stand to see them.
 // Stories are checked facts about the real places; the cafés and studios in the game are made up and say so.
@@ -308,6 +309,126 @@ PLACES.push(
 export const placeByLabel = (district: DistrictId, label: string) =>
   PLACES.find((p) => p.district === district && p.label === label) ?? null
 
+// --- Devaraja Market ---------------------------------------------------------------------------------
+// The eateries are real and loved; in town they're spread across the old city, so each card says where.
+const stall = (kind: (typeof STALLS)[number][1]) => STALLS.find(([, k]) => k === kind)![0]
+const counter = (id: Parameters<typeof eatery>[0]): Pick<Place, 'stand' | 'look' | 'pitch'> => ({
+  stand: [eatery(id).x, SHOP_FRONT - 5.2],
+  look: [eatery(id).x, SHOP_FRONT + 2],
+  pitch: 0.1,
+})
+PLACES.push(
+  {
+    id: 'devaraja',
+    name: 'Devaraja Market',
+    district: 'market',
+    label: 'DEVARAJA MARKET',
+    kn: 'ದೇವರಾಜ ಮಾರುಕಟ್ಟೆ',
+    kind: 'heritage',
+    story: 'Selling flowers, fruit and spices since the 1880s, on ground where a canal once carried water to the palace. It took the name of Dodda Devaraja Wadeyar in 1925.',
+    stand: [GATE.x, MARKET_FRONT + 8],
+    look: [GATE.x, MARKET_FRONT - 2],
+    pitch: 0.14,
+  },
+  {
+    id: 'guru',
+    name: 'Guru Sweet Mart',
+    district: 'market',
+    label: 'GURU SWEET MART',
+    kn: 'ಗುರು ಸ್ವೀಟ್ ಮಾರ್ಟ್',
+    kind: 'food',
+    story: 'Mysore Pak is credited to Kakasura Madappa, a cook in the palace kitchens. His family opened this shop at the market corner in 1957 and still makes it here.',
+    stand: [GURU.x, MARKET_FRONT + 5.6],
+    look: [GURU.x, MARKET_FRONT - 1],
+    pitch: 0.1,
+  },
+  {
+    id: 'mallige',
+    name: 'Mysore mallige',
+    district: 'market',
+    label: 'MYSORE MALLIGE',
+    kn: 'ಮೈಸೂರು ಮಲ್ಲಿಗೆ',
+    kind: 'street',
+    story: "The city's own jasmine, sold by the arm's length and wound into the hair. Like the betel leaf and the rasabale banana, it carries a GI tag.",
+    stand: [stall('mallige'), MARKET_FRONT + 5.4],
+    look: [stall('mallige'), MARKET_FRONT],
+  },
+  {
+    id: 'betel',
+    name: 'Mysore betel leaf',
+    district: 'market',
+    label: 'MYSORE BETEL LEAF',
+    kn: 'ಮೈಸೂರು ವೀಳ್ಯದೆಲೆ',
+    kind: 'street',
+    story: 'Tender, mild leaves stacked in fresh piles, with areca nut alongside. Mysore betel leaf is GI-tagged too.',
+    stand: [stall('betel'), MARKET_FRONT + 5.4],
+    look: [stall('betel'), MARKET_FRONT],
+  },
+  {
+    id: 'rasabale',
+    name: 'Nanjangud rasabale',
+    district: 'market',
+    label: 'NANJANGUD RASABALE',
+    kn: 'ನಂಜನಗೂಡು ರಸಬಾಳೆ',
+    kind: 'street',
+    story: 'A small, sweet banana grown around Nanjangud, south of the city. The third GI tag on this footpath.',
+    stand: [stall('banana'), MARKET_FRONT + 5.4],
+    look: [stall('banana'), MARKET_FRONT],
+  },
+  {
+    id: 'mylari',
+    name: 'Vinayaka Mylari',
+    district: 'market',
+    label: 'VINAYAKA MYLARI',
+    kn: 'ವಿನಾಯಕ ಮೈಲಾರಿ',
+    kind: 'food',
+    story: 'Soft dosa with a dab of white butter, coconut chutney and sagu, served since 1938. A few tables and a queue; it can sell out before dinner. The real one is on Nazarbad Main Road.',
+    ...counter('mylari'),
+  },
+  {
+    id: 'hanumanthu',
+    name: 'Hotel Hanumanthu',
+    district: 'market',
+    label: 'HOTEL HANUMANTHU',
+    kn: 'ಹನುಮಂತು ಹೋಟೆಲ್',
+    kind: 'food',
+    story: 'Mutton pulao cooked in big pots over a wood fire and served with sherva, since 1930. More than one shop uses the name; the old one is in Mandi Mohalla.',
+    ...counter('hanumanthu'),
+  },
+  {
+    id: 'rrr',
+    name: 'Hotel RRR',
+    district: 'market',
+    label: 'HOTEL RRR',
+    kn: 'ಹೋಟೆಲ್ ಆರ್ ಆರ್ ಆರ್',
+    kind: 'food',
+    story: 'Andhra meals on a banana leaf: rice, fiery curries, rasam and papad, refilled until you stop them. The real one is on Gandhi Square.',
+    ...counter('rrr'),
+  },
+  {
+    id: 'gtr',
+    name: 'Gayathri Tiffin Room',
+    district: 'market',
+    label: 'GAYATHRI TIFFIN ROOM',
+    kn: 'ಗಾಯತ್ರಿ ಟಿಫಿನ್ ರೂಂ',
+    kind: 'food',
+    story: 'Masala dose roasted in ghee, bisi bele bath and filter coffee. It started in 1940 and took the name GTR in 1950. The real one is in Chamundipuram.',
+    ...counter('gtr'),
+  },
+  {
+    id: 'churumuri',
+    name: 'Churumuri',
+    district: 'market',
+    label: 'CHURUMURI CART',
+    kn: 'ಚುರುಮುರಿ',
+    kind: 'food',
+    story: 'Puffed rice tossed with onion, tomato, lime and a little coconut oil, handed over in a paper cone. Every Mysuru street has a cart by evening.',
+    stand: [CART.x - 1, CART.z - 5.5],
+    look: [CART.x, CART.z],
+    pitch: 0.16,
+  },
+)
+
 export const KIND_LABEL: Record<Place['kind'], string> = {
   heritage: 'HERITAGE',
   college: 'COLLEGE',
@@ -326,4 +447,6 @@ export const LOADING_LINES = [
   'Ironing the silk at the shop counters…',
   'Pouring the filter coffee…',
   'Dressing the elephant for Dasara…',
+  'Stringing the morning mallige…',
+  'Buttering the first dosa at Mylari…',
 ]

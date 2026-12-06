@@ -3,7 +3,7 @@ import { C } from '@/lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'palace' | 'gokulam' | 'vijayanagar' | 'manasagangotri' | 'chamundi'
+export type DistrictId = 'palace' | 'gokulam' | 'vijayanagar' | 'manasagangotri' | 'chamundi' | 'market'
 
 export type DistrictInfo = {
   id: DistrictId
@@ -22,6 +22,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'vijayanagar', name: 'Vijayanagar', title: 'VIJAYANAGAR', kn: 'ವಿಜಯನಗರ', identity: 'New Mysuru · Startup district', accent: C.BMTC_BLUE, built: false },
   { id: 'manasagangotri', name: 'Manasagangotri', title: 'MANASAGANGOTRI', kn: 'ಮಾನಸಗಂಗೋತ್ರಿ', identity: 'Campus · Lake · Students district', accent: '#3E5C8A', built: true },
   { id: 'chamundi', name: 'Chamundi Hill', title: 'CHAMUNDI HILL', kn: 'ಚಾಮುಂಡಿ ಬೆಟ್ಟ', identity: 'Temple · Nandi · 1,000 steps', accent: C.TERRACOTTA, built: true },
+  { id: 'market', name: 'Devaraja Market', title: 'DEVARAJA MARKET', kn: 'ದೇವರಾಜ ಮಾರುಕಟ್ಟೆ', identity: 'Food · Flowers · Old town', accent: C.TURMERIC, built: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
