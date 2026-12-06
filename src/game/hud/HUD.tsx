@@ -73,7 +73,7 @@ export function HUD() {
             </span>
           </div>
         )}
-        {HOSTED && <LightsPill hour={hour} />}
+        <LightsPill hour={hour} />
       </div>
 
       <div className={`hud-keys${talking ? ' hud-keys--hidden' : ''}`}>

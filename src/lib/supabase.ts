@@ -32,5 +32,8 @@ export type ProfileRow = {
   note_text?: string | null
   note_emoji?: string | null
   note_expires_at?: string | null
+  /** Nammuru Mysuru (supabase/migrations/20261206150000_nammuru.sql) */
+  college?: string | null
+  work?: unknown
   created_at: string
 }

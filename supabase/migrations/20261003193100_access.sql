@@ -44,7 +44,7 @@ alter table public.profiles add constraint profiles_status_check
 -- ---------------------------------------------------------------------------
 
 create table if not exists public.invites (
-  code        text primary key check (code ~ '^BLR-[A-Z0-9]{6}$'),
+  code        text primary key check (code ~ '^MYS-[A-Z0-9]{6}$'),
   -- null = a founder code made by the admin
   owner       uuid references auth.users (id) on delete cascade,
   state       text not null default 'available' check (state in ('available', 'sent', 'used', 'revoked')),
@@ -74,7 +74,7 @@ declare
   c text;
 begin
   loop
-    c := 'BLR-';
+    c := 'MYS-';
     for i in 1..6 loop
       c := c || substr(alphabet, 1 + floor(random() * length(alphabet))::int, 1);
     end loop;
@@ -218,4 +218,4 @@ end $$;
 -- Make 5 founder codes (no owner):        select public.issue_invites(null, 5);
 -- See every code and its state:           select code, owner, state, sent_at, used_at from public.invites order by created_at desc;
 -- See your own codes:                     select code, state from public.invites where owner = (select id from auth.users where email = 'you@example.com');
--- Revoke a code:                          update public.invites set state = 'revoked' where code = 'BLR-XXXXXX';
+-- Revoke a code:                          update public.invites set state = 'revoked' where code = 'MYS-XXXXXX';

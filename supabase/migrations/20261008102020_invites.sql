@@ -112,5 +112,5 @@ grant execute on function public.my_invites() to authenticated;
 -- ---------------------------------------------------------------------------
 -- Admin cheatsheet
 -- ---------------------------------------------------------------------------
--- Test renewal: update public.invites set sent_at = now() - interval '31 days' where code = 'BLR-XXXXXX';
+-- Test renewal: update public.invites set sent_at = now() - interval '31 days' where code = 'MYS-XXXXXX';
 --               then open YOUR INVITES as that member (or: select public.my_invites(); as them).

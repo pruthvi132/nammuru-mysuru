@@ -13,6 +13,8 @@ const RETIRE_SAMPLES_AT = 8
 
 type Directory = {
   real: Profile[]
+  /** Approved profile rows, you included (the city layer, nammuru/platform.ts, reads college and work from these). */
+  rows: ProfileRow[]
   /** The signed-in player's own row (any status). */
   me: ProfileRow | null
   userId: string | null
@@ -22,7 +24,7 @@ type Directory = {
   loaded: boolean
 }
 
-export const useDirectory = create<Directory>(() => ({ real: [], me: null, userId: null, email: null, error: null, loaded: false }))
+export const useDirectory = create<Directory>(() => ({ real: [], rows: [], me: null, userId: null, email: null, error: null, loaded: false }))
 
 export function rowToProfile(r: ProfileRow, slot: [number, number, number]): Profile {
   return {
@@ -39,7 +41,19 @@ export function rowToProfile(r: ProfileRow, slot: [number, number, number]): Pro
     character: r.character,
     spot: { x: slot[0], z: slot[1], face: slot[2] },
     status: rowStatus(r),
+    college: r.college || undefined,
+    work: readWork(r.work),
   }
+}
+
+/** Shared work from a row (profiles.work): well-formed https links only, newest first, at most six. */
+function readWork(v: unknown): NonNullable<Profile['work']> {
+  if (!Array.isArray(v)) return []
+  const s = (x: unknown, n: number) => (typeof x === 'string' ? x.trim().slice(0, n) : '')
+  return (v as Record<string, unknown>[])
+    .map((w) => ({ id: s(w?.id, 40), title: s(w?.title, 80), link: s(w?.link, 300), kind: s(w?.kind, 12) || 'other', line: s(w?.line, 160), t: typeof w?.t === 'number' ? w.t : 0 }))
+    .filter((w) => w.id && w.title && /^https:\/\//i.test(w.link))
+    .slice(0, 6)
 }
 
 /** A profile row's status (note_* columns), or nothing. Expiry is checked where it's shown. */
@@ -106,6 +120,7 @@ export async function refreshDirectory() {
   const slots = place(me && !approved.some((r) => r.id === me.id) ? [...approved, me] : approved)
   useDirectory.setState({
     real: approved.filter((r) => r.id !== user?.id).map((r) => rowToProfile(r, slots.get(r.id)!)),
+    rows: approved,
     me,
     userId: user?.id ?? null,
     email: user?.email ?? null,

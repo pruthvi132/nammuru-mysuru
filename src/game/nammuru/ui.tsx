@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { HOSTED } from '@/lib/hosting'
 import { useGame } from '../store'
+import { useAccess } from '../access'
+import { useConnect } from '../connect'
 import { useOnboarding } from '../onboarding'
 import { districtInfo, DISTRICTS, homeDistrict, type DistrictId } from '../districts/registry'
 import { isTyping, requestLook } from '../player/input'
@@ -10,6 +11,7 @@ import { requestJump } from '../player/jump'
 import { useClock } from '../scene/time'
 import { KIND_LABEL, PLACES, placeByLabel, type Place } from './places'
 import {
+  BACKEND,
   markSeen,
   nameOf,
   openPanel,
@@ -29,6 +31,19 @@ import {
 
 // NAMMURU UI: the dock (guide · katte · chats · your card), the walk guide, story cards at landmarks,
 // the Katte (each district's town square) and 1:1 chats. Everything typed by people is rendered as text.
+
+const WEB = BACKEND === 'supabase'
+
+/** Signed in on the website, card or application waiting for approval. */
+const useWaiting = () => {
+  const waiting = useNammuru((s) => s.waiting)
+  const review = useAccess((s) => s.status === 'review')
+  return WEB && (waiting || review)
+}
+
+/** Unseen requests, matches and messages in the website's connections tray. */
+const useTrayUnread = () =>
+  useConnect((s) => s.items.some((c) => (!c.seen && ((c.dir === 'in' && c.state === 'pending') || (c.dir === 'out' && c.state === 'matched'))) || c.unread > 0))
 
 const ago = (t: number) => {
   const s = Math.max(0, (Date.now() - t) / 1000)
@@ -87,7 +102,9 @@ export function NammuruDock() {
   const panel = useNammuru((s) => s.panel)
   const state = useNammuru((s) => s.state)
   const me = useNammuru((s) => s.me)
-  const unread = useNammuru(() => threads().some((t) => t.unread))
+  const hostedUnread = useNammuru(() => threads().some((t) => t.unread))
+  const trayUnread = useTrayUnread()
+  const unread = WEB ? trayUnread : hostedUnread
   const here = useNammuru((s) => s.here)
   const residents = useNammuru((s) => s.residents)
   const busy = useGame((s) => !!s.openId || s.searchOpen || s.paused || s.portalOpen || !!s.travel)
@@ -112,7 +129,7 @@ export function NammuruDock() {
     return () => window.removeEventListener('keydown', onKey, true)
   }, [])
 
-  if (!HOSTED || phase !== 'play') return null
+  if (phase !== 'play') return null
   const liveIds = Object.keys(here)
   const faces = liveIds.slice(0, 4)
   const tab = (id: 'walk' | 'katte' | 'chats' | 'work', label: string, key: string, dot = false) => (
@@ -143,7 +160,7 @@ export function NammuruDock() {
         {tab('walk', 'GUIDE', 'G')}
         {tab('work', 'WORK', 'B')}
         {tab('katte', 'KATTE', 'K')}
-        {state === 'member' && tab('chats', 'CHATS', 'T', unread)}
+        {state === 'member' && (!WEB || me) && tab('chats', 'CHATS', 'T', unread)}
         {state === 'member' && me && (
           <button
             className="nm-tab nm-tab--me slant"
@@ -324,6 +341,7 @@ function Katte() {
   useNammuru((s) => s.residents)
   const katte = useNammuru((s) => s.katte)
   const katteErr = useNammuru((s) => s.katteError)
+  const waiting = useWaiting()
   const lines = katteLines(katte, district)
   const err = state === 'signed-out' || state === 'off' ? 'signed-out' : katteErr
   const [text, setText] = useState('')
@@ -341,8 +359,9 @@ function Katte() {
     try {
       await postKatte(district, x)
       setText('')
-    } catch {
-      useGame.getState().showToast('COULDN’T POST · TRY AGAIN', 'bad')
+    } catch (e) {
+      const code = (e as { code?: string })?.code
+      useGame.getState().showToast(code === 'slow_down' ? 'EASY · TRY AGAIN IN A MINUTE' : 'COULDN’T POST · TRY AGAIN', 'bad')
     }
     setSending(false)
   }
@@ -351,10 +370,12 @@ function Katte() {
   const canPost = state === 'member' && !!me
   return (
     <Sheet title={`${info.title} KATTE`} kn="ಕಟ್ಟೆ · the town square">
-      <p className="nm-lede">The katte is where the street talks. Everyone with the link reads it; residents post.</p>
+      <p className="nm-lede">
+        The katte is where the street talks. {WEB ? 'Anyone walking by can read it; residents post.' : 'Everyone with the link reads it; residents post.'}
+      </p>
       <div className="nm-scroll nm-msgs" ref={list}>
         {err === 'signed-out' ? (
-          <p className="nm-empty">Open this link signed in to Claude to read the katte.</p>
+          <p className="nm-empty">{WEB || BACKEND === null ? 'The katte opens once the city is connected.' : 'Open this link signed in to Claude to read the katte.'}</p>
         ) : err ? (
           <p className="nm-empty">The katte isn’t reachable right now.</p>
         ) : lines === null ? (
@@ -397,7 +418,15 @@ function Katte() {
           </button>
         </div>
       ) : (
-        <p className="nm-note">{state === 'member' ? 'Make your resident card to post here.' : 'Residents post here. You’re reading along.'}</p>
+        <p className="nm-note">
+          {waiting
+            ? 'You can post here once your card is approved.'
+            : state === 'member'
+              ? 'Make your resident card to post here (V).'
+              : WEB
+                ? 'Residents post here. Press V to move in.'
+                : 'Residents post here. You’re reading along.'}
+        </p>
       )}
     </Sheet>
   )
@@ -556,7 +585,16 @@ function WorkCard({ w, who }: { w: Work; who: Resident }) {
               <span className="unslant">FIND</span>
             </button>
             {state === 'member' && me && (
-              <button className="pp-btn slant" onClick={() => openPanel('chats', who.id)}>
+              <button
+                className="pp-btn slant"
+                onClick={() => {
+                  // the website: hi goes through their card (a request they can accept); the Claude link: straight to a chat
+                  if (WEB) {
+                    openPanel(null)
+                    useGame.getState().openProfile(who.id)
+                  } else openPanel('chats', who.id)
+                }}
+              >
                 <span className="unslant">SAY HI</span>
               </button>
             )}
@@ -632,6 +670,7 @@ function WorkWall() {
   const residents = useNammuru((s) => s.residents)
   const state = useNammuru((s) => s.state)
   const me = useNammuru((s) => s.me)
+  const waiting = useWaiting()
   const [kind, setKind] = useState<'all' | WorkKind>('all')
   const [sharing, setSharing] = useState(false)
   const all = residents
@@ -669,7 +708,10 @@ function WorkWall() {
           )}
         </div>
       )}
-      {state === 'member' && !me && <p className="nm-note">Move in first (V), then share your work here.</p>}
+      {state === 'member' && !me && (
+        <p className="nm-note">{waiting ? 'You can share your work here once your card is approved.' : 'Move in first (V), then share your work here.'}</p>
+      )}
+      {WEB && state === 'visitor' && <p className="nm-note">Residents share their work here. Press V to move in.</p>}
       {sharing && <ShareWork onDone={() => setSharing(false)} />}
       {!sharing && (
         <>
@@ -756,13 +798,13 @@ export function NammuruPanels() {
   useEffect(() => {
     if (panel) document.exitPointerLock?.()
   }, [panel])
-  if (!HOSTED || phase !== 'play') return blink ? <div key={blink} className="nm-blink" /> : null
+  if (phase !== 'play') return blink ? <div key={blink} className="nm-blink" /> : null
   return (
     <>
       {blink > 0 && <div key={blink} className="nm-blink" />}
       {panel === 'walk' && <WalkGuide />}
       {panel === 'katte' && <Katte />}
-      {panel === 'chats' && <Chats />}
+      {panel === 'chats' && !WEB && <Chats />}
       {panel === 'work' && <WorkWall />}
     </>
   )

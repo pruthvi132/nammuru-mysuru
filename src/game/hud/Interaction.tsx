@@ -166,7 +166,7 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
             <p>{p.previously}</p>
           </section>
         )}
-        {HOSTED && <WorkList id={p.id} />}
+        <WorkList id={p.id} />
         {p.college && (
           <section className="pp-section">
             <h3>STUDIED AT</h3>

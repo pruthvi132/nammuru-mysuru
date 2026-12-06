@@ -151,7 +151,7 @@ export const useOnboarding = create<Onboarding>((set, get) => ({
       company: me.company ?? '',
       building: me.building ?? '',
       previously: me.previously ?? '',
-      college: useNammuru.getState().me?.college ?? get().draft.college,
+      college: me.college ?? useNammuru.getState().me?.college ?? get().draft.college,
       skills: (me.skills ?? []).join(', '),
       openToWork: me.open_to_work,
       portfolio: me.portfolio ?? '',
@@ -243,6 +243,7 @@ export function payload(d: Draft) {
     location: d.location,
     building: opt(d.building, 80),
     previously: opt(d.previously, 80),
+    college: opt(d.college, 80),
     open_to_work: d.openToWork,
     skills: d.skills
       .split(',')
