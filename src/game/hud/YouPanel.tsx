@@ -7,6 +7,7 @@ import { useNet } from '../net/useNet'
 import { getCharacter } from '../characters/roster'
 import { isTyping, requestLook } from '../player/input'
 import { useGame } from '../store'
+import { HOSTED } from '@/lib/hosting'
 import { useCanSetStatus } from './StatusEditor'
 
 // THE YOU PANEL — one panel, three tabs: PROFILE (V) · STATUS (N) · INVITES (I).
@@ -33,6 +34,15 @@ export function youTab(g: { profileOpen: boolean; statusOpen: boolean; invitesOp
 
 export function openYou(tab: YouTab) {
   const g = useGame.getState()
+  // hosted: your card is edited in the card flow; there are no invite codes
+  if (HOSTED) {
+    if (tab === 'status') return g.setStatusOpen(true)
+    if (tab === 'invites') return
+    const ob = useOnboarding.getState()
+    ob.fromProfile()
+    ob.setStep(1)
+    return g.startCreate()
+  }
   if (youTab(g)) switchedAt = performance.now()
   if (tab === 'profile') g.setProfileOpen(true)
   else if (tab === 'status') g.setStatusOpen(true)

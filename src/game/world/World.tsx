@@ -1,6 +1,6 @@
 'use client'
 
-import { COLLEGES, COLLEGE_SIGNPOST, FILLERS } from '../layout'
+import { BUNTING_Z, COLLEGES, COLLEGE_SIGNPOST, ELEPHANT, FILLERS, TRIN_TRIN } from '../layout'
 import { PALACE_PORTAL } from '../districts/palace'
 import { Portal } from './Portal'
 import { Apartment } from './Apartment'
@@ -18,6 +18,7 @@ import { StreetPoles } from './StreetPoles'
 import { StreetTrees } from './Trees'
 import { PalaceLights } from './mysuru/Palace'
 import { College, CollegeSignpost } from './mysuru/College'
+import { Bunting, DasaraElephant, TrinTrinDock } from './mysuru/Dasara'
 import { ClockHands, ClockTower, MarketStall, Tonga } from './mysuru/Street'
 
 export function World() {
@@ -41,6 +42,11 @@ export function World() {
           <College key={c.id} {...c} />
         ))}
         <CollegeSignpost {...COLLEGE_SIGNPOST} />
+        <TrinTrinDock p={[TRIN_TRIN.x, 0, TRIN_TRIN.z]} rot={TRIN_TRIN.rot} />
+        <DasaraElephant p={[ELEPHANT.x, 0.15, ELEPHANT.z]} rot={ELEPHANT.rot} s={1.3} />
+        {BUNTING_Z.map((z) => (
+          <Bunting key={z} from={[-7.3, z]} to={[7.3, z]} />
+        ))}
         <ClockTower />
         <MarketStall />
         <Tonga />

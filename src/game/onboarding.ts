@@ -5,6 +5,8 @@ import { refreshDirectory, useDirectory } from './people/directory'
 import { getDistrict } from './districts/active'
 import { homeDistrict, placeName } from './districts/registry'
 import { APPLICATIONS_FREE } from '@/lib/apply'
+import { HOSTED } from '@/lib/hosting'
+import { saveCard, useNammuru } from './nammuru/platform'
 
 // "Become visible" — character-creation style onboarding (CLAUDE.md §1).
 // The draft lives in localStorage so a reload or the sign-in never loses it.
@@ -22,6 +24,8 @@ export type Draft = {
   company: string
   building: string
   previously: string
+  /** Where they studied. */
+  college: string
   skills: string
   openToWork: boolean
   portfolio: string
@@ -80,6 +84,7 @@ const EMPTY: Draft = {
   company: '',
   building: '',
   previously: '',
+  college: '',
   skills: '',
   openToWork: false,
   portfolio: '',
@@ -146,6 +151,7 @@ export const useOnboarding = create<Onboarding>((set, get) => ({
       company: me.company ?? '',
       building: me.building ?? '',
       previously: me.previously ?? '',
+      college: useNammuru.getState().me?.college ?? get().draft.college,
       skills: (me.skills ?? []).join(', '),
       openToWork: me.open_to_work,
       portfolio: me.portfolio ?? '',
@@ -276,6 +282,7 @@ export async function sendEmailCode(email: string) {
 }
 
 export async function submitProfile(): Promise<{ ok: boolean; error?: string }> {
+  if (HOSTED) return saveHosted()
   if (!supabase) return { ok: false, error: 'Sign-in isn’t configured yet.' }
   const { data } = await supabase.auth.getSession()
   const user = data.session?.user
@@ -417,4 +424,50 @@ export async function sendApplication(): Promise<{ ok: boolean; error?: string }
 export async function signOut() {
   await supabase?.auth.signOut()
   await refreshDirectory()
+}
+
+/** The hosted build: your card goes into this link's shared book (nammuru/platform.ts). */
+async function saveHosted(): Promise<{ ok: boolean; error?: string }> {
+  const st = useNammuru.getState().state
+  if (st !== 'member') {
+    const error =
+      st === 'visitor'
+        ? 'Only people invited to this link can save a card. Ask whoever shared it to add you.'
+        : 'Open this link signed in to Claude to save your card.'
+    useOnboarding.setState({ error })
+    return { ok: false, error }
+  }
+  const d = useOnboarding.getState().draft
+  const p = payload(d)
+  useOnboarding.setState({ saving: true, error: null })
+  try {
+    await saveCard({
+      name: p.name,
+      role: p.role,
+      company: p.company ?? '',
+      building: p.building ?? '',
+      previously: p.previously ?? '',
+      college: d.college.trim().slice(0, 80),
+      location: p.location,
+      spot: p.spot,
+      character: p.character,
+      skills: p.skills,
+      links: { portfolio: p.portfolio ?? undefined, linkedin: p.linkedin ?? undefined, x: p.x ?? undefined },
+      openToWork: p.open_to_work,
+      note: useNammuru.getState().me?.note ?? null,
+    })
+  } catch (e) {
+    const code = (e as { code?: string })?.code
+    const error =
+      code === 'permission_denied' || code === 'not_permitted'
+        ? 'This link doesn’t let you write yet. Ask whoever shared it to add you as a contributor.'
+        : code === 'quota_exceeded' || code === 'resource_exhausted'
+          ? 'The city’s book is full right now.'
+          : 'Couldn’t save your card. Check your connection and try again.'
+    useOnboarding.setState({ saving: false, error })
+    return { ok: false, error }
+  }
+  useOnboarding.setState({ saving: false })
+  useOnboarding.getState().patch({ pendingSubmit: false })
+  return { ok: true }
 }

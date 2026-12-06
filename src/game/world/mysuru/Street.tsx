@@ -8,7 +8,7 @@ import { BASE, CLOCK_TOWER, MARKET_STALL, TONGA } from '../../layout'
 import { cyl, sphere, torus } from '../../geometry'
 import { mat } from '../../materials'
 import { daylight } from '../../scene/time'
-import { repeated, rng, stripeTex } from '../../textures'
+import { fontVar, repeated, rng, stripeTex, useFontsReady } from '../../textures'
 import { Box, Cyl, Sign, type V3 } from '../kit'
 
 // The Palace Quarter's street life (Nammuru Mysuru): Dodda Gadiyara, the flower & kumkum stall, the tonga.
@@ -35,8 +35,50 @@ function TowerArch({ y, w, h, out }: { y: number; w: number; h: number; out: num
   )
 }
 
+const KN_DIGITS = '೦೧೨೩೪೫೬೭೮೯'
+const kn = (n: number) => String(n).replace(/\d/g, (d) => KN_DIGITS[+d])
+
+/** The dial, as on the real tower: Kannada numerals (೧ to ೧೨) round a cream face. */
+function dialTexture() {
+  const S = 512
+  const c = document.createElement('canvas')
+  c.width = c.height = S
+  const g = c.getContext('2d')!
+  g.fillStyle = '#F4EEDC'
+  g.fillRect(0, 0, S, S)
+  g.strokeStyle = '#2B2B2B'
+  g.lineWidth = 6
+  g.beginPath()
+  g.arc(S / 2, S / 2, S * 0.47, 0, Math.PI * 2)
+  g.stroke()
+  g.fillStyle = '#2B2B2B'
+  g.textAlign = 'center'
+  g.textBaseline = 'middle'
+  g.font = `700 ${S * 0.11}px ${fontVar('--font-kannada')}`
+  for (let h = 1; h <= 12; h++) {
+    const a = (h / 12) * Math.PI * 2
+    g.fillText(kn(h), S / 2 + Math.sin(a) * S * 0.37, S / 2 - Math.cos(a) * S * 0.37)
+  }
+  for (let m = 0; m < 60; m++) {
+    const a = (m / 60) * Math.PI * 2
+    const r0 = m % 5 ? S * 0.44 : S * 0.425
+    g.lineWidth = m % 5 ? 3 : 6
+    g.beginPath()
+    g.moveTo(S / 2 + Math.sin(a) * r0, S / 2 - Math.cos(a) * r0)
+    g.lineTo(S / 2 + Math.sin(a) * S * 0.465, S / 2 - Math.cos(a) * S * 0.465)
+    g.stroke()
+  }
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  return t
+}
+
 /** Static stone of the clock tower (merged with the district). */
 export function ClockTower() {
+  useFontsReady()
+  const face = useMemo(() => new THREE.MeshStandardMaterial({ map: dialTexture(), roughness: 0.55 }), [])
+  const faceGeo = useMemo(() => new THREE.CircleGeometry(FACE_R * 0.98, 40), [])
   const { x, z } = CLOCK_TOWER
   return (
     <group position={[x, BASE, z]}>
@@ -57,12 +99,7 @@ export function ClockTower() {
         <group key={k} rotation={[0, (k * Math.PI) / 2, 0]}>
           <Cyl rt={FACE_R + 0.14} h={0.12} p={[0, FACE_Y, FACE_OUT - 0.04]} r={[Math.PI / 2, 0, 0]} c={C.PALACE_GOLD} metal={0.5} rough={0.4} grade={false} seg={24} />
           <Cyl rt={FACE_R} h={0.1} p={[0, FACE_Y, FACE_OUT + 0.01]} r={[Math.PI / 2, 0, 0]} c={C.JASMINE} rough={0.5} grade={false} seg={24} />
-          {Array.from({ length: 12 }, (_, i) => {
-            const a = (i / 12) * Math.PI * 2
-            return (
-              <Box key={i} s={[0.07, i % 3 ? 0.14 : 0.24, 0.03]} p={[Math.sin(a) * 0.86, FACE_Y + Math.cos(a) * 0.86, FACE_OUT + 0.07]} r={[0, 0, -a]} c="#2B2B2B" grade={false} shadow={false} />
-            )
-          })}
+          <mesh geometry={faceGeo} material={face} position={[0, FACE_Y, FACE_OUT + 0.065]} />
         </group>
       ))}
       <Box s={[3.5, 0.3, 3.5]} p={[0, 15.2, 0]} c={TRIM} />
@@ -95,7 +132,7 @@ export function ClockHands() {
     <group position={[x, BASE, z]}>
       {[0, 1, 2, 3].map((k) => (
         <group key={k} rotation={[0, (k * Math.PI) / 2, 0]}>
-          <group position={[0, FACE_Y, FACE_OUT + 0.1]}>
+          <group position={[0, FACE_Y, FACE_OUT + 0.12]}>
             <group ref={(g) => void (hours.current[k] = g!)}>
               <mesh geometry={hourGeo} material={ink} />
             </group>

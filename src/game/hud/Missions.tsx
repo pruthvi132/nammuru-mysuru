@@ -8,6 +8,8 @@ import { bodies, player } from '../people/bodies'
 import { activeStatus } from '../status'
 import { isTyping } from '../player/input'
 import { useGame } from '../store'
+import { HOSTED } from '@/lib/hosting'
+import { openPanel } from '../nammuru/platform'
 
 // DAY ZERO — the mission tracker, top-left under the location badge (CLAUDE.md "Day Zero missions").
 // design.md §10: a slanted ink panel; the current mission in saffron with its hint, done ones in green.
@@ -17,7 +19,7 @@ function go(id: MissionId) {
   const g = useGame.getState()
   if (PREVIEW) return useMissions.getState().complete(id)
   if (id === 'note') return g.setStatusOpen(true)
-  if (id === 'invite') return g.setInvitesOpen(true)
+  if (id === 'invite') return HOSTED ? openPanel('katte') : g.setInvitesOpen(true)
   if (id === 'cross') {
     g.setPortalFor(null)
     return g.track('portal')
@@ -126,7 +128,7 @@ export function Missions() {
                 </span>
                 {on && (
                   <span className="ms-hint">
-                    {m.id === 'cross' ? `Take the portal to ${district === 'gokulam' ? 'the Palace Quarter' : 'Gokulam'}.` : m.hint}
+                    {m.id === 'cross' ? `Take the portal to ${district === 'palace' ? 'Gokulam or Manasagangotri' : 'another district'}.` : m.hint}
                   </span>
                 )}
               </span>

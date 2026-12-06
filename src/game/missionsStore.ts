@@ -1,4 +1,6 @@
 import { create } from 'zustand'
+import { HOSTED } from '@/lib/hosting'
+import { useNammuru } from './nammuru/platform'
 import { useDirectory } from './people/directory'
 import { useMyStatus } from './status'
 import { useConnect } from './connect'
@@ -78,12 +80,17 @@ export const useMissions = create<Missions>((set, get) => ({
   toggle: () => set((s) => ({ collapsed: !s.collapsed })),
 }))
 
+const hostedSaidHi = () => {
+  const { uid, talk } = useNammuru.getState()
+  return !!uid && (talk[uid]?.to.length ?? 0) > 0
+}
+
 /** What the game already knows, mission by mission. */
 function facts(): Partial<Record<MissionId, boolean>> {
   return {
     note: !!useMyStatus.getState().status,
-    reach: useConnect.getState().items.some((c) => c.dir === 'out'),
-    invite: useInvites.getState().slots.some((s) => s.state !== 'available'),
+    reach: HOSTED ? hostedSaidHi() : useConnect.getState().items.some((c) => c.dir === 'out'),
+    invite: HOSTED ? useNammuru.getState().posted : useInvites.getState().slots.some((s) => s.state !== 'available'),
   }
 }
 
@@ -106,6 +113,7 @@ if (typeof window !== 'undefined') {
     useMyStatus.subscribe(check)
     useConnect.subscribe((s, p) => s.items !== p.items && check())
     useInvites.subscribe((s, p) => s.slots !== p.slots && check())
+    useNammuru.subscribe((s, p) => (s.talk !== p.talk || s.posted !== p.posted) && check())
     // through the portal: counts once you're out the other side
     useGame.subscribe((s, p) => {
       if (s.travel?.stage === 'reveal' && p.travel?.stage !== 'reveal') useMissions.getState().complete('cross')

@@ -71,10 +71,11 @@ export const BUNGALOWS: (BuildingSpec & { gate: number })[] = [
 export const GOKULAM_FILLERS: BuildingSpec[] = [
   { x: -34, z: 30, rot: Math.PI, w: 12, d: 11, floors: 3, wall: C.WALL_BUTTER, accent: C.TERRACOTTA, seed: 314 },
   { x: -16, z: 33, rot: Math.PI, w: 12, d: 10, floors: 4, wall: C.WALL_POWDER, stilt: true, seed: 315 },
-  { x: 2, z: 36, rot: Math.PI, w: 12, d: 10, floors: 3, wall: C.WALL_SALMON, accent: C.WALL_WHITE, seed: 316 },
+  { x: -15, z: -45, rot: H, w: 10, d: 9, floors: 3, wall: C.WALL_MINT, accent: C.WALL_WHITE, seed: 312 },
+  { x: 15, z: -45, rot: -H, w: 10, d: 9, floors: 3, wall: C.WALL_BUTTER, seed: 313 },
 ]
 
-/** 4th Cross is the engineering colleges' road: VVCE (really in Gokulam 3rd Stage), SJCE and NIE. */
+/** VVCE on 4th Cross (it really is in Gokulam 3rd Stage); NIE across the main road, behind the portal plaza. */
 export const GOKULAM_COLLEGES: CollegeSpec[] = [
   {
     id: 'vvce', x: 15, z: -32, rot: -H, w: 12, d: 11, floors: 4, style: 'modern', wall: '#E4DFD5', accent: C.SILK_MAROON,
@@ -82,14 +83,9 @@ export const GOKULAM_COLLEGES: CollegeSpec[] = [
     board: { lx: 4.4, bz: 2.0, w: 4.2 },
   },
   {
-    id: 'sjce', x: -15, z: -45, rot: H, w: 10, d: 9, floors: 3, style: 'modern', wall: '#DCD6CB', accent: '#2F5D7A',
-    sign: { title: 'SJCE', kn: 'ಎಸ್‌ಜೆಸಿಇ', sub: 'JSS SCIENCE & TECHNOLOGY UNIVERSITY', bg: '#2F5D7A', fg: '#FFF6E5' },
-    board: { lx: -3.9, bz: 2.0, w: 3.2 },
-  },
-  {
-    id: 'nie', x: 15, z: -45, rot: -H, w: 10, d: 9, floors: 3, style: 'modern', wall: '#E6E0D2', accent: C.OCHRE,
+    id: 'nie', x: 2, z: 36, rot: Math.PI, w: 12, d: 10, floors: 3, style: 'modern', wall: '#E6E0D2', accent: C.OCHRE,
     sign: { title: 'NIE', kn: 'ಎನ್‌ಐಇ', sub: 'THE NATIONAL INSTITUTE OF ENGINEERING', bg: '#1C1F2B', fg: C.TURMERIC },
-    board: { lx: 3.9, bz: 2.0, w: 3.2 },
+    board: { lx: 4.2, bz: 2.0, w: 3.4 },
   },
 ]
 
@@ -167,6 +163,7 @@ for (const b of BUNGALOWS) {
 }
 for (const b of GOKULAM_FILLERS) footprint(b.x, b.z, b.w, b.d, b.rot)
 for (const c of GOKULAM_COLLEGES) collegeColliders(gokulamColliders, c)
+box(-11.8, -10.8, 11.95, 12.95, 0, 1.2) // the yoga-mat basket
 for (const t of GOKULAM_TREES) {
   const r = t.kind === 'gulmohar' ? 0.3 : 0.45 * t.s
   box(t.x - r, t.x + r, t.z - r, t.z + r, 0, 4)

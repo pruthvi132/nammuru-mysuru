@@ -6,6 +6,8 @@ import { signOut, useOnboarding } from '../onboarding'
 import { openYou } from './YouPanel'
 import { requestLook } from '../player/input'
 import { useGame } from '../store'
+import { HOSTED } from '@/lib/hosting'
+import { useNammuru } from '../nammuru/platform'
 import { useAudio } from '../audio/engine'
 import { useAccess } from '../access'
 import { useConnect } from '../connect'
@@ -79,9 +81,13 @@ export function Pause() {
       const now = s.portalOpen || s.searchOpen || s.statusOpen || s.connectOpen || s.invitesOpen || s.profileOpen || !!s.openId
       if (was && !now) overlayClosedAt = performance.now()
     })
+    const unsubPanels = useNammuru.subscribe((s, p) => {
+      if (p.panel && !s.panel) overlayClosedAt = performance.now()
+    })
     const plain = () => {
       const g = useGame.getState()
       const cinematic = g.trackStage === 'fly' || g.trackStage === 'hold'
+      if (useNammuru.getState().panel) return false
       return (
         g.phase === 'play' && !g.openId && !g.searchOpen && !g.statusOpen && !g.connectOpen && !g.invitesOpen && !g.profileOpen && !g.paused && !cinematic && !g.portalOpen && !g.travel && performance.now() - overlayClosedAt > 700
       )
@@ -107,6 +113,7 @@ export function Pause() {
     document.addEventListener('pointerlockchange', onLock)
     return () => {
       unsub()
+      unsubPanels()
       window.removeEventListener('keydown', onKey, true)
       document.removeEventListener('pointerlockchange', onLock)
     }
@@ -136,7 +143,13 @@ export function Pause() {
 
   const profile = () => {
     setPaused(false)
-    if (me) return openYou('profile')
+    if (me || HOSTED) {
+      if (HOSTED && !me) {
+        useOnboarding.getState().setStep(0)
+        return startCreate()
+      }
+      return openYou('profile')
+    }
     useOnboarding.getState().setStep(0)
     startCreate()
   }
@@ -185,7 +198,7 @@ export function Pause() {
           </button>
 
           <button className="pause-row" onClick={profile}>
-            <span className="pause-label">{me ? 'YOUR PROFILE' : 'BECOME VISIBLE'}</span>
+            <span className="pause-label">{HOSTED ? (me ? 'YOUR CARD' : 'MOVE IN') : me ? 'YOUR PROFILE' : 'BECOME VISIBLE'}</span>
             <span className="keycap">V</span>
           </button>
 
@@ -202,7 +215,7 @@ export function Pause() {
             </button>
           )}
 
-          {me?.status === 'approved' && (
+          {!HOSTED && me?.status === 'approved' && (
             <button
               className="pause-row"
               onClick={() => {
@@ -221,7 +234,7 @@ export function Pause() {
             </button>
           )}
 
-          {!signedIn && (
+          {!HOSTED && !signedIn && (
             <button className="pause-row" onClick={signIn}>
               <span className="pause-label">SIGN IN</span>
               <span className="keycap">L</span>
@@ -283,7 +296,7 @@ export function Pause() {
             </div>
           )}
 
-          {signedIn && (
+          {!HOSTED && signedIn && (
             <button className={`pause-row pause-row--danger${confirmOut ? ' pause-row--confirm' : ''}`} onClick={leave}>
               <span className="pause-label">{confirmOut ? 'CLICK AGAIN TO CONFIRM' : 'SIGN OUT'}</span>
               {confirmOut && <span className="pause-caret">YOU’LL BE INVISIBLE AGAIN</span>}

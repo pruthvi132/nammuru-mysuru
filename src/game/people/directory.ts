@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { supabase, type ProfileRow } from '@/lib/supabase'
+import { HOSTED } from '@/lib/hosting'
 import { PEOPLE as SAMPLES, type Profile } from './profiles'
 import type { Status } from '../status'
 import { getDistrict } from '../districts/active'
@@ -48,7 +49,7 @@ export function rowStatus(r: ProfileRow): Status | undefined {
 }
 
 /** Deterministic placement: everyone at a spot gets the next free slot, oldest first; overflow fans out around it. */
-function place(rows: ProfileRow[]) {
+export function place(rows: ProfileRow[]) {
   const bySpot = new Map<string, ProfileRow[]>()
   for (const r of [...rows].sort((a, b) => a.created_at.localeCompare(b.created_at))) {
     // spots belong to the district the person appears in; unknown → that district's first spot
@@ -88,6 +89,8 @@ export function usePeople(): Profile[] {
 export const hasSamples = () => samplesVisible
 
 export async function refreshDirectory() {
+  // the hosted build's residents come from the Claude platform (nammuru/platform.ts), live
+  if (HOSTED) return
   if (!supabase) return useDirectory.setState({ loaded: true, error: 'setup' })
   const { data: auth } = await supabase.auth.getSession()
   const user = auth.session?.user ?? null

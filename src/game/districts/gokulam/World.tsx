@@ -85,7 +85,7 @@ function GokulamGround() {
 }
 
 /** Black-and-yellow painted kerbs along a list of straight runs. */
-function KerbLines({ runs }: { runs: [number, number, number, number][] }) {
+export function KerbLines({ runs }: { runs: [number, number, number, number][] }) {
   const ref = useRef<THREE.InstancedMesh>(null!)
   const segs = useMemo(() => {
     const out: { x: number; z: number; rot: number; yellow: boolean }[] = []
@@ -129,6 +129,20 @@ const KERBS: [number, number, number, number][] = [
   [MEDIAN_GAP, MEDIAN + 0.13, 60, MEDIAN + 0.13],
   [MEDIAN_GAP, -MEDIAN - 0.13, 60, -MEDIAN - 0.13],
 ]
+
+/** Rolled yoga mats in a basket by the Shala House door: Gokulam's mornings start here. */
+function YogaMats() {
+  const cols = [C.SILK_MAROON, '#1F8A70', C.TURMERIC, C.MARIGOLD, C.PALACE_DOME, C.BMTC_BLUE]
+  return (
+    <group position={[-11.3, BASE, 12.45]}>
+      <Cyl rt={0.42} rb={0.36} h={0.5} p={[0, 0.25, 0]} c={C.WOOD} rough={0.9} seg={14} />
+      {cols.map((c, i) => {
+        const a = (i / cols.length) * Math.PI * 2
+        return <Cyl key={c} rt={0.085} h={0.7 + (i % 3) * 0.06} p={[Math.cos(a) * 0.2, 0.62, Math.sin(a) * 0.2]} r={[Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12]} c={c} rough={0.8} grade={false} seg={10} />
+      })}
+    </group>
+  )
+}
 
 // --- Brew Lab: specialty coffee with a terrace ----------------------------------------
 
@@ -447,6 +461,7 @@ export function GokulamWorld() {
         {GOKULAM_TREES.map((t) =>
           t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} />,
         )}
+        <YogaMats />
         <Scooter x={-31} z={-9.8} rot={Math.PI / 2} color={C.WALL_POWDER} />
         <Scooter x={19.6} z={-10} rot={Math.PI + 0.1} color={C.FLAME} />
         {/* Chamundi Hill closes the view down 4th Cross */}

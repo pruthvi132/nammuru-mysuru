@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 import { supabase } from '@/lib/supabase'
+import { HOSTED } from '@/lib/hosting'
+import { saveNote, useNammuru } from './nammuru/platform'
 import { refreshDirectory, rowStatus, useDirectory } from './people/directory'
 
 // STATUS (CLAUDE.md Phase 5F): a short line + an emoji above your head, like a note —
@@ -116,6 +118,15 @@ type MyStatus = {
 const onProfile = () => !!(supabase && useDirectory.getState().me)
 
 async function store(status: Status | null): Promise<Result> {
+  // hosted: the note lives on your resident card (expiry stays local: the card keeps the words)
+  if (HOSTED && useNammuru.getState().me) {
+    try {
+      await saveNote(status ? { emoji: status.emoji, text: status.text } : null)
+      return { ok: true }
+    } catch {
+      return { ok: false, error: 'Couldn’t save your note. Try again.' }
+    }
+  }
   if (!onProfile()) {
     try {
       if (status) localStorage.setItem(KEY, JSON.stringify(status))

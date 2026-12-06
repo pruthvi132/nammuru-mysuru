@@ -35,6 +35,9 @@ import {
 import { requestLook } from "../player/input";
 import { useGame } from "../store";
 import { isTouch } from "../device";
+import { HOSTED } from "@/lib/hosting";
+import { useNammuru } from "../nammuru/platform";
+import { COLLEGE_NAMES } from "../nammuru/colleges";
 
 function Field({
   label,
@@ -187,6 +190,7 @@ function GoLiveStep({ d }: { d: Draft }) {
     const r = await submitProfile();
     if (!r.ok) return;
     enter();
+    if (HOSTED) return showToast(me ? "CARD UPDATED" : "WELCOME TO NAMMURU · YOU’RE ON THE MAP", "good");
     showToast(
       me?.status === "approved"
         ? "PROFILE UPDATED"
@@ -194,6 +198,31 @@ function GoLiveStep({ d }: { d: Draft }) {
       "good",
     );
   };
+
+  const nm = useNammuru((s) => s.state);
+  if (HOSTED)
+    return (
+      <div className="cr-live">
+        <div className="cr-summary">
+          <span className="cr-summary-k">NEIGHBOURHOOD</span>
+          <span className="cr-summary-v">{placeLabel(d.location)}</span>
+        </div>
+        <p className="cr-copy">
+          {nm === "member"
+            ? "Your card goes into this city’s shared book. Everyone with the link sees you standing in your spot, and you can walk around together."
+            : nm === "visitor"
+              ? "You’re walking as a visitor. Only people invited to this link can save a card: ask whoever shared it to add you."
+              : nm === "connecting"
+                ? "Checking who you are…"
+                : "Open this link signed in to Claude to save your card. You can keep walking as a ghost meanwhile."}
+        </p>
+        {nm === "member" && (
+          <button autoFocus className="btn-primary slant cr-golive" onClick={goLive} disabled={saving}>
+            <span className="unslant">{saving ? "SAVING…" : me ? "SAVE CHANGES ▸" : "MOVE IN ▸"}</span>
+          </button>
+        )}
+      </div>
+    );
 
   return (
     <div className="cr-live">
@@ -683,7 +712,9 @@ export function Create() {
   const stage = useAccess((s) => s.stage);
   const path = useAccess((s) => s.path);
   const codeState = useAccess((s) => s.codeState);
-  const member = useDirectory((s) => !!s.me);
+  const isMember = useDirectory((s) => !!s.me);
+  // the hosted build has no gate: you sign in with Claude, so everyone edits their own card
+  const member = isMember || HOSTED;
   const signedIn = useDirectory((s) => !!s.userId);
   const panel = useRef<HTMLDivElement>(null);
   const [sel, setSel] = useState(0);
@@ -717,7 +748,7 @@ export function Create() {
   // opening "Become visible": members skip the gate; an application in flight shows its status
   useEffect(() => {
     if (phase !== "create") return;
-    useAccess.getState().open(useDirectory.getState().me != null);
+    useAccess.getState().open(HOSTED || useDirectory.getState().me != null);
     setSel(0);
     setSigninEmail(useOnboarding.getState().draft.email);
   }, [phase]);
@@ -808,7 +839,9 @@ export function Create() {
 
   if (phase !== "create") return null;
   const setStage = useAccess.getState().setStage;
-  const tag = member && stage !== "signin"
+  const tag = HOSTED
+    ? isMember ? "EDIT YOUR CARD" : "MAKE YOUR RESIDENT CARD"
+    : member && stage !== "signin"
     ? "EDIT PROFILE"
     : stage === "signin"
       ? "SIGN IN"
@@ -921,6 +954,21 @@ export function Create() {
               placeholder="Where you work"
               max={60}
             />
+            <Field
+              label="COLLEGE"
+              hint="optional"
+              value={d.college}
+              onChange={(college) => patch({ college })}
+              placeholder="NIE, SJCE, Maharaja’s, CAVA…"
+              max={80}
+            />
+            <div className="cr-chips cr-chips--tight cr-colleges">
+              {COLLEGE_NAMES.map((c) => (
+                <button key={c} className={`chip slant${d.college === c ? " chip--on" : ""}`} onClick={() => patch({ college: c })}>
+                  <span className="unslant chip-name">{c}</span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
@@ -1060,7 +1108,7 @@ export function Create() {
                         ? `SUBMIT + PAY ${fee} ▸`
                         : path === "pay" && !member
                           ? "SEND FOR REVIEW ▸"
-                          : signedIn
+                          : signedIn || HOSTED
                             ? "GO LIVE ▸"
                             : "LOG IN ▸"}
                 </span>

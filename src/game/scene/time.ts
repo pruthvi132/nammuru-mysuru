@@ -4,9 +4,18 @@ import { mysuruHour, lookAt, parseTime, type Look } from './daylight'
 // The city's clock (design.md §7.3): Mysuru's real time, so it's night in the game when it's night
 // in the city. "?time=19:30" freezes the clock at that hour (for trying the looks and screenshots).
 
-const fixed = typeof window === 'undefined' ? null : parseTime(new URLSearchParams(window.location.search).get('time'))
+const fromUrl = typeof window === 'undefined' ? null : parseTime(new URLSearchParams(window.location.search).get('time'))
+let fixed = fromUrl
 
 const hourNow = () => fixed ?? mysuruHour(Date.now())
+
+/** A moment picked on the title screen holds the clock at that hour; null goes back to Mysuru's real time. */
+export function holdClock(hour: number | null) {
+  fixed = hour ?? fromUrl
+  last = 0
+  useClock.setState({ hour: hourNow() })
+}
+export const clockHeld = () => fixed !== null
 
 /**
  * The current look, read every frame by the lights, sky, fog and the night lights. Recomputed at most

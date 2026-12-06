@@ -10,6 +10,8 @@ import { isTyping } from '../player/input'
 import { ConnectBlock, ConnectFlow } from './Connections'
 import { useNet } from '../net/useNet'
 import { districtInfo, placeLabel, type DistrictId } from '../districts/registry'
+import { HOSTED } from '@/lib/hosting'
+import { SayHi } from '../nammuru/ui'
 
 const byId = (id: string | null) => (id ? getPeople().find((p) => p.id === id) : undefined)
 
@@ -164,6 +166,21 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
             <p>{p.previously}</p>
           </section>
         )}
+        {p.college && (
+          <section className="pp-section">
+            <h3>STUDIED AT</h3>
+            <p>{p.college}</p>
+          </section>
+        )}
+        {p.skills.length > 0 && (
+          <div className="pp-skills">
+            {p.skills.map((k) => (
+              <span key={k} className="pp-skill">
+                {k}
+              </span>
+            ))}
+          </div>
+        )}
         <section className="pp-section">
           <h3>PLAYS AS</h3>
           <p>
@@ -172,7 +189,7 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
         </section>
 
         <div className="pp-links">
-          <ConnectBlock p={p} onConnect={() => setConnecting(true)} />
+          {HOSTED ? <SayHi id={p.id} sample={p.sample} /> : <ConnectBlock p={p} onConnect={() => setConnecting(true)} />}
           <LinkButton label="PORTFOLIO" href={p.links.portfolio} />
           {(p.links.linkedin || p.links.x) && (
             <div className="pp-links-row">

@@ -5,7 +5,12 @@
 // URL flags: "?lights" (or "?dasara") lights it whenever it's dark, any day. Try "?time=19:15&lights".
 
 const params = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search)
-const forced = !!params && (params.has('lights') || params.has('dasara'))
+let forced = !!params && (params.has('lights') || params.has('dasara'))
+
+/** The "palace lights" moment on the title screen lights it whenever it's dark. */
+export function forceLights(on: boolean) {
+  forced = on || (!!params && (params.has('lights') || params.has('dasara')))
+}
 
 /** Day of the week in Mysuru (IST, UTC+5:30): 0 = Sunday. */
 export const mysuruWeekday = (ms: number) => new Date(ms + 5.5 * 3_600_000).getUTCDay()

@@ -22,3 +22,4 @@ skills-lock.json
 .vercel
 .wrangler/
 .dev.vars
+/dist-web

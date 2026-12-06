@@ -12,6 +12,8 @@ export type Profile = {
   location: string
   building?: string
   previously?: string
+  /** Where they studied (Mysuru has a lot of colleges, and people ask). */
+  college?: string
   openToWork: boolean
   skills: string[]
   links: { portfolio?: string; linkedin?: string; x?: string }
@@ -32,6 +34,7 @@ const PI = Math.PI
 export const PEOPLE: Profile[] = [
   {
     id: 'ananya',
+    college: "CAVA",
     status: { emoji: '☕', text: 'Up for a coffee chat about design systems', expiresAt: null },
     name: 'ANANYA RAO',
     role: 'Product Designer',
@@ -47,6 +50,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'priya',
+    college: "NIE",
     status: { emoji: '👀', text: 'Looking for a frontend co-founder', expiresAt: null },
     name: 'PRIYA NAIR',
     role: 'Founder',
@@ -61,6 +65,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'nikhil',
+    college: "SJCE",
     name: 'NIKHIL JOSHI',
     role: 'Partner',
     company: 'Banyan Ventures',
@@ -73,6 +78,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'arjun',
+    college: "Maharaja's College",
     name: 'ARJUN MENON',
     role: 'Design Engineer',
     company: 'Loop Labs',
@@ -86,6 +92,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'karthik',
+    college: "VVCE",
     status: { emoji: '🎧', text: 'Heads down till 6 — ping me after', expiresAt: null },
     name: 'KARTHIK SHETTY',
     role: 'Motion Designer',
@@ -106,6 +113,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'meera',
+    college: "Maharani's College",
     status: { emoji: '💼', text: 'Hiring two product designers this month!', expiresAt: null },
     name: 'MEERA IYER',
     role: 'Brand Designer',
@@ -121,6 +129,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'rohan',
+    college: "NIE",
     status: { emoji: '🧪', text: 'Shipping v2 this week — need beta testers', expiresAt: null },
     name: 'ROHAN GOWDA',
     role: 'Indie Hacker',
@@ -135,6 +144,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'vikram',
+    college: "SJCE",
     name: 'VIKRAM REDDY',
     role: 'Head of Product',
     company: 'Juno Pay',
@@ -152,6 +162,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'aishwarya',
+    college: "Mysore Medical College",
     name: 'AISHWARYA DAS',
     role: 'Design Systems Lead',
     company: 'Sutra',
@@ -165,6 +176,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'farah',
+    college: "CAVA",
     status: { emoji: '', text: 'New in Mysuru, say hi!', expiresAt: null },
     name: 'FARAH KHAN',
     role: 'Interaction Designer',
@@ -179,6 +191,7 @@ export const PEOPLE: Profile[] = [
   },
   {
     id: 'sam',
+    college: "University of Mysore",
     name: "SAM D'SOUZA",
     role: 'Creative Technologist',
     company: 'Byte Mela',

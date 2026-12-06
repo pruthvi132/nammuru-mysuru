@@ -2,7 +2,7 @@
 // Plain TypeScript only: no `@/` imports, no DOM, no Node — both builds compile this folder.
 
 /** Districts that have rooms (the built ones, src/game/districts/registry.ts). */
-export const ROOM_DISTRICTS = ['palace', 'gokulam'] as const
+export const ROOM_DISTRICTS = ['palace', 'gokulam', 'manasagangotri'] as const
 export type RoomDistrict = (typeof ROOM_DISTRICTS)[number]
 
 /** Server ticks per second while anyone is moving. */

@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { SFX_BASE, SFX_EXT } from '@/lib/hosting'
 
 // Audio engine (sounddesign.md §13 hierarchy → buses).
 //
@@ -224,7 +225,7 @@ export function loadSample(name: string) {
   if (samples.has(name)) return Promise.resolve(samples.get(name)!)
   let p = pending.get(name)
   if (!p && ctx) {
-    p = fetch(`/audio/sfx/${name}.m4a`)
+    p = fetch(`${SFX_BASE}${name}.${SFX_EXT}`)
       .then((r) => r.arrayBuffer())
       .then((a) => ctx!.decodeAudioData(a))
       .then((b) => (samples.set(name, b), b))

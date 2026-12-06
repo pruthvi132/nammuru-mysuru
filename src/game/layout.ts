@@ -131,13 +131,14 @@ export const BUS_STOP = { x: 24, z: 6.9, rot: Math.PI }
 
 const H = Math.PI / 2
 export const FILLERS: BuildingSpec[] = [
-  { x: 14.5, z: -46, rot: -H, w: 12, d: 11, floors: 2, wall: C.WALL_MINT, accent: C.WALL_BUTTER, seed: 5 },
+  { x: -14.5, z: -46, rot: H, w: 12, d: 11, floors: 3, wall: C.HERITAGE_CREAM, accent: C.TERRACOTTA, seed: 6 },
+  { x: 14.5, z: -31, rot: -H, w: 12, d: 11, floors: 3, wall: C.SANDSTONE, stilt: true, seed: 4 },
   { x: -14.5, z: 30.5, rot: H, w: 12, d: 11, floors: 3, wall: C.WALL_SALMON, accent: C.WALL_WHITE, seed: 9 },
   { x: -31.5, z: -14, rot: 0, w: 12, d: 11, floors: 3, wall: C.WALL_MINT, accent: C.TERRACOTTA, seed: 10 },
-  { x: 38.5, z: 14, rot: Math.PI, w: 10, d: 10, floors: 3, wall: C.WALL_PINK, accent: C.WALL_WHITE, seed: 12, tanks: 1 },
 ]
 
-/** Palace Road is college road: Maharaja's, Mysore Medical College and Maharani's line it; CAVA is on Sayyaji Rao Road. */
+/** Four colleges, four corners: Maharaja's and Maharani's at either end of Palace Road, CAVA on Sayyaji Rao Road,
+ *  Mysore Medical College by the bus stop. (Gokulam has VVCE and NIE; Manasagangotri the University and SJCE.) */
 export const COLLEGES: CollegeSpec[] = [
   {
     id: 'maharajas', x: -14.5, z: -31, rot: H, w: 14, d: 11, floors: 2, style: 'classical', wall: C.HERITAGE_CREAM,
@@ -145,14 +146,14 @@ export const COLLEGES: CollegeSpec[] = [
     board: { lx: 4.8 },
   },
   {
-    id: 'mmc', x: 14.5, z: -31, rot: -H, w: 14, d: 11, floors: 2, style: 'saracenic', wall: C.SANDSTONE, accent: C.PALACE_DOME,
+    id: 'mmc', x: 38.5, z: 14, rot: Math.PI, w: 12, d: 11, floors: 2, style: 'saracenic', wall: C.SANDSTONE, accent: C.PALACE_DOME,
     sign: { title: 'MYSORE MEDICAL COLLEGE', kn: 'ಮೈಸೂರು ವೈದ್ಯಕೀಯ ಕಾಲೇಜು', sub: '& RESEARCH INSTITUTE · 1924', bg: '#2F5D7A', fg: '#FFF6E5' },
-    board: { lx: -4.8, w: 4 },
+    board: { lx: 4.0, w: 4 },
   },
   {
-    id: 'maharanis', x: -14.5, z: -46, rot: H, w: 12, d: 11, floors: 2, style: 'classical', wall: C.WALL_SALMON,
+    id: 'maharanis', x: 14.5, z: -46, rot: -H, w: 12, d: 11, floors: 2, style: 'classical', wall: C.WALL_SALMON,
     sign: { title: "MAHARANI'S COLLEGE", kn: 'ಮಹಾರಾಣಿ ಕಾಲೇಜು', sub: 'ARTS · SCIENCE · COMMERCE', bg: C.SILK_MAROON, fg: C.SILK_GOLD },
-    board: { lx: -4.4, bz: 3.0 },
+    board: { lx: 4.4, bz: 3.0 },
   },
   {
     id: 'cava', x: -31.5, z: 14, rot: Math.PI, w: 13, d: 11, floors: 2, style: 'art', wall: C.HERITAGE_CREAM,
@@ -203,6 +204,8 @@ export const POLE_RUNS: [number, number, number, number][][] = [
 ] as [number, number, number, number][][]
 
 export const LANDMARKS = [
+  { x: 16.8, z: 4.6, r: 3.2, label: 'TRIN TRIN' },
+  { x: -12, z: -72, r: 11, label: 'JAMBOO SAVARI' },
   { x: 24, z: 6.5, r: 3.5, label: 'CITY BUS STOP' },
   { x: 0, z: 0, r: 5.5, label: 'SAYYAJI RAO CIRCLE' },
   { x: 14.5, z: -9, r: 8, label: 'ARAMANE TIFFIN ROOM' },
@@ -213,8 +216,8 @@ export const LANDMARKS = [
   { x: -34, z: -7, r: 4.5, label: 'FLOWER & KUMKUM STALL' },
   { x: -16, z: -11, r: 9, label: 'CHAMUNDI RESIDENCY' },
   { x: -8, z: -31, r: 8, label: "MAHARAJA'S COLLEGE" },
-  { x: 8, z: -31, r: 8, label: 'MYSORE MEDICAL COLLEGE' },
-  { x: -8, z: -46, r: 7, label: "MAHARANI'S COLLEGE" },
+  { x: 38.5, z: 6.5, r: 7, label: 'MYSORE MEDICAL COLLEGE' },
+  { x: 8, z: -46, r: 7, label: "MAHARANI'S COLLEGE" },
   { x: -31.5, z: 7, r: 8, label: 'CAVA · ACADEMY OF VISUAL ARTS' },
   { x: -3.6, z: -27, r: 5, label: 'TONGA STAND' },
   { x: 0, z: -40, r: 9, label: 'PALACE ROAD' },
@@ -363,6 +366,13 @@ export const DUSTBIN = { x: -6.3, z: -6.7 }
 export const MARKET_STALL = { x: -34, z: -7.4, rot: 0 }
 /** Tonga (horse carriage) waiting on Palace Road, nose toward the palace. */
 export const TONGA = { x: -3.6, z: -27, rot: 0 }
+/** Trin Trin bicycles, docked by the gardens' railing on Sayyaji Rao Road. */
+export const TRIN_TRIN = { x: 16.8, z: 7.4, rot: Math.PI }
+/** The howdah elephant, waiting on the maidan in front of the fort gate. */
+export const ELEPHANT = { x: -15, z: -80, rot: 0.25 }
+/** Bunting over Palace Road, pole to pole. */
+export const BUNTING_Z = [-13, -27, -41]
+
 /** Dodda Gadiyara — the Silver Jubilee clock tower, standing in the gardens. */
 export const CLOCK_TOWER = { x: 20, z: 20 }
 export const CRATES = { x: 26.7, z: -7.6 }
@@ -373,5 +383,6 @@ for (const s of STREET_SIGNS) box(s.x - 0.15, s.x + 0.15, s.z - 0.15, s.z + 0.15
 box(DUSTBIN.x - 0.35, DUSTBIN.x + 0.35, DUSTBIN.z - 0.35, DUSTBIN.z + 0.35, 0, 1)
 box(MARKET_STALL.x - 1.9, MARKET_STALL.x + 1.9, MARKET_STALL.z - 0.9, MARKET_STALL.z + 0.7, 0, 3)
 box(TONGA.x - 0.75, TONGA.x + 0.75, TONGA.z - 3.3, TONGA.z + 1.6, 0, 2.6)
+box(TRIN_TRIN.x - 2.6, TRIN_TRIN.x + 2.6, TRIN_TRIN.z - 0.8, TRIN_TRIN.z + 0.8, 0, 1.2)
 box(CLOCK_TOWER.x - 2.1, CLOCK_TOWER.x + 2.1, CLOCK_TOWER.z - 2.1, CLOCK_TOWER.z + 2.1, 0, 30)
 box(CRATES.x - 0.3, CRATES.x + 0.3, CRATES.z - 0.25, CRATES.z + 0.25, 0, 1)

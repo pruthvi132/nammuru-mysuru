@@ -15,6 +15,7 @@ import { bodies, player, resolveBodies } from '../people/bodies'
 import { findPath } from '../nav'
 import { route } from '../tracking'
 import { useDirectory } from '../people/directory'
+import { jump } from './jump'
 import { stepsFor, useOnboarding } from '../onboarding'
 import { useAccess } from '../access'
 import { DraftPlate } from '../hud/DraftPlate'
@@ -141,6 +142,20 @@ export function Player() {
       }
       route.path = []
       s.district = game.district
+    }
+    // fast travel (the guide, a moment on the title screen): once you're in its district
+    const j = jump.to
+    if (j && j.district === game.district && game.phase === 'play') {
+      const face = j.yaw - Math.PI
+      s.pos.set(j.x, active.def.ground(j.x, j.z), j.z)
+      s.vel.set(0, 0, 0)
+      s.facing = face
+      look.yaw = j.yaw
+      look.pitch = j.pitch
+      s.camPos.set(j.x - Math.sin(face) * 4.2, 2.2, j.z - Math.cos(face) * 4.2)
+      s.lookAt.set(j.x, 1.5, j.z)
+      route.path = []
+      jump.to = null
     }
     if (game.phase !== s.phase) {
       // character creation always happens on the home street, facing the camera

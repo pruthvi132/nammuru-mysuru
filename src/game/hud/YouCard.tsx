@@ -11,6 +11,8 @@ import { useCanSetStatus } from './StatusEditor'
 import { useGame } from '../store'
 import { isTyping } from '../player/input'
 import { APPLICATIONS_FREE } from '@/lib/apply'
+import { HOSTED } from '@/lib/hosting'
+import { useNammuru } from '../nammuru/platform'
 
 /** What the ghost bar says in each access state (CLAUDE.md Phase 5D). */
 const GHOST_COPY = {
@@ -37,6 +39,7 @@ export function YouCard() {
   const canStatus = useCanSetStatus()
   const invited = useAccess((s) => !!s.linkCode)
   const signedIn = useDirectory((s) => !!s.userId)
+  const nm = useNammuru((s) => s.state)
 
   const become = () => {
     const ob = useOnboarding.getState()
@@ -69,6 +72,10 @@ export function YouCard() {
       const g = useGame.getState()
       if ((e.code !== 'KeyV' && e.code !== 'KeyL') || isTyping(e) || g.phase !== 'play' || g.openId || g.searchOpen || g.statusOpen || g.connectOpen || g.invitesOpen || g.profileOpen || g.paused) return
       if (useDirectory.getState().me) return
+      if (HOSTED) {
+        if (e.code === 'KeyV' && useNammuru.getState().state === 'member') become()
+        return
+      }
       if (e.code === 'KeyV') return become()
       if (!useDirectory.getState().userId && canSignIn(useAccess.getState().status)) signIn()
     }
@@ -77,6 +84,40 @@ export function YouCard() {
   })
 
   if (phase !== 'play' || busy) return null
+
+  // hosted: the dock carries your card; the bar only invites you to move in
+  if (HOSTED) {
+    if (me || tracking) return null
+    const copy =
+      nm === 'member'
+        ? { title: 'YOU’RE A GHOST', line: 'Make your resident card and you’ll stand in the city.' }
+        : nm === 'visitor'
+          ? { title: 'VISITING', line: 'Walk around and read the katte. Only people invited to this link can move in.' }
+          : nm === 'connecting'
+            ? { title: 'ONE MOMENT', line: 'Checking who you are…' }
+            : { title: 'WALKING AS A GHOST', line: 'Open this link signed in to Claude to move in.' }
+    return (
+      <div className="ghostbar slant">
+        <span className="unslant ghostbar-inner">
+          <svg className="ghostbar-icon" viewBox="0 0 24 32" aria-hidden>
+            <circle cx="12" cy="8" r="5.5" />
+            <path d="M2.5 31v-7.5C2.5 18 6.8 15.5 12 15.5s9.5 2.5 9.5 8V31" />
+          </svg>
+          <span className="ghostbar-text">
+            <b>{copy.title}</b>
+            <span>{copy.line}</span>
+          </span>
+          {nm === 'member' && (
+            <button className="btn-primary slant ghostbar-cta" onClick={become}>
+              <span className="unslant">
+                MOVE IN <span className="keycap">V</span>
+              </span>
+            </button>
+          )}
+        </span>
+      </div>
+    )
+  }
 
   if (!me) {
     // the tracking banner owns top-centre while you're heading to someone

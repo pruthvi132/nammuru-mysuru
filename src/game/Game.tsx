@@ -32,6 +32,8 @@ import { Search } from './hud/Search'
 import { Tracker } from './hud/Tracker'
 import { Trail } from './world/Trail'
 import { AudioDirector } from './audio/AudioDirector'
+import { startNammuru } from './nammuru/platform'
+import { NammuruDock, NammuruPanels, StoryCard } from './nammuru/ui'
 import { useGame } from './store'
 import { isTablet, isTouch, profile, showQualityDebug, useDebugToggles, useQuality, type DebugToggles } from './device'
 import { FrameGraph, RenderStats } from './hud/FrameGraph'
@@ -49,6 +51,8 @@ function Ready() {
 }
 
 export default function Game() {
+  // the hosted build's sign-in, residents, live city and talk (no-op on the Next.js site)
+  useEffect(() => void startNammuru(), [])
   const level = useQuality((s) => s.level)
   const step = useQuality((s) => s.step)
   return (
@@ -98,6 +102,9 @@ export default function Game() {
       <TouchControls />
       <Interaction />
       <Tracker />
+      <StoryCard />
+      <NammuruDock />
+      <NammuruPanels />
       <Search />
       <PortalPicker />
       <Travel />

@@ -13,6 +13,7 @@ import { ChamundiHill, StPhilomenas } from './mysuru/Skyline'
 
 let SEED = 77
 let palaceView = true
+let lakeView = false
 
 type Far = [x: number, z: number, w: number, d: number, h: number, wall: string]
 
@@ -38,6 +39,7 @@ function farBlocks(): Far[] {
     }
   }
   // keep clear of the palace grounds at the end of Palace Road
+  if (lakeView) return out.filter(([, z]) => z > -6)
   return palaceView ? out.filter(([, z]) => z > MAIDAN_Z + 5.5) : out
 }
 
@@ -63,6 +65,7 @@ function TreeMasses() {
     const z = Math.sin(a) * d
     if (Math.abs(x) < 9 || Math.abs(z) < 9) continue
     if (palaceView && z < MAIDAN_Z + 4) continue
+    if (lakeView && z < -8 && z > -75) continue // no trees standing in the lake
     pts.push([x, z, 1.1 + r() * 0.6, 200 + i])
   }
   return (
@@ -78,9 +81,10 @@ function TreeMasses() {
  * Distant Mysuru. `seed` varies the far blocks; `palace` puts Amba Vilas and its fort wall at the end of
  * the street (Palace Quarter only). Chamundi Hill is on every horizon; St Philomena's spires where asked.
  */
-export function Background({ seed = 77, palace = false, church = true, hill }: { seed?: number; palace?: boolean; church?: boolean; hill?: [number, number] } = {}) {
+export function Background({ seed = 77, palace = false, church = true, hill, lake = false }: { seed?: number; palace?: boolean; church?: boolean; hill?: [number, number]; lake?: boolean } = {}) {
   SEED = seed
   palaceView = palace
+  lakeView = lake
   return (
     <>
       {palace && <Palace />}
