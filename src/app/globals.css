@@ -9149,3 +9149,15 @@ body:has(.wd) .touch-tip {
     padding: 7px 10px;
   }
 }
+
+.pause-source {
+  margin-left: auto;
+  color: rgba(255, 246, 229, 0.55);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: var(--cur-link);
+}
+.pause-source:hover {
+  color: var(--saffron);
+}

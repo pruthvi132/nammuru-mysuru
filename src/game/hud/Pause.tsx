@@ -6,6 +6,7 @@ import { signOut, useOnboarding } from '../onboarding'
 import { openYou } from './YouPanel'
 import { requestLook } from '../player/input'
 import { useGame } from '../store'
+import { SOURCE_URL } from '@/lib/site'
 import { HOSTED } from '@/lib/hosting'
 import { useNammuru } from '../nammuru/platform'
 import { useAudio } from '../audio/engine'
@@ -305,7 +306,15 @@ export function Pause() {
         </div>
 
         <footer className="pause-foot">
-          <span className="keycap">ESC</span> BACK TO THE CITY
+          {!isTouch && (
+            <>
+              <span className="keycap">ESC</span> BACK TO THE CITY
+            </>
+          )}
+          {/* AGPL-3.0 §13: anyone using the city over the network can get its source */}
+          <a className="pause-source" href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+            SOURCE CODE · AGPL ↗
+          </a>
         </footer>
       </div>
     </div>

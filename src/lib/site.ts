@@ -35,3 +35,6 @@ export const GA_ID = ''
 export const IS_PRODUCTION = process.env.VERCEL_ENV === 'production'
 
 export const ANALYTICS_ON = IS_PRODUCTION && !!GA_ID
+
+/** This city's source (AGPL-3.0, as the People of City foundation it's built on). Linked from the pause menu. */
+export const SOURCE_URL = 'https://github.com/pruthvi132/nammuru-mysuru'
