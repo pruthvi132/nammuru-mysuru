@@ -59,6 +59,8 @@ export const LEDGE = 0.95
  *  facing each other at the lane's east end. Roambay is an old house with a portico; Xplorest a plain three-storey block. */
 export const ROAMBAY = { x: 37, w: 12 }
 export const XPLOREST = { x: 39.5, w: 8 }
+/** Rahees bi Roambay, a garden house from the same family (really on Ramaiah Road), between Guru's corner and Xplorest. */
+export const RAHEES = { x: (26 + XPLOREST.x - XPLOREST.w / 2) / 2, w: XPLOREST.x - XPLOREST.w / 2 - 26 }
 /** Roambay's bikes on the footpath, nose to the wall: [x, colour]. */
 export const ROAMBAY_BIKES: [number, string][] = [
   [ROAMBAY.x - 3.6, '#2E6FA3'],

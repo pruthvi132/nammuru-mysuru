@@ -40,6 +40,10 @@ export const MG_COLLEGES: CollegeSpec[] = [
 /** The canteen kiosk by the gate, where the campus actually meets. */
 export const CANTEEN = { x: 9, z: 9.5, w: 5, d: 3.4 }
 
+/** Leo Vishroam, a small garden hostel (really in Jayalakshmipuram, the neighbourhood beside the campus), at the
+ *  east end of University Road past SJCE. wall = its compound wall's line (z); the house faces the road. */
+export const LEO = { x: 39.8, w: 10, wall: 7.4, setback: 3.4, depth: 8.5 }
+
 /** Stone benches along the bund, facing the water (x positions). */
 export const BENCHES = [-34, -22, -10, 6, 18, 30]
 
@@ -87,5 +91,11 @@ for (const t of MG_TREES) {
   const r = t.kind === 'gulmohar' ? 0.3 : 0.45 * t.s
   box(t.x - r, t.x + r, t.z - r, t.z + r, 0, 4)
 }
+// Leo Vishroam: its compound wall (gate gap 2.2 m) and the house
+box(LEO.x - LEO.w / 2, LEO.x - 1.1, LEO.wall - 0.15, LEO.wall + 0.15, 0, 1.7)
+box(LEO.x + 1.1, LEO.x + LEO.w / 2, LEO.wall - 0.15, LEO.wall + 0.15, 0, 1.7)
+box(LEO.x - LEO.w / 2, LEO.x + LEO.w / 2, LEO.wall + LEO.setback, LEO.wall + LEO.setback + LEO.depth)
+box(LEO.x - LEO.w / 2 - 0.15, LEO.x - LEO.w / 2 + 0.15, LEO.wall, LEO.wall + LEO.setback, 0, 1.7)
+box(LEO.x + LEO.w / 2 - 0.15, LEO.x + LEO.w / 2 + 0.15, LEO.wall, LEO.wall + LEO.setback, 0, 1.7)
 mgColliders.push(...portalColliders(MG_PORTAL.x, MG_PORTAL.z, MG_PORTAL.face))
 void H

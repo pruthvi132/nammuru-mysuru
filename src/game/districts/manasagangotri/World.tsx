@@ -14,7 +14,8 @@ import { College } from '../../world/mysuru/College'
 import { StaticMerge } from '../../world/StaticMerge'
 import { Portal } from '../../world/Portal'
 import { KerbLines } from '../gokulam/World'
-import { mgColliders, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
+import { GardenHostel } from '../../world/GardenHostel'
+import { mgColliders, LEO, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
 
 const EXT = 120
 const KOTA = '#CFC6B4'
@@ -206,6 +207,17 @@ export function ManasagangotriWorld() {
         ))}
         <Stork p={[10, 1.0, -22]} face={0.8} />
         <Gate />
+        <GardenHostel
+          p={[LEO.x, BASE, LEO.wall]}
+          rot={Math.PI}
+          w={LEO.w}
+          setback={LEO.setback}
+          depth={LEO.depth}
+          wall="#E3E0D5"
+          accent="#3D2A5C"
+          sign={{ title: 'LEO VISHROAM', sub: 'HOSTEL · GARDEN · WORK DESKS', bg: '#3D2A5C', fg: '#F4E3B0' }}
+          seed={791}
+        />
         <Canteen />
         {MG_COLLEGES.map((c) => (
           <College key={c.id} {...c} />

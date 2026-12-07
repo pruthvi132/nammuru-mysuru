@@ -1,9 +1,9 @@
 import type { DistrictId } from '../districts/registry'
 import { FOOT_Z, GOPURAM, MAHISHASURA, NANDI, STAIR, TOP_Z, VIEW } from '../districts/chamundi/layout'
-import { CART, GATE, GURU, MARKET_FRONT, MK_PORTAL, ROAMBAY, SHOP_FRONT, STALLS, XPLOREST, eatery } from '../districts/market/layout'
+import { CART, GATE, GURU, MARKET_FRONT, MK_PORTAL, RAHEES, ROAMBAY, SHOP_FRONT, STALLS, XPLOREST, eatery } from '../districts/market/layout'
 import { PALACE_PORTAL } from '../districts/palace'
-import { BORRBO, GOKULAM_PORTAL, ZOSTEL, gateLine } from '../districts/gokulam/layout'
-import { GATE_Z, MG_PORTAL } from '../districts/manasagangotri/layout'
+import { BEEDU, BORRBO, GOKULAM_PORTAL, ROAMBAY_GK, TRIPPR, ZOSTEL, gateAt, gateLine } from '../districts/gokulam/layout'
+import { GATE_Z, LEO, MG_PORTAL } from '../districts/manasagangotri/layout'
 import { CH_PORTAL } from '../districts/chamundi/layout'
 
 // THE WALK GUIDE (Nammuru): places worth stopping at, one true line each, and where to stand to see them.
@@ -648,12 +648,46 @@ PLACES.push(
     pitch: 0.16,
   },
   {
+    id: 'beedu',
+    name: 'Beedu Backpackers Hostel',
+    district: 'gokulam',
+    label: 'BEEDU BACKPACKERS',
+    kn: 'ಬೀಡು',
+    kind: 'stay',
+    story: 'Beedu is Kannada for a home, a place to settle. Opened in 2024 on 1st Main in Gokulam, about a kilometre from the yoga shalas: every room has its own bathroom, and there’s a terrace and a table-tennis table.',
+    stand: [BEEDU.gate, -3.5],
+    look: [BEEDU.gate - 1, gateLine(BEEDU) - 4],
+    pitch: 0.16,
+  },
+  {
+    id: 'roambaygk',
+    name: 'Roambay Gokulam',
+    district: 'gokulam',
+    label: 'ROAMBAY GOKULAM',
+    kind: 'stay',
+    story: 'Roambay’s Gokulam house, a couple of doors from Palace Hostel on 9th Cross, in walking distance of most of the shalas. Dorms (one for women only) and a kitchen. The game sets it round the corner on 4th Cross.',
+    stand: [gateAt(ROAMBAY_GK)[0] + 5.5, ROAMBAY_GK.gate],
+    look: [gateAt(ROAMBAY_GK)[0] - 4, ROAMBAY_GK.gate - 1],
+    pitch: 0.14,
+  },
+  {
+    id: 'trippr',
+    name: 'Trippr Mysuru',
+    district: 'gokulam',
+    label: 'TRIPPR MYSURU',
+    kind: 'stay',
+    story: 'Up past Gokulam in Hebbal, by Trinetra Circle and under a kilometre from the Ashtanga Yoga Institute. Among the cheapest beds in the city, with a shared kitchen and a games room.',
+    stand: [1, TRIPPR.z + 4.6],
+    look: [TRIPPR.x, TRIPPR.z + 4.4],
+    pitch: 0.06,
+  },
+  {
     id: 'roambay',
     name: 'Roambay Hostels',
     district: 'market',
     label: 'ROAMBAY HOSTELS',
     kind: 'stay',
-    story: 'An old house on Dewans Road near Hardwicke Church, about two kilometres from the palace, with dorms around a courtyard, a small library and bikes to rent. The game puts it at the end of the market lane; the real one is a short auto ride away.',
+    story: 'A 115-year-old colonial bungalow on Dewans Road in Lakshmipuram, near the Double Tank: dorms, a garden, a small library, bikes to rent and room set aside for co-working. The game puts it at the end of the market lane; the real one is a short auto ride away.',
     stand: [ROAMBAY.x, -1],
     look: [ROAMBAY.x, SHOP_FRONT + 2],
     pitch: 0.12,
@@ -668,6 +702,28 @@ PLACES.push(
     stand: [XPLOREST.x, 1],
     look: [XPLOREST.x, MARKET_FRONT - 2],
     pitch: 0.12,
+  },
+  {
+    id: 'rahees',
+    name: 'Rahees bi Roambay',
+    district: 'market',
+    label: 'RAHEES BI ROAMBAY',
+    kind: 'stay',
+    story: 'A backpacker house with a garden and a terrace on Ramaiah Road in Krishnamurthypuram, about three kilometres from the palace. The game sets it beside the other Roambay, at the market lane’s end.',
+    stand: [RAHEES.x, 1],
+    look: [RAHEES.x, MARKET_FRONT - 4],
+    pitch: 0.14,
+  },
+  {
+    id: 'leo',
+    name: 'Leo Vishroam',
+    district: 'manasagangotri',
+    label: 'LEO VISHROAM',
+    kind: 'stay',
+    story: 'A small, newish hostel in Jayalakshmipuram, the neighbourhood beside the campus: six rooms, a garden and desks for people who work on the road. The game puts it at the end of University Road.',
+    stand: [LEO.x, -1.5],
+    look: [LEO.x, LEO.wall + 4],
+    pitch: 0.14,
   },
 )
 
@@ -727,8 +783,13 @@ const LINKS: Record<string, Pick<Place, 'map' | 'wiki' | 'book'>> = {
   churumuri: { wiki: 'Churumuri' },
   zostel: { map: 'Zostel Mysore, Gokulam, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.zostel.com/zostel/mysore' } },
   borrbo: { map: 'Palace Hostel by Borrbo, 9th Cross Road, Gokulam 3rd Stage, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/323526/palace-hostel-by-borrbo/' } },
-  roambay: { map: 'Roambay Hostels, Dewans Road, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/302356/roambay-hostels/' } },
+  roambay: { map: 'Roambay Hostels, Dewans Road, Lakshmipuram, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/302356/roambay-hostels/' } },
   xplorest: { map: 'Xplorest hostel, Dewans Road, Sunnadakeri, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/322533/xplorest/' } },
+  beedu: { map: 'Beedu Backpackers Hostel, Gokulam, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/328412/beedu-hostel/' } },
+  roambaygk: { map: 'Roambay Gokulam, 9th Cross Road, Gokulam 3rd Stage, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/328629/roambay-gokulam/' } },
+  trippr: { map: 'Trippr Mysuru, Trinetra Circle, Hebbal, Mysuru', book: { label: 'COMPARE PRICES', url: 'https://www.hostelz.com/hostel/505437-Trippr-Mysuru' } },
+  rahees: { map: 'Rahees Bi Roambay, Ramaiah Road, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/319006/rahees-bi-roambay/' } },
+  leo: { map: 'Leo Vishroam, Jayalakshmipuram, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/329383/leo-vishroam/' } },
 }
 for (const p of PLACES) Object.assign(p, LINKS[p.id] ?? {})
 

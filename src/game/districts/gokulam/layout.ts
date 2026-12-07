@@ -73,14 +73,24 @@ export const BUNGALOWS: Bungalow[] = [
     x: -21.5, z: -18, rot: 0, w: 11, d: 9, floors: 3, wall: '#E9D8B4', accent: C.SILK_MAROON, tanks: 1, balconies: 'alt', seed: 302, gate: -18.5,
     hostel: { title: 'PALACE HOSTEL', sub: 'BY BORRBO · DORMS · YOGA ROOM · TERRACE', bg: '#2B2F45', fg: C.WALL_BUTTER },
   },
-  { x: -15, z: -32, rot: H, w: 10, d: 9, floors: 2, wall: C.WALL_BUTTER, accent: C.TERRACOTTA, tanks: 1, balconies: 'all', seed: 303, gate: -29 },
-  { x: 36, z: -18, rot: 0, w: 11, d: 9, floors: 2, wall: C.WALL_MINT, accent: C.WALL_WHITE, tanks: 1, balconies: 'alt', seed: 304, gate: 38.5 },
+  {
+    x: -15, z: -32, rot: H, w: 10, d: 9, floors: 2, wall: C.WALL_BUTTER, accent: C.TERRACOTTA, tanks: 1, balconies: 'all', seed: 303, gate: -29,
+    hostel: { title: 'ROAMBAY GOKULAM', sub: 'BACKPACKER HOSTEL · DORMS · KITCHEN', bg: '#7A2E2A', fg: '#F4E3B0' },
+  },
+  {
+    x: 36, z: -18, rot: 0, w: 11, d: 9, floors: 3, wall: C.WALL_MINT, accent: '#2F6B4F', tanks: 1, balconies: 'alt', seed: 304, gate: 38.5,
+    hostel: { title: 'BEEDU', kn: 'ಬೀಡು', sub: 'BACKPACKERS HOSTEL', bg: '#2F6B4F', fg: '#FFF6E5' },
+  },
 ]
 
 /** Where a front-facing bungalow's compound wall (and its gate) stands. */
 export const gateLine = (b: Bungalow) => b.z + b.d / 2 + 2.4
+/** The middle of a bungalow's gate, whichever way the house faces: [x, z]. */
+export const gateAt = (b: Bungalow): [number, number] => (b.rot === 0 ? [b.gate, gateLine(b)] : [b.x + b.d / 2 + 2.4, b.gate])
 export const ZOSTEL = BUNGALOWS[0]
 export const BORRBO = BUNGALOWS[1]
+export const ROAMBAY_GK = BUNGALOWS[2]
+export const BEEDU = BUNGALOWS[3]
 /** Rental bikes on the footpath outside each hostel gate, nose to the wall: [x, z, colour]. */
 export const HOSTEL_BIKES: [number, number, string][] = [
   [ZOSTEL.gate - 2.4, gateLine(ZOSTEL) + 0.95, '#2E6FA3'],
@@ -95,6 +105,10 @@ export const GOKULAM_FILLERS: BuildingSpec[] = [
   { x: -15, z: -45, rot: H, w: 10, d: 9, floors: 3, wall: C.WALL_MINT, accent: C.WALL_WHITE, seed: 312 },
   { x: 15, z: -45, rot: -H, w: 10, d: 9, floors: 3, wall: C.WALL_BUTTER, seed: 313 },
 ]
+/** Trippr: the block at the far end of 4th Cross, with its name on the roof (really in Hebbal, north of Gokulam). */
+export const TRIPPR = GOKULAM_FILLERS[3]
+/** Trippr's board on the footpath by its door, between the avenue trees: [x, z]. */
+export const TRIPPR_BOARD: [number, number] = [TRIPPR.x - TRIPPR.d / 2 - 0.9, -40.2]
 
 /** VVCE on 4th Cross (it really is in Gokulam 3rd Stage); NIE across the main road, behind the portal plaza. */
 export const GOKULAM_COLLEGES: CollegeSpec[] = [
@@ -184,6 +198,7 @@ for (const b of BUNGALOWS) {
 }
 for (const b of GOKULAM_FILLERS) footprint(b.x, b.z, b.w, b.d, b.rot)
 for (const [x, z] of HOSTEL_BIKES) box(x - 0.3, x + 0.3, z - 0.85, z + 0.85, 0, 1.2)
+for (const dz of [-1.35, 1.35]) box(TRIPPR_BOARD[0] - 0.1, TRIPPR_BOARD[0] + 0.1, TRIPPR_BOARD[1] + dz - 0.1, TRIPPR_BOARD[1] + dz + 0.1, 0, 2.6)
 for (const c of GOKULAM_COLLEGES) collegeColliders(gokulamColliders, c)
 box(-11.8, -10.8, 11.95, 12.95, 0, 1.2) // the yoga-mat basket
 for (const t of GOKULAM_TREES) {

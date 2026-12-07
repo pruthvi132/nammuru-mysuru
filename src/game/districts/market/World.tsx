@@ -14,6 +14,7 @@ import { Background } from '../../world/Background'
 import { StaticMerge } from '../../world/StaticMerge'
 import { Portal } from '../../world/Portal'
 import { Bicycle, Scooter } from '../../world/Props'
+import { GardenHostel } from '../../world/GardenHostel'
 import { KerbLines } from '../gokulam/World'
 import {
   mkColliders,
@@ -29,6 +30,7 @@ import {
   PLAZA,
   POTS,
   ROAD,
+  RAHEES,
   ROAMBAY,
   ROAMBAY_BIKES,
   XPLOREST,
@@ -821,7 +823,14 @@ export function MarketWorld() {
         <Hearth />
         <ChurumuriCart />
         <HouseRow x0={-70} x1={MARKET.x0} front={MARKET_FRONT} face={1} seed={71} />
-        <HouseRow x0={MARKET.x1} x1={XPLOREST.x - XPLOREST.w / 2} front={MARKET_FRONT} face={1} seed={72} />
+        <GardenHostel
+          p={[RAHEES.x, BASE, MARKET_FRONT - 0.15]}
+          w={RAHEES.w - 0.2}
+          wall="#F1C9A5"
+          accent="#2F6B4F"
+          sign={{ title: 'RAHEES BI ROAMBAY', sub: 'BACKPACKER HOSTEL · GARDEN', bg: '#2F6B4F', fg: '#F4E3B0' }}
+          seed={781}
+        />
         <Xplorest />
         <HouseRow x0={XPLOREST.x + XPLOREST.w / 2} x1={70} front={MARKET_FRONT} face={1} seed={76} />
         <HouseRow x0={-70} x1={PLAZA.x0} front={SHOP_FRONT + 0.4} face={-1} seed={73} />

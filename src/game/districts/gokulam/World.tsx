@@ -31,6 +31,9 @@ import {
   HOSTEL_BIKES,
   MAIN,
   ZOSTEL,
+  BEEDU,
+  TRIPPR,
+  TRIPPR_BOARD,
   MEDIAN,
   MEDIAN_GAP,
   MURAL,
@@ -434,20 +437,66 @@ function Bungalow(b: (typeof BUNGALOWS)[number]) {
         </group>
       ))}
       <Bush p={front ? [span[0] + 1.2, BASE + 1.3, wallAt + 0.3] : [wallAt + 0.3, BASE + 1.3, span[0] + 1.2]} s={1.15} seed={b.seed + 7} flower={C.BOUGAIN} />
-      {b.hostel && front && <HostelArch x={b.gate} z={wallAt} spec={b.hostel} frame={b.accent ?? C.TERRACOTTA} />}
+      {b.hostel && <HostelArch x={front ? b.gate : wallAt} z={front ? wallAt : b.gate} rot={front ? 0 : Math.PI / 2} spec={b.hostel} frame={b.accent ?? C.TERRACOTTA} />}
     </>
   )
 }
 
 /** A hostel's name on an arch over the gate, high enough to walk under. */
-function HostelArch({ x, z, spec, frame }: { x: number; z: number; spec: SignSpec; frame: string }) {
+function HostelArch({ x, z, rot = 0, spec, frame }: { x: number; z: number; rot?: number; spec: SignSpec; frame: string }) {
   return (
-    <group position={[x, BASE, z]}>
+    <group position={[x, BASE, z]} rotation={[0, rot, 0]}>
       {[-1.3, 1.3].map((v) => (
         <Box key={v} s={[0.1, 1.45, 0.1]} p={[v, 2.02 + 0.72, 0]} c={C.GRILLE} metal={0.4} rough={0.5} grade={false} />
       ))}
       <Sign p={[0, 3.12, 0]} w={3.1} h={0.66} spec={spec} frame={frame} depth={0.08} />
     </group>
+  )
+}
+
+/** Beedu's roof terrace has a table-tennis table. */
+function BeeduRoof() {
+  const b = BEEDU
+  const H = b.floors * 3.2
+  return (
+    <group position={[b.x + 2.2, BASE + H, b.z + 0.6]}>
+      <Box s={[2.74, 0.05, 1.52]} p={[0, 0.76, 0]} c="#1F5E4A" rough={0.6} grade={false} />
+      <Box s={[2.74, 0.006, 0.03]} p={[0, 0.79, 0]} c="#FFF6E5" grade={false} shadow={false} />
+      <Box s={[0.02, 0.16, 1.66]} p={[0, 0.86, 0]} c="#E9E4DA" rough={0.9} grade={false} />
+      {[
+        [-1.2, -0.62],
+        [1.2, -0.62],
+        [-1.2, 0.62],
+        [1.2, 0.62],
+      ].map(([x, z]) => (
+        <Box key={`${x}${z}`} s={[0.06, 0.74, 0.06]} p={[x, 0.37, z]} c="#2B2F45" grade={false} />
+      ))}
+    </group>
+  )
+}
+
+const TRIPPR_SPEC = { title: 'TRIPPR MYSURU', sub: 'HOSTEL · DORMS · GAMES ROOM', bg: '#E8B21C', fg: '#1C1F2B' }
+
+/** Trippr's name on a frame on its roof (seen from down the road), and on a board by its door, under the trees. */
+function TripprSign() {
+  const b = TRIPPR
+  const H = b.floors * 3.2
+  const [bx, bz] = TRIPPR_BOARD
+  return (
+    <>
+      <group position={[b.x - b.d / 2 + 0.7, BASE + H, b.z]} rotation={[0, -Math.PI / 2, 0]}>
+        {[-2.4, 2.4].map((x) => (
+          <Box key={x} s={[0.12, 2.3, 0.12]} p={[x, 1.15, -0.1]} c={C.GRILLE} metal={0.4} rough={0.5} grade={false} />
+        ))}
+        <Sign p={[0, 1.75, 0]} w={5.6} h={1.15} spec={TRIPPR_SPEC} frame="#1C1F2B" depth={0.1} />
+      </group>
+      <group position={[bx, BASE, bz]} rotation={[0, -Math.PI / 2, 0]}>
+        {[-1.35, 1.35].map((x) => (
+          <Box key={x} s={[0.1, 2.5, 0.1]} p={[x, 1.25, -0.05]} c={C.GRILLE} metal={0.4} rough={0.5} grade={false} />
+        ))}
+        <Sign p={[0, 2.05, 0]} w={2.9} h={0.85} spec={TRIPPR_SPEC} frame="#1C1F2B" depth={0.07} />
+      </group>
+    </>
   )
 }
 
@@ -510,6 +559,8 @@ export function GokulamWorld() {
         )}
         <YogaMats />
         <ZostelExtras />
+        <BeeduRoof />
+        <TripprSign />
         {HOSTEL_BIKES.map(([x, z, c]) => (
           <Bicycle key={x} x={x} z={z} rot={Math.PI} color={c} />
         ))}
