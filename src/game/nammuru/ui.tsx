@@ -13,6 +13,8 @@ import { isTouch } from '../device'
 import { useDirectory } from '../people/directory'
 import { openYou } from '../hud/YouPanel'
 import { KIND_LABEL, PLACES, placeByLabel, placeLinks, type Place } from './places'
+import { STAMPABLE, usePassport } from '../passport'
+import { makePassportCard, sharePassportCard } from '../passportCard'
 import {
   BACKEND,
   markSeen,
@@ -253,12 +255,22 @@ function WalkGuide() {
   useClock((s) => s.hour)
   const lights = untilLights()
   const list = PLACES.filter((p) => !p.quiet && (f === 'all' || p.kind === f))
+  const stamps = usePassport((s) => s.stamps)
+  const got = STAMPABLE.filter((p) => stamps[p.id]).length
   const groups = DISTRICTS.filter((d) => d.built)
     .map((d) => ({ d, items: list.filter((p) => p.district === d.id) }))
     .filter((g) => g.items.length)
     .sort((a, b) => (a.d.id === district ? -1 : b.d.id === district ? 1 : 0))
   return (
     <Sheet title="WALK GUIDE" kn="ನಡೆದು ನೋಡಿ">
+      <button className="nm-passport slant" onClick={() => openPanel('passport')}>
+        <span className="unslant">
+          <span className="nm-passport-k">MY MYSURU PASSPORT</span>
+          <span className="nm-passport-v">
+            {got} / {STAMPABLE.length} STAMPS ▸
+          </span>
+        </span>
+      </button>
       <button className={`nm-lights${lights <= 0 ? ' nm-lights--on' : ''}`} onClick={() => goTo(PLACES[0])}>
         <span className="nm-lights-k">AMBA VILAS LIGHTS</span>
         <span className="nm-lights-v">{lightsLabel(lights)}</span>
@@ -282,6 +294,7 @@ function WalkGuide() {
               <article key={p.id} className="nm-place">
                 <div className="nm-place-body">
                   <span className={`nm-kind nm-kind--${p.kind}`}>{KIND_LABEL[p.kind]}</span>
+                  {stamps[p.id] && <span className="nm-stamped">STAMPED</span>}
                   <h4>{p.name ?? p.label}</h4>
                   {p.kn && (
                     <p className="nm-kn" lang="kn">
@@ -296,6 +309,91 @@ function WalkGuide() {
                 </button>
               </article>
             ))}
+          </section>
+        ))}
+      </div>
+    </Sheet>
+  )
+}
+
+// --- the passport --------------------------------------------------------------------------------
+
+const tilt = (id: string) => {
+  let h = 0
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0
+  return ((h % 15) + 15) % 15 - 7
+}
+const stampDate = (ms: number) => new Date(ms).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }).toUpperCase()
+
+function Passport() {
+  const stamps = usePassport((s) => s.stamps)
+  const me = useDirectory((s) => s.me)
+  const [note, setNote] = useState<string | null>(null)
+  const got = STAMPABLE.filter((p) => stamps[p.id]).length
+  // the card is drawn as soon as the passport opens (and again if a stamp lands), so SHARE opens the share sheet at once
+  const card = useRef<Blob | null>(null)
+  const name = me?.name ?? null
+  useEffect(() => {
+    let live = true
+    card.current = null
+    makePassportCard(stamps, name)
+      .then((b) => {
+        if (live) card.current = b
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [stamps, name])
+  const groups = DISTRICTS.filter((d) => d.built)
+    .map((d) => ({ d, items: STAMPABLE.filter((p) => p.district === d.id) }))
+    .filter((g) => g.items.length)
+  const share = async () => {
+    const blob = card.current ?? (await makePassportCard(stamps, name).catch(() => null))
+    if (!blob) return setNote('COULDN’T MAKE THE CARD. TRY AGAIN.')
+    const r = await sharePassportCard(blob, got)
+    setNote(r === 'saved' ? 'SAVED: POST IT TO YOUR STORY' : r === 'failed' ? 'COULDN’T SHARE THE CARD. TRY AGAIN.' : null)
+  }
+  return (
+    <Sheet title="MYSURU PASSPORT" kn="ಮೈಸೂರು ಪಾಸ್‌ಪೋರ್ಟ್">
+      <div className="pass-head">
+        <div className="pass-count">
+          <b>{got}</b>
+          <span>OF {STAMPABLE.length} PLACES</span>
+        </div>
+        <div className="pass-bar">
+          <i style={{ width: `${(got / STAMPABLE.length) * 100}%` }} />
+        </div>
+        <p>Walk up to a place in the guide and you get its stamp. Tap an empty one to go there.</p>
+        <button className="btn-primary slant pass-share" onClick={share}>
+          <span className="unslant">SHARE MY PASSPORT</span>
+        </button>
+        {note && <p className="pass-note">{note}</p>}
+      </div>
+      <div className="nm-scroll">
+        {groups.map(({ d, items }) => (
+          <section key={d.id} className="pass-group">
+            <h3 style={{ borderColor: d.accent }}>
+              {d.title}
+              <em>
+                {items.filter((p) => stamps[p.id]).length} / {items.length}
+              </em>
+            </h3>
+            <div className="pass-grid">
+              {items.map((p) =>
+                stamps[p.id] ? (
+                  <div key={p.id} className="pass-stamp" style={{ transform: `rotate(${tilt(p.id)}deg)` }} title={p.name ?? p.label}>
+                    <span className="pass-stamp-name">{p.label}</span>
+                    <span className="pass-stamp-date">{stampDate(stamps[p.id])}</span>
+                  </div>
+                ) : (
+                  <button key={p.id} className="pass-stamp pass-stamp--empty" onClick={() => goTo(p)} title={`Go to ${p.name ?? p.label}`}>
+                    <span className="pass-stamp-name">{p.label}</span>
+                    <span className="pass-stamp-date">GO ▸</span>
+                  </button>
+                ),
+              )}
+            </div>
           </section>
         ))}
       </div>
@@ -876,6 +974,7 @@ export function NammuruPanels() {
       {panel === 'katte' && <Katte />}
       {panel === 'chats' && !WEB && <Chats />}
       {panel === 'work' && <WorkWall />}
+      {panel === 'passport' && <Passport />}
     </>
   )
 }

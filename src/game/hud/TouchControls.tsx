@@ -3,7 +3,10 @@
 import * as THREE from 'three'
 import { useEffect, useRef, useState } from 'react'
 import { isTouch } from '../device'
-import { camRef, look, stick } from '../player/input'
+import { camRef, look, stick, tapGoal } from '../player/input'
+import { rayDistance } from '../player/collision'
+import { active as current } from '../districts/active'
+import { BOUNDS } from '../layout'
 import { bodies } from '../people/bodies'
 import { useGame } from '../store'
 
@@ -15,6 +18,7 @@ const LOOK_Y = 0.0045
  * Touch controls (CLAUDE.md Phase 6B):
  *  · left side: a joystick appears under your thumb (push to the rim = run)
  *  · right side: drag to look around, tap a person to talk to them
+ *  · a quick tap anywhere else on the ground walks you there (up to a wall if you tap a building)
  *  · a pause button (there's no Esc on a phone)
  */
 export function TouchControls() {
@@ -22,6 +26,7 @@ export function TouchControls() {
   const blocked = useGame((s) => !!s.openId || s.searchOpen || s.statusOpen || s.connectOpen || s.invitesOpen || s.profileOpen || s.paused || s.portalOpen || !!s.travel)
   const [joy, setJoy] = useState<{ x: number; y: number; kx: number; ky: number; run: boolean } | null>(null)
   const joyId = useRef<number | null>(null)
+  const joyStart = useRef({ x: 0, y: 0, t: 0 })
   const lookTouch = useRef<{ id: number; x: number; y: number; sx: number; sy: number; t: number } | null>(null)
   const layer = useRef<HTMLDivElement>(null)
 
@@ -70,6 +75,41 @@ export function TouchControls() {
       }
     }
     if (best) useGame.getState().openProfile(best)
+    return !!best
+  }
+
+  /** Tap-to-walk: follow the tap's ray to the first ground it meets, or stop short of the first building. */
+  const tapWalk = (cx: number, cy: number) => {
+    const cam = camRef.current
+    if (!cam) return
+    const ray = new THREE.Raycaster()
+    ray.setFromCamera(new THREE.Vector2((cx / window.innerWidth) * 2 - 1, -(cy / window.innerHeight) * 2 + 1), cam)
+    const o = ray.ray.origin
+    const d = ray.ray.direction
+    const MAX = 70
+    const wall = rayDistance(o, d, MAX)
+    let x = NaN
+    let z = NaN
+    for (let t = 0.5; t < Math.min(wall, MAX); t += 0.2) {
+      const px = o.x + d.x * t
+      const pz = o.z + d.z * t
+      if (o.y + d.y * t <= current.def.ground(px, pz) + 0.02) {
+        x = px
+        z = pz
+        break
+      }
+    }
+    if (Number.isNaN(x)) {
+      if (wall >= MAX) return // the sky
+      x = o.x + d.x * (wall - 0.7)
+      z = o.z + d.z * (wall - 0.7)
+    }
+    Object.assign(tapGoal, {
+      x: THREE.MathUtils.clamp(x, -BOUNDS + 0.5, BOUNDS - 0.5),
+      z: THREE.MathUtils.clamp(z, -BOUNDS + 0.5, BOUNDS - 0.5),
+      on: true,
+      path: [],
+    })
   }
 
   const down = (e: React.PointerEvent) => {
@@ -77,6 +117,7 @@ export function TouchControls() {
     const left = e.clientX < window.innerWidth * 0.45
     if (left && joyId.current === null) {
       joyId.current = e.pointerId
+      joyStart.current = { x: e.clientX, y: e.clientY, t: performance.now() }
       setJoy({ x: e.clientX, y: e.clientY, kx: 0, ky: 0, run: false })
     } else if (!left && !lookTouch.current) {
       lookTouch.current = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() }
@@ -107,15 +148,19 @@ export function TouchControls() {
   }
 
   const up = (e: React.PointerEvent) => {
+    const tap = (sx: number, sy: number, t: number) => Math.hypot(e.clientX - sx, e.clientY - sy) < 12 && performance.now() - t < 300
     if (e.pointerId === joyId.current) {
       joyId.current = null
       stick.x = stick.y = 0
       stick.run = false
       setJoy(null)
+      // a quick tap on the left, not a push: walk there
+      const j = joyStart.current
+      if (e.type === 'pointerup' && tap(j.x, j.y, j.t) && !tapPerson(e.clientX, e.clientY)) tapWalk(e.clientX, e.clientY)
     } else if (lookTouch.current && e.pointerId === lookTouch.current.id) {
       const lt = lookTouch.current
-      // a quick tap (not a drag) on someone = talk to them
-      if (Math.hypot(e.clientX - lt.sx, e.clientY - lt.sy) < 12 && performance.now() - lt.t < 300) tapPerson(e.clientX, e.clientY)
+      // a quick tap (not a drag): on someone = talk to them, on the ground = walk there
+      if (e.type === 'pointerup' && tap(lt.sx, lt.sy, lt.t) && !tapPerson(e.clientX, e.clientY)) tapWalk(e.clientX, e.clientY)
       lookTouch.current = null
     }
   }
@@ -135,6 +180,8 @@ export function TouchControls() {
           <span className="touch-tip touch-tip--l">LEFT THUMB · MOVE</span>
           <span className="touch-tip touch-tip--r">
             RIGHT THUMB · LOOK
+            <br />
+            TAP THE ROAD · WALK THERE
             <br />
             TAP SOMEONE · TALK
           </span>

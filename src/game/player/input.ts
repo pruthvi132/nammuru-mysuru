@@ -15,6 +15,12 @@ export const look = { yaw: 0, pitch: 0.22, dragging: false }
 /** Virtual joystick (touch): x = strafe, y = forward, both -1..1; run when pushed far. */
 export const stick = { x: 0, y: 0, run: false }
 
+/**
+ * Tap-to-walk (touch): tap the ground and you walk there, round buildings on a path. `on` until you arrive, touch
+ * the joystick, a menu opens, or you stop making progress. `path` is filled by the player controller.
+ */
+export const tapGoal = { x: 0, z: 0, on: false, path: [] as [number, number][], best: Infinity, bestT: 0 }
+
 /** The game camera (for touch hit-tests from the DOM layer). */
 export const camRef = { current: null as import('three').Camera | null }
 

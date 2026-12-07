@@ -6,7 +6,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { player } from '../people/bodies'
 import { useGame } from '../store'
 import { Environment, Lightformer } from '@react-three/drei'
-import { flag, quality, showQualityDebug, useDebugToggles } from '../device'
+import { flag, quality, showQualityDebug, useDebugToggles, useQuality } from '../device'
 import { daylight, tickDaylight, useClock } from './time'
 import { lights } from '../materials'
 import { lightsOn } from './daylight'
@@ -36,6 +36,7 @@ export function Lighting() {
   const hemi = useRef<THREE.HemisphereLight>(null!)
   const rim = useRef<THREE.DirectionalLight>(null!)
   const dbgShadows = useDebugToggles((s) => s.shadows)
+  const lite = useQuality((s) => s.lite)
   const scene = useThree((s) => s.scene)
   // the reflections are baked once; rebake every 10 minutes of the clock
   const envKey = useClock((s) => Math.floor(s.hour * 6))
@@ -110,7 +111,7 @@ export function Lighting() {
         position={sunPos}
         color={look.sun}
         intensity={look.sunI}
-        castShadow={SHADOWS !== 'off' && (!showQualityDebug || dbgShadows)}
+        castShadow={SHADOWS !== 'off' && !lite && (!showQualityDebug || dbgShadows)}
         shadow-mapSize={[quality.shadowMap, quality.shadowMap]}
         shadow-bias={-0.0003}
         shadow-normalBias={0.04}

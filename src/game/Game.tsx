@@ -3,7 +3,7 @@
 import './districts' // registers every built district (must load first)
 import * as THREE from 'three'
 import { Suspense, useEffect } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber'
 import { Lighting } from './scene/Lighting'
 import { daylight } from './scene/time'
 import { Clouds, SkyDome } from './scene/Sky'
@@ -34,6 +34,7 @@ import { Trail } from './world/Trail'
 import { AudioDirector } from './audio/AudioDirector'
 import { startNammuru } from './nammuru/platform'
 import { NammuruDock, NammuruPanels, StoryCard } from './nammuru/ui'
+import { PassportWatcher, StampToast } from './hud/Passport'
 import { useGame } from './store'
 import { isTablet, isTouch, profile, showQualityDebug, useDebugToggles, useQuality, type DebugToggles } from './device'
 import { FrameGraph, RenderStats } from './hud/FrameGraph'
@@ -54,6 +55,7 @@ export default function Game() {
   // the hosted build's sign-in, residents, live city and talk (no-op on the Next.js site)
   useEffect(() => void startNammuru(), [])
   const level = useQuality((s) => s.level)
+  const lite = useQuality((s) => s.lite)
   const step = useQuality((s) => s.step)
   return (
     <div
@@ -66,7 +68,7 @@ export default function Game() {
       <Canvas
         shadows={{ type: THREE.PCFShadowMap }}
         flat
-        dpr={profile(level).dpr}
+        dpr={profile(level, lite).dpr}
         gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
         camera={{ fov: 56, near: 0.2, far: 1200, position: [40, 16, 30] }}
       >
@@ -78,7 +80,11 @@ export default function Game() {
         <PerformanceMonitor
           bounds={() => [32, 55]}
           flipflops={2}
-          onDecline={() => step(-1)}
+          onDecline={() => {
+            // the lite floor only counts slowness while walking, a few seconds in (loading and the first shaders stutter anywhere)
+            const g = useGame.getState()
+            step(-1, g.phase === 'play' && performance.now() - g.enteredAt > 6000)
+          }}
           onIncline={() => step(1)}
           onFallback={() => useQuality.getState().lock()}
           onChange={({ fps }) => useQuality.getState().setFps(Math.round(fps))}
@@ -94,6 +100,7 @@ export default function Game() {
           <Trail />
           <AudioDirector />
           <Effects />
+          <LiteTone />
           <Ready />
         </Suspense>
       </Canvas>
@@ -103,6 +110,8 @@ export default function Game() {
       <Interaction />
       <Tracker />
       <StoryCard />
+      <PassportWatcher />
+      <StampToast />
       <NammuruDock />
       <NammuruPanels />
       <Search />
@@ -125,10 +134,30 @@ export default function Game() {
   )
 }
 
+/**
+ * Lite quality has no post-processing, so the renderer does the tone mapping the effect chain did (ACES), and
+ * every material is rebuilt once for it. Without this the city would come out flat and too bright.
+ */
+function LiteTone() {
+  const lite = useQuality((s) => s.lite)
+  const gl = useThree((s) => s.gl)
+  const scene = useThree((s) => s.scene)
+  useEffect(() => {
+    if (!lite) return
+    gl.toneMapping = THREE.ACESFilmicToneMapping
+    scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material
+      for (const x of Array.isArray(m) ? m : m ? [m] : []) x.needsUpdate = true
+    })
+  }, [lite, gl, scene])
+  return null
+}
+
 function QualityDebug() {
   const level = useQuality((s) => s.level)
+  const lite = useQuality((s) => s.lite)
   const locked = useQuality((s) => s.locked)
-  const p = profile(level)
+  const p = profile(level, lite)
   const t = useDebugToggles()
   const keys: [keyof DebugToggles, string][] = [
     ['shadows', 'SHADOWS'],
@@ -143,7 +172,7 @@ function QualityDebug() {
           </button>
         ))}
       </div>
-      {isTablet ? 'TABLET' : isTouch ? 'PHONE' : 'DESKTOP'} · Q{level} · DPR {p.dpr.toFixed(2)}/{typeof window !== 'undefined' ? window.devicePixelRatio : 1} · {typeof window !== 'undefined' ? ((window.innerWidth * window.innerHeight * p.dpr * p.dpr) / 1e6).toFixed(1) : 0}MP · AO {p.ao ?? 'off'}{locked ? ' · LOCKED' : ''}
+      {isTablet ? 'TABLET' : isTouch ? 'PHONE' : 'DESKTOP'} · {lite ? 'LITE' : `Q${level}`} · DPR {p.dpr.toFixed(2)}/{typeof window !== 'undefined' ? window.devicePixelRatio : 1} · {typeof window !== 'undefined' ? ((window.innerWidth * window.innerHeight * p.dpr * p.dpr) / 1e6).toFixed(1) : 0}MP · AO {p.ao ?? 'off'}{locked ? ' · LOCKED' : ''}
       <FrameGraph />
     </div>
   )

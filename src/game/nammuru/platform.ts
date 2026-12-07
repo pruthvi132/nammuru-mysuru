@@ -78,7 +78,7 @@ type State = {
   residents: Resident[]
   /** ids of residents in the city right now, and where */
   here: Record<string, string>
-  panel: null | 'katte' | 'chats' | 'walk' | 'work'
+  panel: null | 'katte' | 'chats' | 'walk' | 'work' | 'passport'
   chatWith: string | null
   /** talk docs: mine, and everyone who has written to me */
   talk: Record<string, { to: string[]; msgs: Record<string, { x: string; t: number }[]> }>

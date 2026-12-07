@@ -283,6 +283,14 @@ export const sfx = {
     pluck(tone === 'good' ? MOTIF[2] : MOTIF[1], t, 0.11, dest('ui'), 0.25)
     pluck(tone === 'good' ? MOTIF[3] : MOTIF[2], t + 0.07, 0.11, dest('ui'), 0.4)
   },
+  /** A passport stamp coming down: a low thud and the motif's top note. */
+  stamp() {
+    if (!ready()) return
+    const t = now()
+    thump(t, 0.22, dest('ui'), 160, 55, 0.16)
+    tick(t, 1800, 0.03, dest('ui'), 0.03)
+    pluck(MOTIF[3], t + 0.09, 0.12, dest('ui'), 0.4)
+  },
   pauseOpen() {
     if (!ready()) return
     const t = now()

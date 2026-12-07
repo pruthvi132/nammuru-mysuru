@@ -12,6 +12,7 @@ import { Grade, Sanitize } from './grade'
 // sources (high threshold); ACES; a light warm grade and vignette.
 export function Effects() {
   const ao = profile(useQuality((s) => s.level)).ao
+  const lite = useQuality((s) => s.lite)
   const post = flag('post')
   const t = useDebugToggles()
   const dbg = showQualityDebug
@@ -19,7 +20,8 @@ export function Effects() {
   const camera = useThree((s) => s.camera)
   // its own pass (not merged with the bloom's), so the bloom reads the cleaned frame
   const sanitize = useMemo(() => new EffectPass(camera, new Sanitize()), [camera])
-  if (post === 'off') return null
+  // lite quality (slow phones) skips the whole chain; Game's LiteTone has the renderer tone-map instead
+  if (post === 'off' || lite) return null
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
       {/* AO grounds the whole look; only the lowest adaptive step drops it */}

@@ -36,9 +36,15 @@ const PROFILE: Record<Level, Profile> = isTouch
     }
 
 const params = hasWindow ? new URLSearchParams(window.location.search) : null
-/** ?q=high|medium|low pins the quality level (adaptive stepping off). */
-const pinned = ({ high: 2, medium: 1, low: 0 } as Record<string, Level>)[params?.get('q') ?? '']
+/** ?q=high|medium|low|lite pins the quality level (adaptive stepping off). */
+const pinned = ({ high: 2, medium: 1, low: 0, lite: 0 } as Record<string, Level>)[params?.get('q') ?? '']
 export const qualityPinned = pinned !== undefined
+
+/** A phone that says it has little memory or few cores starts one level down, so the first minute doesn't stutter. */
+const weakPhone =
+  hasWindow &&
+  isTouch &&
+  (((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4)
 /** Diagnostic URL switches, e.g. ?shadows=off|static, ?post=off|nobloom|nosmaa. */
 export const flag = (k: string) => params?.get(k) ?? null
 
@@ -47,23 +53,37 @@ export const showQualityDebug = !!params?.has('debug')
 
 type QualityState = {
   level: Level
+  /**
+   * Below the lowest level, for phones that still can't keep up there: a lower resolution, no shadows and no
+   * post-processing (the renderer tone-maps instead). One way: it's only switched on once, then it stays.
+   */
+  lite: boolean
+  /** Times the monitor asked for less while already at the lowest level (twice, in play, switches on lite). */
+  floorHits: number
   fps: number
   /** Settled: no more switching this session (switching back and forth is what stutters). */
   locked: boolean
   /** Lowest level reached so far this session. */
   low: Level
-  step: (d: 1 | -1) => void
+  step: (d: 1 | -1, liteOk?: boolean) => void
   lock: () => void
   setFps: (f: number) => void
 }
 
 export const useQuality = create<QualityState>((set, get) => ({
-  level: pinned ?? 2,
+  level: pinned ?? (weakPhone ? 1 : 2),
+  lite: params?.get('q') === 'lite',
+  floorHits: 0,
   fps: 0,
   locked: qualityPinned,
-  low: pinned ?? 2,
-  step: (d) => {
+  low: pinned ?? (weakPhone ? 1 : 2),
+  step: (d, liteOk = false) => {
     if (get().locked) return
+    if (d === -1 && get().level === 0) {
+      if (!liteOk) return
+      const floorHits = get().floorHits + 1
+      return set(floorHits >= 2 ? { floorHits, lite: true, locked: true } : { floorHits })
+    }
     const level = Math.max(0, Math.min(2, get().level + d)) as Level
     set({ level, low: Math.min(get().low, level) as Level })
   },
@@ -72,7 +92,8 @@ export const useQuality = create<QualityState>((set, get) => ({
   setFps: (fps) => set({ fps }),
 }))
 
-export function profile(level: Level) {
+export function profile(level: Level, lite = false) {
+  if (lite) return { dpr: Math.min(deviceDpr, isTouch ? 1.25 : 1), ao: null }
   const p = PROFILE[level]
   const css = hasWindow ? window.innerWidth * window.innerHeight : 1
   const budget = Math.sqrt(p.pixels / css)

@@ -9,7 +9,7 @@ import { RUN, WALK } from '@shared/net/config'
 import { active } from '../districts/active'
 import { useGame } from '../store'
 import { Avatar, type AvatarState } from '../characters/Avatar'
-import { camRef, installInput, keys, look, stick } from './input'
+import { camRef, installInput, keys, look, stick, tapGoal } from './input'
 import { rayDistance, resolveCircle } from './collision'
 import { bodies, player, resolveBodies } from '../people/bodies'
 import { findPath } from '../nav'
@@ -22,6 +22,7 @@ import { DraftPlate } from '../hud/DraftPlate'
 import { MyStatusBubble } from '../hud/MyStatusBubble'
 import { footstep } from '../audio/footsteps'
 import { useWardrobe } from '../wardrobe'
+import { TapMarker } from './TapMarker'
 
 const RADIUS = 0.38
 const spawnOf = () => new THREE.Vector3(active.def.spawn.x, 0, active.def.spawn.z)
@@ -205,6 +206,30 @@ export function Player() {
     v.right.set(Math.cos(yaw), 0, -Math.sin(yaw))
     v.wish.set(0, 0, 0).addScaledVector(v.fwd, iz).addScaledVector(v.right, ix)
     if (ix || iz) s.manual = true // WASD takes over from auto-travel
+
+    // --- tap-to-walk: follow a path to where the ground was tapped ------------
+    if (tapGoal.on) {
+      const now = performance.now()
+      const left = Math.hypot(tapGoal.x - s.pos.x, tapGoal.z - s.pos.z)
+      if (!play || ix || iz || tracking || left < 0.45) tapGoal.on = false
+      else {
+        if (!tapGoal.path.length) {
+          tapGoal.path = findPath(s.pos.x, s.pos.z, tapGoal.x, tapGoal.z) ?? [[s.pos.x, s.pos.z]]
+          tapGoal.path.push([tapGoal.x, tapGoal.z])
+          tapGoal.best = left
+          tapGoal.bestT = now
+        }
+        while (tapGoal.path.length > 1 && Math.hypot(tapGoal.path[1][0] - s.pos.x, tapGoal.path[1][1] - s.pos.z) < 0.6) tapGoal.path.shift()
+        const [nx, nz] = tapGoal.path.length > 1 ? tapGoal.path[1] : [tapGoal.x, tapGoal.z]
+        v.wish.set(nx - s.pos.x, 0, nz - s.pos.z)
+        running = left > 14
+        // no closer for a second and a half: something's in the way, so stop rather than walk into it
+        if (left < tapGoal.best - 0.3) {
+          tapGoal.best = left
+          tapGoal.bestT = now
+        } else if (now - tapGoal.bestT > 1500) tapGoal.on = false
+      }
+    }
 
     // --- auto-travel to the tracked person --------------------------------
     if (tracking && stage === 'walk') {
@@ -400,28 +425,31 @@ export function Player() {
   })
 
   return (
-    <group ref={root}>
-      <Suspense fallback={null}>
-        <Avatar
-          key={characterId}
-          id={characterId}
-          state={avatar}
-          onStep={() => {
-            const p = st.current.pos
-            footstep(charRef.current, p.x, p.y, p.z, avatar.current.mode === 'run', true)
-          }}
-        />
-      </Suspense>
-      {phase === 'create' && (
-        <Html position={[0, 2.2, 0]} center zIndexRange={[20, 0]} wrapperClass="np-wrap">
-          <DraftPlate />
-        </Html>
-      )}
-      {phase === 'play' && (
-        <Html position={[0, 2.25, 0]} center zIndexRange={[20, 0]} wrapperClass="np-wrap">
-          <MyStatusBubble />
-        </Html>
-      )}
-    </group>
+    <>
+      <TapMarker />
+      <group ref={root}>
+        <Suspense fallback={null}>
+          <Avatar
+            key={characterId}
+            id={characterId}
+            state={avatar}
+            onStep={() => {
+              const p = st.current.pos
+              footstep(charRef.current, p.x, p.y, p.z, avatar.current.mode === 'run', true)
+            }}
+          />
+        </Suspense>
+        {phase === 'create' && (
+          <Html position={[0, 2.2, 0]} center zIndexRange={[20, 0]} wrapperClass="np-wrap">
+            <DraftPlate />
+          </Html>
+        )}
+        {phase === 'play' && (
+          <Html position={[0, 2.25, 0]} center zIndexRange={[20, 0]} wrapperClass="np-wrap">
+            <MyStatusBubble />
+          </Html>
+        )}
+      </group>
+    </>
   )
 }
