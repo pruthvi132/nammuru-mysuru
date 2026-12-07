@@ -12,7 +12,7 @@ import { useCanSetStatus } from './StatusEditor'
 import { Wardrobe, openWardrobe } from './Wardrobe'
 import { closeWardrobe, useWardrobe } from '../wardrobe'
 import { PassportBio } from './PassportBio'
-import { usePassportShare } from './usePassportShare'
+import { usePassportShare, useProfileShare } from './usePassportShare'
 import { openPanel } from '../nammuru/platform'
 
 // THE YOU PANEL — one panel, three tabs: PROFILE (V) · STATUS (N) · INVITES (I).
@@ -151,7 +151,10 @@ export function ProfilePanel() {
   const me = useDirectory((s) => s.me)
   const net = useNet((s) => s.status)
   const dressing = useWardrobe((s) => s.open)
-  const { share, note } = usePassportShare(open && !dressing)
+  const passport = usePassportShare(open && !dressing)
+  // the profile card says "search my name and walk over", which only works once you're approved
+  const findable = me?.status === 'approved'
+  const profile = useProfileShare(open && !dressing && findable)
   useYouKeys()
 
   useEffect(() => {
@@ -215,8 +218,9 @@ export function ProfilePanel() {
           closeYou()
           openPanel('passport')
         }}
-        onShare={share}
-        note={note}
+        onShareProfile={findable ? profile.share : undefined}
+        onSharePassport={passport.share}
+        note={profile.note ?? passport.note}
       />
       <p className={`you-p-state${live && !elsewhere ? ' you-p-state--live' : ''}`}>
         <span className="np-dot" /> {state}

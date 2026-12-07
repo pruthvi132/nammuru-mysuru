@@ -193,7 +193,7 @@ function fitFont(ctx: CanvasRenderingContext2D, text: string, max: number, size:
 }
 
 /** The photo page: portrait, names as a passport writes them, signature, details and the machine-readable lines. */
-function photoPage(ctx: CanvasRenderingContext2D, pw: number, ph: number, h: CardHolder, photo: HTMLImageElement | null, stamped: number, kannada: string, f: Fonts) {
+function photoPage(ctx: CanvasRenderingContext2D, pw: number, ph: number, h: CardHolder, photo: HTMLImageElement | null, stamped: number | null, kannada: string, f: Fonts) {
   paper(ctx, pw, ph, false)
   ctx.save()
   ctx.beginPath()
@@ -308,7 +308,7 @@ function photoPage(ctx: CanvasRenderingContext2D, pw: number, ph: number, h: Car
     ['HOME DISTRICT', placeLabel(h.location), false],
     ['STUDIED AT', h.college || '—', false],
     ['RESIDENT SINCE', h.since ? stampDate(h.since) : '—', false],
-    ['STAMPS', `${stamped} of ${STAMPABLE.length} places`, false],
+    stamped === null ? ['PLAYS AS', titleCase(look.name), false] : ['STAMPS', `${stamped} of ${STAMPABLE.length} places`, false],
   ]
   let col = 0
   let row = fy
@@ -372,20 +372,7 @@ export async function makePassportCard(stamps: Stamps, holder: CardHolder | null
   await document.fonts.load(`700 22px ${kannada}`, 'ಪಾಸ್‌ಪೋರ್ಟ್').catch(() => {})
   const photo = holder?.photo ? await loadImage(holder.photo) : null
 
-  const c = document.createElement('canvas')
-  c.width = W
-  c.height = H
-  const ctx = c.getContext('2d')!
-
-  // the table
-  ctx.fillStyle = INK
-  ctx.fillRect(0, 0, W, H)
-  const glow = ctx.createRadialGradient(W / 2, H * 0.55, 100, W / 2, H * 0.55, H * 0.75)
-  glow.addColorStop(0, 'rgba(138, 85, 48, 0.22)')
-  glow.addColorStop(1, 'rgba(0, 0, 0, 0)')
-  ctx.fillStyle = glow
-  ctx.fillRect(0, 0, W, H)
-
+  const { c, ctx } = table()
   const got = STAMPABLE.filter((p) => stamps[p.id]).length
   const holderName = (holder?.name.split(' ')[0] ?? 'A VISITOR').toUpperCase()
   ctx.textBaseline = 'alphabetic'
@@ -442,7 +429,28 @@ export async function makePassportCard(stamps: Stamps, holder: CardHolder | null
     ctx.restore()
   }
 
-  // the way in
+  cta(ctx, 'COLLECT YOURS', f)
+  return await jpeg(c)
+}
+
+/** The dark table the passport lies on. */
+function table() {
+  const c = document.createElement('canvas')
+  c.width = W
+  c.height = H
+  const ctx = c.getContext('2d')!
+  ctx.fillStyle = INK
+  ctx.fillRect(0, 0, W, H)
+  const glow = ctx.createRadialGradient(W / 2, H * 0.55, 100, W / 2, H * 0.55, H * 0.75)
+  glow.addColorStop(0, 'rgba(138, 85, 48, 0.22)')
+  glow.addColorStop(1, 'rgba(0, 0, 0, 0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, W, H)
+  return { c, ctx }
+}
+
+/** The way in, along the foot of the card. */
+function cta(ctx: CanvasRenderingContext2D, ask: string, f: Fonts) {
   const by = 1772
   ctx.fillStyle = BROWN
   ctx.beginPath()
@@ -456,20 +464,86 @@ export async function makePassportCard(stamps: Stamps, holder: CardHolder | null
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.font = `800 italic 40px ${f.display}`
-  ctx.fillText(`COLLECT YOURS · ${new URL(SITE_URL).host.replace(/^www\./, '').toUpperCase()}`, W / 2, by + 45)
+  ctx.fillText(`${ask} · ${new URL(SITE_URL).host.replace(/^www\./, '').toUpperCase()}`, W / 2, by + 45)
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'alphabetic'
+}
 
-  return await new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('canvas'))), 'image/jpeg', 0.9))
+const jpeg = (c: HTMLCanvasElement) =>
+  new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('canvas'))), 'image/jpeg', 0.9))
+
+/** The district on its own ("Gokulam"), for the line that tells people where to find you. */
+const districtOf = (location: string) => placeLabel(location).replace(/,\s*Mysuru$/i, '')
+
+/**
+ * Your profile as a picture to share: the passport's photo page on its own, lying on the open cover, under a line
+ * that tells people where to find you in the city.
+ */
+export async function makeProfileCard(holder: CardHolder): Promise<Blob> {
+  const f = await stampFonts()
+  const kannada = getComputedStyle(document.documentElement).getPropertyValue('--font-kannada').trim() || 'sans-serif'
+  await document.fonts.load(`700 22px ${kannada}`, 'ಪಾಸ್‌ಪೋರ್ಟ್').catch(() => {})
+  const photo = holder.photo ? await loadImage(holder.photo) : null
+  const { c, ctx } = table()
+  const first = holder.name.trim().split(/\s+/)[0]
+
+  palace(ctx, 80, 84, 48, TAN, INK)
+  ctx.fillStyle = TAN
+  ctx.font = `800 italic 40px ${f.display}`
+  ctx.fillText('NAMMA MYSURU', 144, 126)
+  ctx.fillStyle = CREAM
+  ctx.font = `800 italic 128px ${f.display}`
+  ctx.fillText('FIND ME IN', 76, 460)
+  ctx.fillText('MYSURU', 76, 582)
+  ctx.fillStyle = 'rgba(255, 246, 229, 0.78)'
+  const line = `I’m in ${districtOf(holder.location)}. Search “${first}” in the city and walk over.`
+  fitFont(ctx, line, W - 160, 38, (s) => `600 ${s}px ${f.body}`)
+  ctx.fillText(line, 80, 658)
+
+  // the photo page, on the inside of the cover
+  const pw = 920
+  const ph = 780
+  const k = 1.06
+  ctx.save()
+  ctx.translate(W / 2, 730 + (ph * k) / 2)
+  ctx.rotate(-0.014)
+  ctx.scale(k, k)
+  ctx.translate(-pw / 2, -ph / 2)
+  ctx.save()
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.5)'
+  ctx.shadowBlur = 30
+  ctx.shadowOffsetY = 14
+  ctx.fillStyle = '#4A2B1C'
+  ctx.beginPath()
+  ctx.roundRect(-16, -16, pw + 32, ph + 32, 22)
+  ctx.fill()
+  ctx.restore()
+  photoPage(ctx, pw, ph, holder, photo, null, kannada, f)
+  ctx.restore()
+
+  cta(ctx, 'COME SAY HI', f)
+  return await jpeg(c)
 }
 
 export type ShareResult = 'shared' | 'saved' | 'cancelled' | 'failed'
+
+export function sharePassportCard(card: Blob, got: number): Promise<ShareResult> {
+  const text = `I’ve stamped ${got} of ${STAMPABLE.length} places in Namma Mysuru. Collect yours: ${SITE_URL}`
+  return shareCard(card, 'mysuru-passport.jpg', text)
+}
+
+export function shareProfileCard(card: Blob, holder: Pick<CardHolder, 'name' | 'location'>): Promise<ShareResult> {
+  const first = holder.name.trim().split(/\s+/)[0]
+  const text = `I live in Namma Mysuru now. Find me in ${districtOf(holder.location)}: search “${first}” and walk over. ${SITE_URL}`
+  return shareCard(card, 'mysuru-profile.jpg', text)
+}
 
 /**
  * Share the card through the phone's share sheet (WhatsApp, Instagram…), or save it where sharing files isn't
  * possible. Nothing is awaited before share(): iPhones only allow it straight after the tap.
  */
-export async function sharePassportCard(card: Blob, got: number): Promise<ShareResult> {
-  const file = new File([card], 'mysuru-passport.jpg', { type: 'image/jpeg' })
-  const text = `I’ve stamped ${got} of ${STAMPABLE.length} places in Namma Mysuru. Collect yours: ${SITE_URL}`
+async function shareCard(card: Blob, name: string, text: string): Promise<ShareResult> {
+  const file = new File([card], name, { type: 'image/jpeg' })
   try {
     if (navigator.canShare?.({ files: [file] })) {
       await navigator.share({ files: [file], text })
@@ -482,7 +556,7 @@ export async function sharePassportCard(card: Blob, got: number): Promise<ShareR
     const url = URL.createObjectURL(card)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'mysuru-passport.jpg'
+    a.download = name
     document.body.appendChild(a)
     a.click()
     a.remove()

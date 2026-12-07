@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useDirectory } from '../people/directory'
 import { STAMPABLE, usePassport } from '../passport'
-import { makePassportCard, sharePassportCard, type CardHolder } from '../passportCard'
+import { makePassportCard, makeProfileCard, sharePassportCard, shareProfileCard, type CardHolder, type ShareResult } from '../passportCard'
 import { portraitFor } from './Portraits'
 import type { ProfileRow } from '@/lib/supabase'
 
@@ -23,48 +23,82 @@ export function holderOf(me: ProfileRow | null): Omit<CardHolder, 'photo'> | nul
   }
 }
 
+async function withPhoto(h: Omit<CardHolder, 'photo'>): Promise<CardHolder> {
+  return { ...h, photo: await portraitFor(h.character) }
+}
+
 /**
- * The passport share card, drawn in the background as soon as something that shows it opens (and again when a stamp
- * lands or your profile changes), so SHARE can open the phone's share sheet straight away: iPhones only allow that
- * right after the tap.
+ * A share card drawn in the background while something that shows it is open (and again when what's on it changes),
+ * so SHARE can open the phone's share sheet straight away: iPhones only allow that right after the tap.
  */
-export function usePassportShare(active = true) {
-  const stamps = usePassport((s) => s.stamps)
-  const me = useDirectory((s) => s.me)
+function useCardShare(active: boolean, key: string, make: () => Promise<Blob | null>, send: (card: Blob) => Promise<ShareResult>) {
   const [note, setNote] = useState<string | null>(null)
   const card = useRef<Blob | null>(null)
-  const holder = holderOf(me)
-  const key = JSON.stringify(holder)
+  const latest = useRef({ make, send })
+  latest.current = { make, send }
 
   useEffect(() => {
     if (!active) return
     let live = true
     card.current = null
-    const h = holderOf(useDirectory.getState().me)
-    ;(async () => {
-      const photo = h ? await portraitFor(h.character) : null
-      const b = await makePassportCard(usePassport.getState().stamps, h ? { ...h, photo } : null)
-      if (live) card.current = b
-    })().catch(() => {})
+    latest.current
+      .make()
+      .then((b) => {
+        if (live) card.current = b
+      })
+      .catch(() => {})
     return () => {
       live = false
     }
-  }, [stamps, key, active])
+  }, [active, key])
 
   const share = async () => {
     setNote(null)
     let blob = card.current
     if (!blob) {
       setNote('MAKING YOUR CARD…')
-      const h = holderOf(useDirectory.getState().me)
-      const photo = h ? await portraitFor(h.character) : null
-      blob = await makePassportCard(usePassport.getState().stamps, h ? { ...h, photo } : null).catch(() => null)
+      blob = await latest.current.make().catch(() => null)
     }
     if (!blob) return setNote('COULDN’T MAKE THE CARD. TRY AGAIN.')
-    const now = usePassport.getState().stamps
-    const got = STAMPABLE.filter((p) => now[p.id]).length
-    const r = await sharePassportCard(blob, got)
+    const r = await latest.current.send(blob)
     setNote(r === 'saved' ? 'SAVED: POST IT TO YOUR STORY' : r === 'failed' ? 'COULDN’T SHARE THE CARD. TRY AGAIN.' : null)
   }
   return { share, note }
+}
+
+/** Your passport: the photo page above your stamps (just the stamps without a profile). */
+export function usePassportShare(active = true) {
+  const stamps = usePassport((s) => s.stamps)
+  const me = useDirectory((s) => s.me)
+  const key = JSON.stringify([stamps, holderOf(me)])
+  return useCardShare(
+    active,
+    key,
+    async () => {
+      const h = holderOf(useDirectory.getState().me)
+      return makePassportCard(usePassport.getState().stamps, h ? await withPhoto(h) : null)
+    },
+    (card) => {
+      const now = usePassport.getState().stamps
+      return sharePassportCard(card, STAMPABLE.filter((p) => now[p.id]).length)
+    },
+  )
+}
+
+/** Your profile: the photo page on its own. */
+export function useProfileShare(active = true) {
+  const me = useDirectory((s) => s.me)
+  const key = JSON.stringify(holderOf(me))
+  return useCardShare(
+    active && !!me,
+    key,
+    async () => {
+      const h = holderOf(useDirectory.getState().me)
+      return h ? makeProfileCard(await withPhoto(h)) : null
+    },
+    async (card) => {
+      const h = holderOf(useDirectory.getState().me)
+      return h ? shareProfileCard(card, h) : 'failed'
+    },
+  )
 }

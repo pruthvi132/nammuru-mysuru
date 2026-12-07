@@ -50,14 +50,17 @@ export function PassportBio({
   p,
   own,
   onStamps,
-  onShare,
+  onShareProfile,
+  onSharePassport,
   note,
 }: {
   p: BioPerson
   own?: boolean
   onStamps?: () => void
-  /** Your own page: share your passport (the photo page and your stamps, as a picture). */
-  onShare?: () => void
+  /** Your own page: share this page as a picture. */
+  onShareProfile?: () => void
+  /** Your own page: share your passport (this page above your stamps, as a picture). */
+  onSharePassport?: () => void
   note?: string | null
 }) {
   const photo = usePortrait(p.character)
@@ -118,10 +121,15 @@ export function PassportBio({
           </div>
         ))}
       </dl>
-      {own && (onStamps || onShare) && (
+      {own && (onStamps || onShareProfile || onSharePassport) && (
         <div className="pbio-acts">
-          {onShare && (
-            <button className="pbio-stamps pbio-share" onClick={onShare}>
+          {onShareProfile && (
+            <button className="pbio-stamps pbio-share" onClick={onShareProfile}>
+              SHARE MY PROFILE ▸
+            </button>
+          )}
+          {onSharePassport && (
+            <button className="pbio-stamps" onClick={onSharePassport}>
               SHARE MY PASSPORT ▸
             </button>
           )}
