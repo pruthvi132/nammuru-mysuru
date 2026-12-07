@@ -34,7 +34,11 @@ function useCanonicalHost() {
   }, [])
 }
 
+// dev only: /?lineup shows every avatar style side by side
+const Lineup = process.env.NODE_ENV === 'production' ? null : dynamic(() => import('@/game/dev/Lineup'), { ssr: false })
+
 export default function GameClient() {
   useCanonicalHost()
+  if (Lineup && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('lineup')) return <Lineup />
   return <Game />
 }

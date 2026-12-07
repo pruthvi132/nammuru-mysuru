@@ -1,5 +1,6 @@
 import { C } from '@/lib/palette'
 import { modelUrl } from '@/lib/hosting'
+import type { Extra } from './extras'
 
 // Playable character styles (CLAUDE.md Phase 2). One shared universe: same
 // proportions push, same palette discipline, South Indian skin tones.
@@ -30,10 +31,12 @@ export type CharacterDef = {
   gender?: Gender | null
   /** The other body for this style. */
   alt?: Variant
+  /** Worn on top of the model: a peta, glasses, a backpack… (see extras.ts) */
+  extras?: Extra[]
 }
 
 export type Gender = 'm' | 'f'
-type Variant = { file: string; colors: Record<string, string>; hide?: string[] }
+type Variant = { file: string; colors: Record<string, string>; hide?: string[]; extras?: Extra[] }
 
 const SKIN = { a: '#8D5A3B', b: '#A86F4C', c: '#7A4A30', d: '#B57E5A', e: '#C68E68' }
 const HAIR = '#1F1A18'
@@ -244,6 +247,124 @@ export const ROSTER: CharacterDef[] = [
     colors: { Main: '#F25C2A', Grey: '#ECE6DA', Black: '#262A35' },
   },
 ]
+
+// --- the Mysuru set: same bodies, local clothes, and things people here actually wear -------------
+const SILK_MAROON = '#7A1F2B'
+const SILK_GOLD = '#D9A93A'
+ROSTER.push(
+  {
+    id: 'dasara',
+    name: 'THE DASARA LOOK',
+    tagline: 'Peta, silk, a gold border.',
+    file: modelUrl('/models/characters/investor.glb'),
+    rig: 'modular',
+    gender: 'm',
+    accent: SILK_MAROON,
+    colors: { Skin: SKIN.a, Suit: '#F4ECDA', Black: '#F4ECDA', White: '#F4ECDA', Tie: SILK_GOLD, Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    extras: [{ kind: 'peta', c: SILK_MAROON, c2: SILK_GOLD }],
+    alt: {
+      file: modelUrl('/models/characters/formal_f.glb'),
+      colors: { Skin: SKIN.d, Red: HAIR, LimeGreen: SILK_MAROON, Brown: SILK_GOLD, Gold: SILK_GOLD },
+      extras: [{ kind: 'mallige' }],
+    },
+  },
+  {
+    id: 'filmmaker',
+    name: 'THE FILMMAKER',
+    tagline: 'Rolling at golden hour.',
+    file: modelUrl('/models/characters/developer.glb'),
+    rig: 'modular',
+    gender: 'm',
+    accent: '#C4252F',
+    colors: { Skin: SKIN.b, Purple: '#23262F', White: '#3A3F35', LightBlue: '#4A4D55', Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    extras: [{ kind: 'capBack', c: '#C4252F' }, { kind: 'camera' }],
+    alt: {
+      file: modelUrl('/models/characters/creative.glb'),
+      colors: { Skin: SKIN.c, White: '#23262F', Orange: '#3A3F35', Grey: '#4A4D55', Hair_Blond: HAIR, Hair_Brown: HAIR, Brown: '#2B2D33' },
+    },
+  },
+  {
+    id: 'student',
+    name: 'THE STUDENT',
+    tagline: 'Lab record due Monday.',
+    file: modelUrl('/models/characters/pm.glb'),
+    rig: 'modular',
+    gender: 'm',
+    accent: '#1F4E8C',
+    colors: { Skin: SKIN.e, Skin_Darker: '#8A5A3E', White: '#F3EDE1', LightBlue: '#1F4E8C', Red_Dark: '#F2A51A', LightBrown: '#3E5C8A', Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    extras: [{ kind: 'backpack', c: '#C4252F', c2: '#23262F' }],
+    alt: {
+      file: modelUrl('/models/characters/creative.glb'),
+      colors: { Skin: SKIN.b, White: '#1F4E8C', Orange: '#F3EDE1', Grey: '#3E5C8A', Hair_Blond: HAIR, Hair_Brown: HAIR, Brown: '#3B302A' },
+      extras: [{ kind: 'backpack', c: '#F2A51A', c2: '#1F4E8C' }, { kind: 'glasses' }],
+    },
+  },
+  {
+    id: 'professor',
+    name: 'THE PROFESSOR',
+    tagline: 'Office hours by the lake.',
+    file: modelUrl('/models/characters/investor.glb'),
+    rig: 'modular',
+    gender: 'm',
+    accent: '#7A5A3A',
+    colors: { Skin: SKIN.c, Suit: '#7A5A3A', Black: '#3B302A', White: '#F3EDE1', Tie: '#2F6B4F', Hair: '#3A3A3A', Eyebrows: '#3A3A3A', Eye: '#1C1F2B' },
+    extras: [{ kind: 'glasses', c: '#3B302A' }],
+    alt: {
+      file: modelUrl('/models/characters/founder.glb'),
+      colors: { Skin: SKIN.a, Black: '#2F6B4F', White: '#F3EDE1', Hair_Blond: HAIR, Hair_Brown: HAIR, Brown: '#3B302A' },
+      extras: [{ kind: 'glasses', c: '#7A1F2B' }, { kind: 'mallige' }],
+    },
+  },
+  {
+    id: 'yogi',
+    name: 'THE YOGI',
+    tagline: 'Gokulam, 6 AM.',
+    file: modelUrl('/models/characters/maker.glb'),
+    rig: 'modular',
+    gender: 'm',
+    accent: '#E07A1F',
+    hide: ['Backpack'],
+    colors: { Skin: SKIN.a, Green: '#F3EDE1', LightGreen: '#F3EDE1', Brown: '#E07A1F', Brown2: '#3B302A', Black: '#F3EDE1', Grey: '#E07A1F', Gold: SILK_GOLD, Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    extras: [{ kind: 'mat', c: '#7A3E8E' }],
+    alt: {
+      file: modelUrl('/models/characters/adventurer_f.glb'),
+      colors: { Skin: SKIN.d, Green: '#E07A1F', LightGreen: '#F3EDE1', White: '#F3EDE1', Brown2: '#3B302A', Gold: SILK_GOLD, Brown_02: '#E07A1F', Hair_Brown: HAIR, Brown: '#3B302A' },
+      extras: [{ kind: 'mat', c: '#2F6B4F' }],
+    },
+  },
+  {
+    id: 'artist',
+    name: 'THE ARTIST',
+    tagline: 'Charcoal on every sleeve.',
+    file: modelUrl('/models/characters/pm.glb'),
+    rig: 'modular',
+    gender: 'm',
+    accent: '#E8B21C',
+    colors: { Skin: SKIN.d, Skin_Darker: '#7A4A30', White: '#F3EDE1', LightBlue: '#2B2F45', Red_Dark: '#E8B21C', LightBrown: '#5A6B8A', Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    extras: [{ kind: 'beret', c: '#C4252F' }],
+    alt: {
+      file: modelUrl('/models/characters/founder.glb'),
+      colors: { Skin: SKIN.c, Black: '#E8B21C', White: '#2B2F45', Hair_Blond: HAIR, Hair_Brown: HAIR, Brown: '#3B302A' },
+      extras: [{ kind: 'beret', c: '#2B2F45' }],
+    },
+  },
+  {
+    id: 'cyclist',
+    name: 'THE CYCLIST',
+    tagline: 'Trin Trin to campus.',
+    file: modelUrl('/models/characters/developer.glb'),
+    rig: 'modular',
+    gender: 'm',
+    accent: '#2E9E6B',
+    colors: { Skin: SKIN.e, Purple: '#2E9E6B', White: '#F3EDE1', LightBlue: '#23262F', Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    extras: [{ kind: 'helmet', c: '#F2A51A', c2: '#23262F' }],
+    alt: {
+      file: modelUrl('/models/characters/creative.glb'),
+      colors: { Skin: SKIN.b, White: '#F3EDE1', Orange: '#2E9E6B', Grey: '#23262F', Hair_Blond: HAIR, Hair_Brown: HAIR, Brown: '#3B302A' },
+      extras: [{ kind: 'helmet', c: '#2E9E6B', c2: '#F3EDE1' }],
+    },
+  },
+)
 
 // Guests explore as the Invisible: a glass body in a hoodie, shorts and sneakers.
 ROSTER.push({

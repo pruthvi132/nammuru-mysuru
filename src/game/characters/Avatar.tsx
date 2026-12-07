@@ -9,6 +9,7 @@ import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/Buff
 import { useGame } from '../store'
 import { ALL_FILES, CLIPS, getCharacter, type CharacterDef, type Rig } from './roster'
 import { lights } from '../materials'
+import { addExtras } from './extras'
 
 export type AvatarState = {
   mode: 'idle' | 'walk' | 'run'
@@ -234,6 +235,12 @@ function buildCharacter(source: THREE.Object3D, def: CharacterDef) {
   const box = new THREE.Box3().setFromObject(root, true)
   const h = box.max.y - box.min.y
   const s = h > 0.01 && h < 1000 ? HEIGHT / h : 1
+  // what they wear goes on after measuring, so a peta doesn't shrink the person under it
+  if (def.extras?.length && def.rig === 'modular') {
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.05 })
+    nightLift(mat)
+    addExtras(root, def.extras, h, mat)
+  }
   return { root, scale: s, offset: -box.min.y * s }
 }
 
