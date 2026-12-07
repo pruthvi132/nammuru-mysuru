@@ -1,6 +1,6 @@
 # Architecture
 
-How Nammuru Mysuru is put together, for developers new to the project. Every path is from this repository.
+How Namma Mysuru is put together, for developers new to the project. Every path is from this repository.
 
 ```
 ┌──────────────────────────── Browser ────────────────────────────┐

@@ -9,10 +9,12 @@ export function isProduction() {
 }
 
 /** Our own site addresses. Not secrets — Vercel sets the VERCEL_* ones itself. */
-// Change to your own domain once you have one (keep it in step with SITE_URL in src/lib/site.ts).
-const PRODUCTION_URL = 'https://nammuru-mysuru.vercel.app'
+// Keep in step with SITE_URL in src/lib/site.ts.
+const PRODUCTION_URL = 'https://www.nammamysuru.co.in'
 const KNOWN = [
   PRODUCTION_URL,
+  'https://nammamysuru.co.in',
+  'https://nammuru-mysuru.vercel.app',
   'http://localhost:3000',
   process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`,
   process.env.VERCEL_BRANCH_URL && `https://${process.env.VERCEL_BRANCH_URL}`,
@@ -27,7 +29,7 @@ export function siteOrigin(req: Request) {
   const o = req.headers.get('origin')
   if (o && KNOWN.includes(o)) return o
   // sent from the admin page: link to that database's game, never the admin
-  if (o === 'https://admin.nammuru-mysuru.vercel.app') return PRODUCTION_URL
+  if (o === 'https://admin.nammamysuru.co.in') return PRODUCTION_URL
   if (o === 'http://admin.localhost:3000') return 'http://localhost:3000'
   if (process.env.VERCEL_BRANCH_URL && !isProduction()) return `https://${process.env.VERCEL_BRANCH_URL}`
   return PRODUCTION_URL

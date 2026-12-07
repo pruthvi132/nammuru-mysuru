@@ -1,10 +1,10 @@
 <div align="center">
 
-# Nammuru Mysuru · ನಮ್ಮೂರು ಮೈಸೂರು
+# Namma Mysuru · ನಮ್ಮ ಮೈಸೂರು
 
 ### Walk Mysuru before you arrive. Meet who's here when you do.
 
-*Nammuru* is Kannada for "our town".
+*Namma* is Kannada for "our": our Mysuru.
 
 A 3D Mysuru you walk through in the browser, on a laptop or a phone. Every place in it is real, with its story, a map, tickets and places to stay. The people are real too: see who's in town, what they're working on, and say hi.
 
@@ -72,7 +72,7 @@ Before sharing: `npm test && npx tsc --noEmit -p . && npm run build`
 
 ## Deploy
 
-Import the repo into Vercel (a standard Next.js app), add the Supabase variables, and set your domain in `src/lib/site.ts` and `src/lib/server/env.ts`. It runs at [nammuru-mysuru.vercel.app](https://nammuru-mysuru.vercel.app).
+Import the repo into Vercel (a standard Next.js app), add the Supabase variables, and the domain is set in `src/lib/site.ts` and `src/lib/server/env.ts`. It runs at [nammamysuru.co.in](https://www.nammamysuru.co.in).
 
 ## Where things live
 
@@ -86,4 +86,4 @@ Import the repo into Vercel (a standard Next.js app), add the Supabase variables
 
 ## License
 
-[AGPL-3.0](LICENSE). Nammuru Mysuru began from open-source code; the original copyright and what changed are in [NOTICE](NOTICE). If you run a version of it as a public website, its source has to be public too.
+[AGPL-3.0](LICENSE). Namma Mysuru began from open-source code; the original copyright and what changed are in [NOTICE](NOTICE). If you run a version of it as a public website, its source has to be public too.

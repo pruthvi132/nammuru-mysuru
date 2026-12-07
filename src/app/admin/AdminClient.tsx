@@ -210,7 +210,7 @@ export default function AdminClient() {
       <header className="adm-top">
         <div className="adm-badge slant">
           <span className="unslant">
-            <small>NAMMURU MYSURU</small>
+            <small>NAMMA MYSURU</small>
             <b>REVIEW QUEUE</b>
           </span>
         </div>

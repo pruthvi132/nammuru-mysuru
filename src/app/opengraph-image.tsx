@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/site'
 // 800 italic caps. Built once at build time. A real in-game screenshot can replace it later:
 // drop an opengraph-image.png here and delete this file.
 
-export const alt = 'Nammuru Mysuru: walk Mysuru before you arrive, meet who’s here when you do'
+export const alt = 'Namma Mysuru: walk Mysuru before you arrive, meet who’s here when you do'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -45,7 +45,7 @@ export default async function Image() {
               transform: 'skewX(-8deg)',
             }}
           >
-            NAMMURU
+            NAMMA
           </div>
         </div>
         <div style={{ display: 'flex', marginTop: 8, fontSize: 210, fontWeight: 800, fontStyle: 'italic', lineHeight: 0.9, textShadow: '0 10px 0 #100A0E' }}>

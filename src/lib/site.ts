@@ -2,11 +2,10 @@
 // Server-side only where it matters (VERCEL_ENV isn't sent to the browser).
 
 /** The one address search engines should know. Every other host (dev, previews, *.vercel.app) is noindex. */
-// Change to your own domain once you have one (and the hosts below with it).
-export const SITE_URL = 'https://nammuru-mysuru.vercel.app'
+export const SITE_URL = 'https://www.nammamysuru.co.in'
 
 /** The review queue lives on its own subdomain (src/proxy.ts): production, dev (staging data), and local (admin.localhost). */
-export const ADMIN_HOSTS = ['admin.nammuru-mysuru.vercel.app', 'admin.localhost']
+export const ADMIN_HOSTS = ['admin.nammamysuru.co.in', 'admin.localhost']
 
 /** The game this page belongs to (browser only): admin.x → x, dev.admin.x → dev.x (same scheme and port), else this origin. */
 export function gameOrigin() {
@@ -16,11 +15,11 @@ export function gameOrigin() {
 }
 
 /** The public sites' hosts, where /admin doesn't exist. */
-export const PUBLIC_HOSTS = ['nammuru-mysuru.vercel.app']
+export const PUBLIC_HOSTS = ['nammamysuru.co.in', 'www.nammamysuru.co.in', 'nammuru-mysuru.vercel.app']
 
-export const SITE_NAME = 'Nammuru Mysuru'
+export const SITE_NAME = 'Namma Mysuru'
 
-export const SITE_TITLE = 'Nammuru Mysuru — walk Mysuru before you arrive, meet who’s here when you do'
+export const SITE_TITLE = 'Namma Mysuru — walk Mysuru before you arrive, meet who’s here when you do'
 
 export const SITE_DESCRIPTION =
   'A 3D Mysuru you can walk: the palace, Gokulam, Devaraja Market, Kukkarahalli and Chamundi Hill. Every place is real, with its story, a map, tickets and places to stay. The people are real too: see who’s in town, what they’re working on, and say hi.'

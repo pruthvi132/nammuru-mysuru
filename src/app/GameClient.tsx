@@ -11,9 +11,9 @@ const Game = dynamic(() => import('@/game/Game'), {
   loading: () => (
     <div className="boot">
       <div className="intro-title">
-        <div className="intro-kicker">NAMMURU</div>
+        <div className="intro-kicker">NAMMA</div>
         <h1>MYSURU</h1>
-        <p className="intro-kn" lang="kn">ನಮ್ಮೂರು ಮೈಸೂರು</p>
+        <p className="intro-kn" lang="kn">ನಮ್ಮ ಮೈಸೂರು</p>
         <p>Walk Mysuru before you arrive. Meet who’s here when you do.</p>
       </div>
     </div>

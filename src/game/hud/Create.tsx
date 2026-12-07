@@ -190,7 +190,7 @@ function GoLiveStep({ d }: { d: Draft }) {
     const r = await submitProfile();
     if (!r.ok) return;
     enter();
-    if (HOSTED) return showToast(me ? "CARD UPDATED" : "WELCOME TO NAMMURU · YOU’RE ON THE MAP", "good");
+    if (HOSTED) return showToast(me ? "CARD UPDATED" : "WELCOME TO NAMMA MYSURU · YOU’RE ON THE MAP", "good");
     showToast(
       me?.status === "approved"
         ? "PROFILE UPDATED"

@@ -198,7 +198,7 @@ export function Intro() {
     <div className={`intro${phase !== 'intro' ? ' intro--gone' : ''}${ready ? ' intro--ready' : ''}`}>
       <div className="intro-shade" />
       <div className="intro-tag slant">
-        <span className="unslant">{HOSTED ? 'NAMMURU · EARLY ACCESS' : 'EARLY ACCESS'}</span>
+        <span className="unslant">{HOSTED ? 'NAMMA MYSURU · EARLY ACCESS' : 'EARLY ACCESS'}</span>
       </div>
       {/* one column on phones (title, moments, the way in) so nothing can overlap; on desktop it dissolves */}
       <div className="intro-stack">
@@ -211,9 +211,9 @@ export function Intro() {
           </div>
         ) : (
           <div className="intro-title">
-            <div className="intro-kicker">NAMMURU</div>
+            <div className="intro-kicker">NAMMA</div>
             <h1>MYSURU</h1>
-            <p className="intro-kn" lang="kn">ನಮ್ಮೂರು ಮೈಸೂರು</p>
+            <p className="intro-kn" lang="kn">ನಮ್ಮ ಮೈಸೂರು</p>
             <p>Walk Mysuru before you arrive. Meet who’s here when you do.</p>
             {!me && <p className="intro-note">You’ll arrive invisible. Move in whenever you’re ready.</p>}
           </div>

@@ -32,8 +32,8 @@ async function hand(s: Slot) {
   if (canShare()) {
     try {
       await navigator.share({
-        title: 'Nammuru Mysuru',
-        text: 'You’re invited to Nammuru Mysuru, a walkable Mysuru where the people building things here meet. Make your card and you’re in.',
+        title: 'Namma Mysuru',
+        text: 'You’re invited to Namma Mysuru: walk Mysuru and meet who’s here. Make your card and you’re in.',
         url,
       })
       return sent()
