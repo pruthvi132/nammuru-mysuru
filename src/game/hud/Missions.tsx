@@ -12,7 +12,7 @@ import { HOSTED } from '@/lib/hosting'
 import { openPanel } from '../nammuru/platform'
 
 // DAY ZERO — the mission tracker, top-left under the location badge (CLAUDE.md "Day Zero missions").
-// design.md §10: a slanted ink panel; the current mission in saffron with its hint, done ones in green.
+// design.md §10: a slanted ink panel; the current mission in brown with its hint, done ones in green.
 
 /** Each line does its mission's first step. */
 function go(id: MissionId) {

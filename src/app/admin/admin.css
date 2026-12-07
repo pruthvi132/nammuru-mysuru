@@ -1,5 +1,5 @@
 /* The review queue (CLAUDE.md 5E-B) — same game UI language as the HUD (design.md §10):
-   ink panels, slanted saffron actions, Barlow Condensed display type, hard shadows. */
+   ink panels, slanted brown actions, Barlow Condensed display type, hard shadows. */
 
 .adm {
   position: fixed;
@@ -7,7 +7,7 @@
   overflow-y: auto;
   padding: 28px clamp(16px, 4vw, 48px) 80px;
   background:
-    linear-gradient(180deg, rgba(255, 176, 32, 0.07), transparent 280px),
+    linear-gradient(180deg, rgba(201, 146, 99, 0.07), transparent 280px),
     var(--ink);
   user-select: text;
   cursor: auto;
@@ -25,7 +25,7 @@
 
 .adm-badge {
   background: var(--ink-soft);
-  border-left: 6px solid var(--saffron);
+  border-left: 6px solid var(--tan);
   padding: 10px 22px;
   box-shadow: var(--hard);
 }
@@ -130,7 +130,7 @@
   margin: 10vh auto 0;
   padding: 28px;
   background: var(--ink-soft);
-  border-top: 6px solid var(--saffron);
+  border-top: 6px solid var(--tan);
   box-shadow: var(--hard);
 }
 
@@ -194,8 +194,8 @@
 }
 
 .adm-tab--on {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 
 .adm-tab--on em {
@@ -208,7 +208,7 @@
 }
 
 /* cards */
-/* FIND: the same field as the founder codes (ink, cream text, a bottom rule that turns saffron) */
+/* FIND: the same field as the founder codes (ink, cream text, a bottom rule that turns brown) */
 .adm-find {
   display: flex;
   align-items: center;
@@ -225,13 +225,13 @@
 
 .adm-find:focus-within,
 .adm-find--on {
-  border-bottom-color: var(--saffron);
+  border-bottom-color: var(--tan);
 }
 
 .adm-find-k {
   flex: none;
   display: inline-flex;
-  color: var(--saffron);
+  color: var(--tan);
   font-size: 0; /* just the magnifier */
 }
 
@@ -247,7 +247,7 @@
   outline: 0;
   background: transparent;
   color: var(--cream);
-  caret-color: var(--saffron);
+  caret-color: var(--tan);
   font-family: var(--font-body), sans-serif;
   font-size: 16px;
   font-weight: 600;
@@ -265,7 +265,7 @@
   gap: 4px;
   font-family: var(--font-display), sans-serif;
   font-style: italic;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .adm-find-n b {
@@ -333,12 +333,12 @@
 
 .adm-find-sub em {
   font-style: normal;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .adm-find-chip {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-family: var(--font-display), sans-serif;
   font-size: 13px;
   font-weight: 800;
@@ -367,7 +367,7 @@
   grid-template-columns: minmax(240px, 340px) 1fr;
   background: var(--ink-soft);
   box-shadow: var(--hard);
-  border-left: 6px solid var(--saffron);
+  border-left: 6px solid var(--tan);
 }
 
 .adm-card--approved {
@@ -401,8 +401,8 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   padding: 3px 8px;
-  background: rgba(255, 176, 32, 0.18);
-  color: var(--saffron);
+  background: rgba(201, 146, 99, 0.18);
+  color: var(--tan);
 }
 
 .adm-chip--approved,
@@ -452,7 +452,7 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--saffron);
+  color: var(--tan);
   padding-top: 2px;
 }
 
@@ -483,7 +483,7 @@
 }
 
 .adm-links a:hover {
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .adm-answers {
@@ -547,7 +547,7 @@
   gap: 16px;
   padding: 20px 22px;
   background: var(--ink-soft);
-  border-top: 6px solid var(--saffron);
+  border-top: 6px solid var(--tan);
   box-shadow: var(--hard);
 }
 
@@ -590,7 +590,7 @@
 
 .adm-inv-field input:focus,
 .adm-inv-note:focus {
-  border-bottom-color: var(--saffron);
+  border-bottom-color: var(--tan);
 }
 
 .adm-inv-fresh {
@@ -659,7 +659,7 @@
 }
 
 .adm-inv-row--fresh {
-  border-left-color: var(--saffron);
+  border-left-color: var(--tan);
   background: #323748;
 }
 

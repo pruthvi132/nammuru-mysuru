@@ -18,7 +18,7 @@ import { placeName } from '../districts/registry'
 import { activeStatus } from '../status'
 
 // CONNECT (CLAUDE.md Phase 5G) — the profile-panel action, the Connections screen (C), the match
-// moment and the chats (Chat.tsx). design.md §10: ink panels, slanted saffron actions, condensed caps.
+// moment and the chats (Chat.tsx). design.md §10: ink panels, slanted brown actions, condensed caps.
 
 const isMemberNow = () => useDirectory.getState().me?.status === 'approved'
 

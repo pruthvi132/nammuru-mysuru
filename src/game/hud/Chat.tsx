@@ -11,7 +11,7 @@ import { useGame } from '../store'
 import { isTouch } from '../device'
 
 // CHAT (CLAUDE.md Phase 5G) — one thread per match, inside the Connections panel.
-// design.md §10: ink panel; your lines are saffron slabs, theirs ink-soft; condensed caps for labels.
+// design.md §10: ink panel; your lines are brown slabs, theirs ink-soft; condensed caps for labels.
 
 const EMPTY: Msg[] = []
 

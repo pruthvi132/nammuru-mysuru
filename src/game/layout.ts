@@ -341,7 +341,7 @@ export const STREET_SIGNS = [
 
 export const POSTERS = [
   { x: -12.6, z: -8.27, rot: 0, spec: { title: 'YOGA CLASSES', kn: 'ಯೋಗ ತರಗತಿ', sub: '6 AM · TOWN HALL GARDENS', bg: C.KERB_YELLOW, fg: '#22171F' } },
-  { x: -10.6, z: -8.27, rot: 0, spec: { title: 'DESIGN MEETUP', sub: 'SAT 11 AM · ARAMANE TIFFIN ROOM', bg: '#22171F', fg: '#FFB020' } },
+  { x: -10.6, z: -8.27, rot: 0, spec: { title: 'DESIGN MEETUP', sub: 'SAT 11 AM · ARAMANE TIFFIN ROOM', bg: '#22171F', fg: '#C99263' } },
   { x: -8.27, z: 16, rot: Math.PI / 2, spec: { title: 'VEENA CLASSES', kn: 'ವೀಣೆ ತರಗತಿ', sub: 'MYSORE BANI · ALL AGES', bg: C.SILK_MAROON, fg: C.SILK_GOLD } },
   { x: -8.27, z: 19.4, rot: Math.PI / 2, spec: { title: 'DASARA EXHIBITION', kn: 'ದಸರಾ ವಸ್ತುಪ್ರದರ್ಶನ', sub: 'EVERY EVENING · NEAR THE PALACE', bg: C.WALL_WHITE, fg: C.SIGN_RED } },
 ]

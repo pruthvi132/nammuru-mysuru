@@ -47,7 +47,7 @@ async function hand(s: Slot) {
   } else toast('COULDN’T COPY · TRY AGAIN', 'bad')
 }
 
-/** The slot number, on a slanted block: saffron while it's yours to give, green once used. */
+/** The slot number, on a slanted block: brown while it's yours to give, green once used. */
 function Num({ n, used }: { n: number; used?: boolean }) {
   return (
     <span className={`iv-num iv-num--${used ? 'used' : 'ready'} slant`} aria-hidden>

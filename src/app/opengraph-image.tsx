@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { SITE_URL } from '@/lib/site'
 
-// The share card (Open Graph + X): the game's title card, design.md §10 — ink, saffron, Barlow Condensed
+// The share card (Open Graph + X): the game's title card, design.md §10 — ink, brown, Barlow Condensed
 // 800 italic caps. Built once at build time. A real in-game screenshot can replace it later:
 // drop an opengraph-image.png here and delete this file.
 
@@ -26,7 +26,7 @@ export default async function Image() {
           justifyContent: 'flex-end',
           padding: '0 80px 84px',
           background: '#22171F',
-          borderTop: '14px solid #FFB020',
+          borderTop: '14px solid #C99263',
           color: '#FFF6E5',
           fontFamily: 'Barlow Condensed',
         }}
@@ -36,8 +36,8 @@ export default async function Image() {
             style={{
               display: 'flex',
               padding: '6px 22px',
-              background: '#FFB020',
-              color: '#22171F',
+              background: '#8A5530',
+              color: '#FFF6E5',
               fontSize: 40,
               fontWeight: 800,
               fontStyle: 'italic',

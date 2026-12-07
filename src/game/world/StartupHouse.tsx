@@ -119,7 +119,7 @@ export function StartupHouse() {
         r={[0, Math.PI, 0]}
         w={3.2}
         h={0.95}
-        spec={{ title: 'CHANDANA LABS', kn: 'ಚಂದನ ಲ್ಯಾಬ್ಸ್', sub: 'DESIGN · AI · TOOLS — NOW HIRING', bg: UI.INK, fg: UI.SAFFRON }}
+        spec={{ title: 'CHANDANA LABS', kn: 'ಚಂದನ ಲ್ಯಾಬ್ಸ್', sub: 'DESIGN · AI · TOOLS — NOW HIRING', bg: UI.INK, fg: UI.TAN }}
         frame={C.WOOD}
         depth={0.08}
       />

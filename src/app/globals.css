@@ -7,11 +7,11 @@
       10 10,
     default;
   --cur-link:
-    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%282%202%29%22%3E%3Cpath%20d%3D%22M8%205%20L8%201%20M5%208%20L1%208%20M5.8%205.8%20L2.9%202.9%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8%205%20L8%201%20M5%208%20L1%208%20M5.8%205.8%20L2.9%202.9%22%20stroke%3D%22%23FFB020%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9.8%2010.4%20L9.8%2030.4%20L15.3%2025.6%20L19.1%2034.4%20L23.2%2032.6%20L19.4%2024.0%20L26.8%2023.6%20Z%22%20fill%3D%22rgba%2816%2C10%2C14%2C0.5%29%22%2F%3E%3Cpath%20d%3D%22M8.0%208.0%20L8.0%2028.0%20L13.5%2023.2%20L17.3%2032.0%20L21.4%2030.2%20L17.6%2021.6%20L25.0%2021.2%20Z%22%20fill%3D%22%23FFB020%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%282%202%29%22%3E%3Cpath%20d%3D%22M8%205%20L8%201%20M5%208%20L1%208%20M5.8%205.8%20L2.9%202.9%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8%205%20L8%201%20M5%208%20L1%208%20M5.8%205.8%20L2.9%202.9%22%20stroke%3D%22%23C99263%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9.8%2010.4%20L9.8%2030.4%20L15.3%2025.6%20L19.1%2034.4%20L23.2%2032.6%20L19.4%2024.0%20L26.8%2023.6%20Z%22%20fill%3D%22rgba%2816%2C10%2C14%2C0.5%29%22%2F%3E%3Cpath%20d%3D%22M8.0%208.0%20L8.0%2028.0%20L13.5%2023.2%20L17.3%2032.0%20L21.4%2030.2%20L17.6%2021.6%20L25.0%2021.2%20Z%22%20fill%3D%22%23C99263%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")
       10 10,
     pointer;
   --cur-press:
-    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%282%202%29%22%3E%3Cpath%20d%3D%22M8%205%20L8%202.8%20M5%208%20L2.8%208%20M5.8%205.8%20L4.205%204.205%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8%205%20L8%202.8%20M5%208%20L2.8%208%20M5.8%205.8%20L4.205%204.205%22%20stroke%3D%22%23FFB020%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8.9%209.1%20L8.9%2029.1%20L14.4%2024.3%20L18.2%2033.1%20L22.3%2031.3%20L18.5%2022.7%20L25.9%2022.3%20Z%22%20fill%3D%22%23E08A00%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%282%202%29%22%3E%3Cpath%20d%3D%22M8%205%20L8%202.8%20M5%208%20L2.8%208%20M5.8%205.8%20L4.205%204.205%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8%205%20L8%202.8%20M5%208%20L2.8%208%20M5.8%205.8%20L4.205%204.205%22%20stroke%3D%22%23C99263%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8.9%209.1%20L8.9%2029.1%20L14.4%2024.3%20L18.2%2033.1%20L22.3%2031.3%20L18.5%2022.7%20L25.9%2022.3%20Z%22%20fill%3D%22%238A5530%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")
       10 10,
     pointer;
   --cur-text:
@@ -23,18 +23,22 @@
       20 20,
     not-allowed;
   --cur-wait:
-    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%282%202%29%22%3E%3Cpath%20d%3D%22M9.8%2010.4%20L9.8%2030.4%20L15.3%2025.6%20L19.1%2034.4%20L23.2%2032.6%20L19.4%2024.0%20L26.8%2023.6%20Z%22%20fill%3D%22rgba%2816%2C10%2C14%2C0.5%29%22%2F%3E%3Cpath%20d%3D%22M8.0%208.0%20L8.0%2028.0%20L13.5%2023.2%20L17.3%2032.0%20L21.4%2030.2%20L17.6%2021.6%20L25.0%2021.2%20Z%22%20fill%3D%22%23FFF6E5%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2230%22%20r%3D%222.1%22%20fill%3D%22%23FFF6E5%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2230%22%20r%3D%222.1%22%20fill%3D%22%23FFB020%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2230%22%20r%3D%222.1%22%20fill%3D%22%23FFF6E5%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%282%202%29%22%3E%3Cpath%20d%3D%22M9.8%2010.4%20L9.8%2030.4%20L15.3%2025.6%20L19.1%2034.4%20L23.2%2032.6%20L19.4%2024.0%20L26.8%2023.6%20Z%22%20fill%3D%22rgba%2816%2C10%2C14%2C0.5%29%22%2F%3E%3Cpath%20d%3D%22M8.0%208.0%20L8.0%2028.0%20L13.5%2023.2%20L17.3%2032.0%20L21.4%2030.2%20L17.6%2021.6%20L25.0%2021.2%20Z%22%20fill%3D%22%23FFF6E5%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2230%22%20r%3D%222.1%22%20fill%3D%22%23FFF6E5%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2230%22%20r%3D%222.1%22%20fill%3D%22%23C99263%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2230%22%20r%3D%222.1%22%20fill%3D%22%23FFF6E5%22%20stroke%3D%22%2322171F%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")
       10 10,
     progress;
   --ink: #22171F;
   --ink-soft: #33232E;
   --cream: #fff6e5;
-  --saffron: #ffb020;
+  --brown: #8a5530; /* the accent: buttons, tabs, selected things (cream text on it) */
+  --brown-deep: #4f2f16; /* the raised edge under brown buttons */
+  --brown-lift: #9c6639; /* brown buttons on hover */
+  --tan: #c99263; /* brown text, rules and rings on the dark panels */
+  --tan-light: #ddb58a;
   --action: #ff5a36;
   --open: #3ddc84;
   --skew: -8deg;
   --hard: 0 4px 0 rgba(16, 10, 14, 0.55);
-  /* form fields: a dark well inside the ink panel, cream text, saffron underline on focus */
+  /* form fields: a dark well inside the ink panel, cream text, brown underline on focus */
   --field: #170F15;
   --field-line: rgba(255, 246, 229, 0.16);
   --field-hint: rgba(255, 246, 229, 0.32);
@@ -105,7 +109,7 @@ html.standalone .game-root {
 .panel {
   background: var(--ink);
   box-shadow: var(--hard);
-  border-left: 6px solid var(--saffron);
+  border-left: 6px solid var(--tan);
 }
 
 /* --- HUD ---------------------------------------------------------------- */
@@ -155,8 +159,8 @@ html.standalone .game-root {
 }
 
 .hud-landmark {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-weight: 800;
   font-style: italic;
   font-size: 15px;
@@ -295,7 +299,7 @@ html.standalone .game-root {
   top: 28px;
   left: 44px;
   background: var(--ink);
-  color: var(--saffron);
+  color: var(--tan);
   font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.18em;
@@ -314,7 +318,7 @@ html.standalone .game-root {
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.08em;
-  color: var(--saffron);
+  color: var(--tan);
   text-shadow: 0 3px 0 rgba(16, 10, 14, 0.6);
   margin-bottom: -10px;
   margin-left: 6px;
@@ -350,8 +354,8 @@ html.standalone .game-root {
 .btn-primary {
   border: 0;
   cursor: var(--cur-link);
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-family: var(--font-display), sans-serif;
   font-weight: 800;
   font-style: italic;
@@ -359,7 +363,7 @@ html.standalone .game-root {
   letter-spacing: 0.04em;
   padding: 14px 34px;
   box-shadow:
-    0 6px 0 #b36f00,
+    0 6px 0 var(--brown-deep),
     0 9px 0 rgba(16, 10, 14, 0.5);
   transition:
     transform 0.15s cubic-bezier(0.2, 1.5, 0.4, 1),
@@ -370,14 +374,14 @@ html.standalone .game-root {
 .btn-primary:hover {
   transform: skewX(var(--skew)) translateY(-3px);
   box-shadow:
-    0 9px 0 #b36f00,
+    0 9px 0 var(--brown-deep),
     0 12px 0 rgba(16, 10, 14, 0.5);
 }
 
 .btn-primary:active {
   transform: skewX(var(--skew)) translateY(4px);
   box-shadow:
-    0 2px 0 #b36f00,
+    0 2px 0 var(--brown-deep),
     0 4px 0 rgba(16, 10, 14, 0.5);
 }
 
@@ -396,7 +400,7 @@ html.standalone .game-root {
 .loader-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  background: var(--saffron);
+  background: var(--brown);
   opacity: 0.22;
   transition: width 0.3s ease;
 }
@@ -435,8 +439,8 @@ html.standalone .game-root {
   position: absolute;
   top: 28px;
   left: 44px;
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-weight: 800;
   font-style: italic;
   font-size: 18px;
@@ -457,7 +461,7 @@ html.standalone .game-root {
   font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .select-info h2 {
@@ -493,7 +497,7 @@ html.standalone .game-root {
   color: var(--cream);
   font-size: 20px;
   box-shadow: var(--hard);
-  border-bottom: 4px solid var(--saffron);
+  border-bottom: 4px solid var(--tan);
   transition: transform 0.12s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 
@@ -545,7 +549,7 @@ html.standalone .game-root {
   color: var(--ink);
   transform: skewX(var(--skew)) translateY(-4px);
   box-shadow:
-    0 4px 0 var(--saffron),
+    0 4px 0 var(--brown),
     0 7px 0 rgba(16, 10, 14, 0.5);
 }
 
@@ -642,8 +646,8 @@ html.standalone .game-root {
 .np-building {
   margin-top: 5px;
   padding: 2px 8px;
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -663,7 +667,7 @@ html.standalone .game-root {
   margin-top: 4px;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-top: 7px solid var(--saffron);
+  border-top: 7px solid var(--brown);
   filter: drop-shadow(0 2px 0 rgba(16, 10, 14, 0.5));
 }
 
@@ -696,7 +700,7 @@ html.standalone .game-root {
   color: var(--cream);
   font-family: var(--font-display), sans-serif;
   padding: 12px 26px 14px 22px;
-  border-left: 6px solid var(--saffron);
+  border-left: 6px solid var(--tan);
   box-shadow: 0 5px 0 rgba(16, 10, 14, 0.55);
   animation: prompt-in 0.28s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
@@ -747,7 +751,7 @@ html.standalone .game-root {
   font-size: 17px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .prompt-action .keycap {
@@ -807,8 +811,8 @@ html.standalone .game-root {
 }
 
 .pp-tag {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.16em;
@@ -857,7 +861,7 @@ html.standalone .game-root {
   width: 220px;
   padding: 10px 12px;
   background: var(--ink-soft);
-  border-top: 3px solid var(--saffron);
+  border-top: 3px solid var(--tan);
   color: var(--cream);
   font-size: 13px;
   font-weight: 600;
@@ -907,7 +911,7 @@ html.standalone .game-root {
 }
 
 .pp-role span {
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .pp-loc {
@@ -960,7 +964,7 @@ html.standalone .game-root {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.18em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .pp-section p {
@@ -1016,12 +1020,12 @@ html.standalone .game-root {
 }
 
 .pp-btn--primary {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   min-height: 62px;
   font-size: 24px;
   box-shadow:
-    0 6px 0 #b36f00,
+    0 6px 0 var(--brown-deep),
     0 9px 0 rgba(0, 0, 0, 0.45);
   border-bottom: 0;
 }
@@ -1067,8 +1071,8 @@ a.pp-btn:active {
   pointer-events: auto;
   border: 0;
   cursor: var(--cur-link);
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-family: var(--font-display), sans-serif;
   font-weight: 800;
   font-style: italic;
@@ -1076,7 +1080,7 @@ a.pp-btn:active {
   letter-spacing: 0.06em;
   padding: 7px 12px 7px 14px;
   box-shadow:
-    0 4px 0 #b36f00,
+    0 4px 0 var(--brown-deep),
     0 6px 0 rgba(16, 10, 14, 0.45);
   transition: transform 0.12s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
@@ -1158,8 +1162,8 @@ a.pp-btn:active {
   gap: 16px;
   padding: 0 34px 0 38px;
   height: 54px;
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 
 .find-tag {
@@ -1199,7 +1203,7 @@ a.pp-btn:active {
   gap: 12px;
   background: var(--cream);
   padding: 0 18px;
-  box-shadow: inset 0 -4px 0 var(--saffron);
+  box-shadow: inset 0 -4px 0 var(--tan);
 }
 
 .find-input input {
@@ -1249,7 +1253,7 @@ a.pp-btn:active {
 
 .find-chips .chip--on {
   background: var(--cream);
-  box-shadow: 0 3px 0 var(--saffron);
+  box-shadow: 0 3px 0 var(--brown);
 }
 
 .find-label {
@@ -1257,7 +1261,7 @@ a.pp-btn:active {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.18em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .find-label span {
@@ -1297,7 +1301,7 @@ a.pp-btn:active {
 .find-row--sel {
   background: #343a50;
   transform: translateX(6px);
-  box-shadow: inset 0 0 0 2px var(--saffron);
+  box-shadow: inset 0 0 0 2px var(--tan);
 }
 
 .find-badge {
@@ -1364,7 +1368,7 @@ a.pp-btn:active {
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .find-dir {
@@ -1385,8 +1389,8 @@ a.pp-btn:active {
   width: 0;
   overflow: hidden;
   white-space: nowrap;
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-weight: 800;
   font-style: italic;
   font-size: 17px;
@@ -1424,9 +1428,9 @@ a.pp-btn:active {
   cursor: var(--cur-link);
   margin: 2px 6px 2px 0;
   background: transparent;
-  color: var(--saffron);
+  color: var(--tan);
   font: inherit;
-  box-shadow: inset 0 -2px 0 rgba(255, 176, 32, 0.5);
+  box-shadow: inset 0 -2px 0 rgba(201, 146, 99, 0.5);
 }
 
 .find-foot {
@@ -1487,7 +1491,7 @@ a.pp-btn:active {
   color: var(--cream);
   font-family: var(--font-display), sans-serif;
   padding: 9px 22px;
-  border-bottom: 4px solid var(--saffron);
+  border-bottom: 4px solid var(--tan);
   box-shadow: 0 5px 0 rgba(16, 10, 14, 0.5);
   animation: prompt-in 0.3s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
@@ -1508,7 +1512,7 @@ a.pp-btn:active {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .tracker--found .tracker-tag {
@@ -1525,7 +1529,7 @@ a.pp-btn:active {
   font-size: 22px;
   font-weight: 800;
   font-style: italic;
-  color: var(--saffron);
+  color: var(--tan);
   min-width: 48px;
 }
 
@@ -1592,7 +1596,7 @@ a.pp-btn:active {
   background: var(--ink);
   clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%);
   padding: 26px 44px 26px 30px;
-  border-top: 8px solid var(--saffron);
+  border-top: 8px solid var(--tan);
   filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.4));
   animation: prompt-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
   color: var(--cream);
@@ -1606,8 +1610,8 @@ a.pp-btn:active {
 }
 
 .cr-tag {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-weight: 800;
   font-style: italic;
   font-size: 15px;
@@ -1638,7 +1642,7 @@ a.pp-btn:active {
 }
 
 .cr-pips span.on {
-  background: var(--saffron);
+  background: var(--brown);
 }
 
 .cr-title {
@@ -1667,7 +1671,7 @@ a.pp-btn:active {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .cr-label em {
@@ -1696,7 +1700,7 @@ a.pp-btn:active {
 
 .cr-field input:focus,
 .cr-email input:focus {
-  box-shadow: inset 0 -4px 0 var(--saffron);
+  box-shadow: inset 0 -4px 0 var(--tan);
 }
 
 .cr-field input::placeholder,
@@ -1722,7 +1726,7 @@ a.pp-btn:active {
 }
 
 .cr-answer:focus {
-  box-shadow: inset 0 -4px 0 var(--saffron);
+  box-shadow: inset 0 -4px 0 var(--tan);
 }
 
 .cr-answer::placeholder {
@@ -1850,7 +1854,7 @@ a.pp-btn:active {
 
 .cr-chips .chip--on {
   background: var(--cream);
-  box-shadow: 0 3px 0 var(--saffron);
+  box-shadow: 0 3px 0 var(--brown);
 }
 
 .cr-chips--tight {
@@ -2016,7 +2020,7 @@ a.pp-btn:active {
 }
 
 .you--off {
-  border-left-color: var(--saffron);
+  border-left-color: var(--tan);
 }
 
 .you-head .keycap {
@@ -2042,7 +2046,7 @@ a.pp-btn:active {
 }
 
 .you--off .you-head .np-dot {
-  background: var(--saffron);
+  background: var(--brown);
 }
 
 .you-state {
@@ -2050,7 +2054,7 @@ a.pp-btn:active {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .you-name {
@@ -2228,14 +2232,14 @@ a.pp-btn:active {
   0%,
   100% {
     box-shadow:
-      0 5px 0 #b36f00,
+      0 5px 0 var(--brown-deep),
       0 8px 0 rgba(16, 10, 14, 0.5);
   }
   50% {
     box-shadow:
-      0 5px 0 #b36f00,
+      0 5px 0 var(--brown-deep),
       0 8px 0 rgba(16, 10, 14, 0.5),
-      0 0 0 5px rgba(255, 176, 32, 0.28);
+      0 0 0 5px rgba(201, 146, 99, 0.28);
   }
 }
 
@@ -2300,8 +2304,8 @@ textarea {
   align-items: baseline;
   gap: 16px;
   padding: 14px 40px 12px 44px;
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 
 .pause-title {
@@ -2388,7 +2392,7 @@ textarea {
 .pause-row:hover,
 .pause-row:focus-visible {
   background: #343a50;
-  border-left-color: var(--saffron);
+  border-left-color: var(--tan);
   transform: translateX(6px);
   outline: 0;
 }
@@ -2401,14 +2405,14 @@ textarea {
 }
 
 .pause-row--primary {
-  background: var(--saffron);
-  color: var(--ink);
-  border-left-color: var(--saffron);
+  background: var(--brown);
+  color: var(--cream);
+  border-left-color: var(--tan);
 }
 
 .pause-row--primary:hover,
 .pause-row--primary:focus-visible {
-  background: #ffbf4a;
+  background: var(--brown-lift);
   border-left-color: var(--ink);
 }
 
@@ -2425,7 +2429,7 @@ textarea {
 }
 
 .pause-row--open {
-  border-left-color: var(--saffron);
+  border-left-color: var(--tan);
 }
 
 .pause-controls {
@@ -2550,7 +2554,7 @@ textarea {
 .snd-row b {
   text-align: right;
   font-style: italic;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .snd-row input[type="range"] {
@@ -2559,7 +2563,7 @@ textarea {
   height: 8px;
   background: linear-gradient(
     90deg,
-    var(--saffron) var(--fill),
+    var(--brown) var(--fill),
     #4a5068 var(--fill)
   );
   transform: skewX(var(--skew));
@@ -2607,9 +2611,9 @@ textarea {
 }
 
 .cr-gender .chip--on {
-  background: var(--saffron);
-  color: var(--ink);
-  box-shadow: 0 3px 0 #b36f00;
+  background: var(--brown);
+  color: var(--cream);
+  box-shadow: 0 3px 0 var(--brown-deep);
 }
 
 .cr-gender .chip:disabled {
@@ -2912,11 +2916,11 @@ html.touch .find-chips {
 }
 
 .joy--run {
-  box-shadow: inset 0 0 0 4px var(--saffron);
+  box-shadow: inset 0 0 0 4px var(--tan);
 }
 
 .joy--run .joy-knob {
-  background: var(--saffron);
+  background: var(--brown);
 }
 
 .joy-run {
@@ -2929,7 +2933,7 @@ html.touch .find-chips {
   font-style: italic;
   font-size: 15px;
   letter-spacing: 0.12em;
-  color: var(--saffron);
+  color: var(--tan);
   text-shadow: 0 2px 0 var(--ink);
 }
 
@@ -3564,8 +3568,8 @@ html.touch .find-chips {
   text-decoration: line-through;
 }
 .qd-toggles button.on {
-  background: #ffb020;
-  color: #22171F;
+  background: var(--brown);
+  color: var(--cream);
   text-decoration: none;
 }
 
@@ -3628,7 +3632,7 @@ html.touch .find-chips {
 
 .gate-opt--on {
   background: #343a4f;
-  border-left-color: var(--saffron);
+  border-left-color: var(--tan);
   transform: skewX(var(--skew)) translateX(6px);
 }
 
@@ -3647,7 +3651,7 @@ html.touch .find-chips {
 }
 
 .gate-opt--on .gate-opt-n {
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .gate-opt-main {
@@ -3686,7 +3690,7 @@ html.touch .find-chips {
 }
 
 .gate-opt--on .gate-opt-go {
-  color: var(--saffron);
+  color: var(--tan);
   transform: translateX(3px);
 }
 
@@ -3704,8 +3708,8 @@ html.touch .find-chips {
 }
 
 .gate-badge--pay {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 
 .gate-badge--soon {
@@ -3760,7 +3764,7 @@ html.touch .find-chips {
 }
 
 .gate-code input:focus {
-  box-shadow: inset 0 -4px 0 var(--saffron);
+  box-shadow: inset 0 -4px 0 var(--tan);
 }
 
 .gate-code--ok input {
@@ -3808,7 +3812,7 @@ html.touch .find-chips {
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.08em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 /* sign-in by emailed code (CodeEntry): six slanted tiles over one real input */
@@ -3862,7 +3866,7 @@ html.touch .find-chips {
 /* the tile you're typing into */
 .code-tile--on {
   box-shadow:
-    inset 0 -4px 0 var(--saffron),
+    inset 0 -4px 0 var(--tan),
     0 4px 0 rgba(0, 0, 0, 0.45);
   translate: 0 -2px; /* not transform: the tile keeps its slant */
 }
@@ -3871,7 +3875,7 @@ html.touch .find-chips {
   content: "";
   width: 3px;
   height: 46%;
-  background: var(--saffron);
+  background: var(--brown);
   animation: code-caret 1s steps(1) infinite;
 }
 
@@ -3932,7 +3936,7 @@ html.touch .find-chips {
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.08em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .code-status--ok {
@@ -4022,7 +4026,7 @@ html.touch .find-chips {
 /* payment placeholder (Dodo Payments in 5E) */
 .gate-pay {
   background: var(--ink-soft);
-  border-left: 6px solid var(--saffron);
+  border-left: 6px solid var(--tan);
   padding: 14px 18px;
   box-shadow: var(--hard);
 }
@@ -4052,7 +4056,7 @@ html.touch .find-chips {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .gate-next {
@@ -4084,7 +4088,7 @@ html.touch .find-chips {
   display: grid;
   place-items: center;
   background: var(--ink-soft);
-  color: var(--saffron);
+  color: var(--tan);
   font-family: var(--font-display), sans-serif;
   font-weight: 800;
   font-style: italic;
@@ -4118,13 +4122,13 @@ html.touch .find-chips {
 }
 
 .gate-chip--wait {
-  background: rgba(255, 176, 32, 0.16);
-  color: var(--saffron);
+  background: rgba(201, 146, 99, 0.16);
+  color: var(--tan);
 }
 
 .gate-chip--wait .np-dot {
-  background: var(--saffron);
-  box-shadow: 0 0 0 3px rgba(255, 176, 32, 0.25);
+  background: var(--brown);
+  box-shadow: 0 0 0 3px rgba(201, 146, 99, 0.25);
 }
 
 .gate-chip--bad {
@@ -4224,7 +4228,7 @@ html.touch .find-chips {
   transform: translateY(-50%);
 }
 
-/* profile panel: an ink slab with a saffron edge, like the panel's other blocks */
+/* profile panel: an ink slab with a brown edge, like the panel's other blocks */
 .pp-note {
   display: flex;
   align-items: center;
@@ -4232,7 +4236,7 @@ html.touch .find-chips {
   margin-top: 16px;
   padding: 12px 16px 13px 14px;
   background: var(--ink-soft);
-  border-left: 6px solid var(--saffron);
+  border-left: 6px solid var(--tan);
   box-shadow: var(--hard);
 }
 
@@ -4242,11 +4246,11 @@ html.touch .find-chips {
   height: 42px;
   display: grid;
   place-items: center;
-  background: var(--saffron);
+  background: var(--brown);
   font-size: 22px;
   line-height: 1;
   transform: skewX(var(--skew));
-  box-shadow: 0 3px 0 #b36f00;
+  box-shadow: 0 3px 0 var(--brown-deep);
 }
 
 .pp-note-body {
@@ -4261,7 +4265,7 @@ html.touch .find-chips {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .pp-note-t {
@@ -4377,7 +4381,7 @@ html.touch .find-chips {
 }
 
 .st-text input:focus {
-  box-shadow: inset 0 -4px 0 var(--saffron);
+  box-shadow: inset 0 -4px 0 var(--tan);
 }
 
 .st-text input::placeholder {
@@ -4499,7 +4503,7 @@ html.touch .find-chips {
 }
 
 .st-sug--on {
-  box-shadow: inset 3px 0 0 var(--saffron);
+  box-shadow: inset 3px 0 0 var(--tan);
   background: #343a4f;
   color: var(--cream);
 }
@@ -4649,7 +4653,7 @@ button.cn-btn:disabled {
   font-style: italic;
   letter-spacing: 0.06em;
   color: rgba(255, 246, 229, 0.75);
-  border-left: 5px solid var(--saffron);
+  border-left: 5px solid var(--tan);
 }
 
 .cn-state--match {
@@ -4662,7 +4666,7 @@ button.cn-btn:disabled {
   align-items: center;
   gap: 14px;
   background: var(--ink-soft);
-  border-left: 6px solid var(--saffron);
+  border-left: 6px solid var(--tan);
   padding: 12px 16px;
 }
 
@@ -4687,7 +4691,7 @@ button.cn-btn:disabled {
 }
 
 
-/* the HUD button: second to FIND, so ink, not saffron */
+/* the HUD button: second to FIND, so ink, not brown */
 .hud-connect {
   background: var(--ink);
   color: var(--cream);
@@ -4733,7 +4737,7 @@ button.cn-btn:disabled {
   margin-left: 8px;
   padding: 0 6px;
   font-style: normal;
-  background: rgba(255, 176, 32, 0.25);
+  background: rgba(201, 146, 99, 0.25);
 }
 
 .chip--on .cn-count {
@@ -4804,7 +4808,7 @@ button.cn-btn:disabled {
   font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.12em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .cn-chat-meta {
@@ -5006,7 +5010,7 @@ button.cn-btn:disabled {
   margin-bottom: 10px;
   padding: 10px 14px;
   background: rgba(255, 246, 229, 0.04);
-  border-left: 4px solid var(--saffron);
+  border-left: 4px solid var(--tan);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -5064,8 +5068,8 @@ button.cn-btn:disabled {
 }
 
 .ch-msg--me .ch-bubble {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 
 .ch-bubble--pending {
@@ -5239,7 +5243,7 @@ html.touch .ch-list {
 }
 
 .iv-tally b {
-  color: var(--saffron);
+  color: var(--tan);
   font-size: 20px;
 }
 
@@ -5256,7 +5260,7 @@ html.touch .ch-list {
 }
 
 .iv-pip--available {
-  background: var(--saffron);
+  background: var(--brown);
 }
 
 .iv-pip--used {
@@ -5292,8 +5296,8 @@ html.touch .ch-list {
 }
 
 .iv-num--ready {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 
 .iv-num--used {
@@ -5365,15 +5369,15 @@ html.touch .ch-list {
   padding: 0 18px;
   border: 0;
   cursor: var(--cur-link);
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-family: var(--font-display), sans-serif;
   font-size: 18px;
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.06em;
   box-shadow:
-    0 4px 0 #b36f00,
+    0 4px 0 var(--brown-deep),
     0 7px 0 rgba(16, 10, 14, 0.45);
   transition: transform 0.14s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
@@ -5423,7 +5427,7 @@ html.touch .ch-list {
   font-style: italic;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--saffron);
+  color: var(--tan);
   text-shadow: 0 3px 0 rgba(16, 10, 14, 0.6);
 }
 
@@ -5605,17 +5609,17 @@ html.touch .ch-list {
 .cf .cn-intent:focus-visible {
   color: var(--cream);
   box-shadow:
-    inset 4px 0 0 var(--saffron),
+    inset 4px 0 0 var(--tan),
     0 6px 0 rgba(16, 10, 14, 0.55);
 }
 
-/* the picked one: cream slab on a saffron edge, raised */
+/* the picked one: cream slab on a brown edge, raised */
 .cf .cn-intent.chip--on,
 .cf .cn-intent.chip--on:hover {
   background: var(--cream);
   color: var(--ink);
   box-shadow:
-    0 4px 0 var(--saffron),
+    0 4px 0 var(--brown),
     0 7px 0 rgba(16, 10, 14, 0.5);
 }
 
@@ -5634,7 +5638,7 @@ html.touch .ch-list {
   opacity: 1;
 }
 
-/* the sender's note: their words, in saffron italic */
+/* the sender's note: their words, in brown italic */
 .cn-note {
   display: block;
   margin: 4px 0 2px;
@@ -5643,7 +5647,7 @@ html.touch .ch-list {
   font-weight: 600;
   font-style: italic;
   line-height: 1.4;
-  color: var(--saffron);
+  color: var(--tan);
   overflow-wrap: anywhere;
 }
 
@@ -5677,7 +5681,7 @@ html.touch .ch-list {
 }
 
 .warp-live {
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 /* profile panel: online / offline beside the PROFILE tag, same look as the nameplate's ONLINE */
@@ -5783,7 +5787,7 @@ html.touch .ch-list {
    PHASE 5G-C — CONNECTIONS: THE BELL, THE ARRIVAL CARD, THE TRAY
    ========================================================================= */
 
-/* the bell: the same saffron slab as FIND SOMEONE, a drawn glyph like its magnifier */
+/* the bell: the same brown slab as FIND SOMEONE, a drawn glyph like its magnifier */
 .hud-find-row {
   display: flex;
   align-items: stretch;
@@ -5800,7 +5804,7 @@ html.touch .ch-list {
 }
 
 /* a request waiting: the whole button in UI_ACTION (design.md: alerts), cream text —
-   its own colour, so it never merges with FIND SOMEONE's saffron */
+   its own colour, so it never merges with FIND SOMEONE's brown */
 .hud-bell--news {
   /* UI_ACTION, toned down a touch so it signals without shouting */
   background: #de5a3e;
@@ -5937,13 +5941,13 @@ html.touch .ch-list {
   position: relative;
 }
 
-/* the ticket (your invites): the bell's ink panel; how many codes you can give, in saffron */
+/* the ticket (your invites): the bell's ink panel; how many codes you can give, in brown */
 .hud-tix-glyph {
   transform-origin: 50% 50%;
 }
 
 .hud-tix-n {
-  color: var(--saffron);
+  color: var(--tan);
   font-size: 18px;
   line-height: 1;
 }
@@ -6000,7 +6004,7 @@ html.touch .ch-list {
   width: min(360px, calc(100vw - 32px));
   background: var(--ink);
   color: var(--cream);
-  border-left: 6px solid var(--saffron);
+  border-left: 6px solid var(--tan);
   box-shadow: var(--hard);
   padding: 14px 16px 14px 14px;
   font-family: var(--font-display), sans-serif;
@@ -6043,7 +6047,7 @@ html.touch .ch-list {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .cn-arrive--match .cn-arrive-k {
@@ -6092,7 +6096,7 @@ html.touch .ch-list {
   -webkit-box-orient: vertical;
   overflow: hidden;
   padding-left: 10px;
-  box-shadow: inset 3px 0 0 rgba(255, 176, 32, 0.6);
+  box-shadow: inset 3px 0 0 rgba(201, 146, 99, 0.6);
   font-family: var(--font-body), sans-serif;
   font-size: 14px;
   font-weight: 600;
@@ -6145,7 +6149,7 @@ html.touch .ch-list {
   flex-direction: column;
   background: #15171f;
   color: var(--cream);
-  border-top: 8px solid var(--saffron);
+  border-top: 8px solid var(--tan);
   clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%);
   filter: drop-shadow(-6px 0 0 rgba(16, 10, 14, 0.35));
   font-family: var(--font-display), sans-serif;
@@ -6171,8 +6175,8 @@ html.touch .ch-list {
 }
 
 .cn-tray-k {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-size: 14px;
   font-weight: 800;
   font-style: italic;
@@ -6195,8 +6199,8 @@ html.touch .ch-list {
 }
 
 .cn-gear--on {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 
 .cn-tray-scroll {
@@ -6435,7 +6439,7 @@ html.touch .ch-list {
 }
 
 .cn-card--new {
-  box-shadow: inset 4px 0 0 var(--saffron), 0 4px 0 rgba(0, 0, 0, 0.45);
+  box-shadow: inset 4px 0 0 var(--tan), 0 4px 0 rgba(0, 0, 0, 0.45);
 }
 
 .cn-card--match {
@@ -6627,13 +6631,13 @@ html.touch .ch-list {
 }
 
 .cn-foot-btn--go {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 
 .cn-foot-btn--go:not(:disabled):hover {
-  background: #ffbe45;
-  color: var(--ink);
+  background: var(--brown-lift);
+  color: var(--cream);
 }
 
 .cn-foot-btn--match {
@@ -6925,7 +6929,7 @@ html.touch .ch-list {
 }
 
 .ms-count {
-  color: var(--saffron);
+  color: var(--tan);
   font-size: 16px;
   font-weight: 800;
   font-style: italic;
@@ -6962,14 +6966,14 @@ html.touch .ch-list {
 
 .ms-row:not(:disabled):hover .ms-title,
 .ms-row:focus-visible .ms-title {
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .ms-row:disabled {
   cursor: default;
 }
 
-/* the box: empty, the current one in saffron, done in green */
+/* the box: empty, the current one in brown, done in green */
 .ms-box {
   display: grid;
   place-items: center;
@@ -6982,9 +6986,9 @@ html.touch .ch-list {
 }
 
 .ms-row--on .ms-box {
-  background: var(--saffron);
-  color: var(--ink);
-  box-shadow: 0 2px 0 #b36f00;
+  background: var(--brown);
+  color: var(--cream);
+  box-shadow: 0 2px 0 var(--brown-deep);
 }
 
 .ms-row--done .ms-box {
@@ -7018,8 +7022,8 @@ html.touch .ch-list {
   display: inline-block;
   margin-left: 8px;
   padding: 1px 6px;
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-size: 10px;
   font-style: normal;
   letter-spacing: 0.14em;
@@ -7148,8 +7152,8 @@ html.touch .ch-list {
 
 .you-tab--on,
 .you-tab--on:hover {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   cursor: default;
 }
 
@@ -7171,11 +7175,11 @@ html.touch .ch-list {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .you-p-state .np-dot {
-  background: var(--saffron);
+  background: var(--brown);
 }
 
 .you-p-state--live {
@@ -7245,7 +7249,7 @@ html.touch .ch-list {
 
 .you-row:hover .you-row-go,
 .you-row:focus-visible .you-row-go {
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 @media (max-width: 640px) {
@@ -7278,8 +7282,8 @@ html.touch .pause-row:focus-visible {
 }
 
 html.touch .pause-row--primary:focus-visible {
-  background: var(--saffron);
-  border-left-color: var(--saffron);
+  background: var(--brown);
+  border-left-color: var(--tan);
 }
 
 /* Nammuru Mysuru: the name in Kannada under the title */
@@ -7287,13 +7291,13 @@ html.touch .pause-row--primary:focus-visible {
   font-family: var(--font-kannada), sans-serif;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--saffron, #ffb020);
+  color: var(--tan);
   margin-top: 2px;
 }
 
 /* =====================================================================================================
    NAMMURU — moments, dock, walk guide, story cards, katte, chats (the hosted build's social layer)
-   Same language as the rest: ink panels, cream type, saffron action, slanted, hard shadows.
+   Same language as the rest: ink panels, cream type, brown action, slanted, hard shadows.
    ===================================================================================================== */
 
 /* --- title screen: pick your moment ------------------------------------------------------------- */
@@ -7350,7 +7354,7 @@ html.touch .pause-row--primary:focus-visible {
 }
 
 .moment--now::before {
-  background: linear-gradient(160deg, rgba(255, 176, 32, 0.28), rgba(34, 23, 31, 0) 60%);
+  background: linear-gradient(160deg, rgba(201, 146, 99, 0.28), rgba(34, 23, 31, 0) 60%);
 }
 
 .moment--sunrise::before {
@@ -7371,7 +7375,7 @@ html.touch .pause-row--primary:focus-visible {
   transform: skewX(var(--skew)) translateY(-10px);
   min-height: 204px;
   box-shadow:
-    0 0 0 3px var(--saffron),
+    0 0 0 3px var(--tan),
     0 10px 0 rgba(16, 10, 14, 0.55);
 }
 
@@ -7397,7 +7401,7 @@ html.touch .pause-row--primary:focus-visible {
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .moment-title {
@@ -7438,7 +7442,7 @@ html.touch .pause-row--primary:focus-visible {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .intro-who {
@@ -7459,7 +7463,7 @@ html.touch .pause-row--primary:focus-visible {
 .intro-who em {
   font-style: normal;
   font-weight: 700;
-  color: var(--saffron);
+  color: var(--tan);
   margin-left: 12px;
 }
 
@@ -7769,8 +7773,8 @@ html.touch .intro .btn-primary:focus {
 .hud-weather--held {
   border: 0;
   font-family: inherit;
-  color: var(--ink);
-  background: var(--saffron);
+  color: var(--cream);
+  background: var(--brown);
   pointer-events: auto;
   cursor: var(--cur-link);
 }
@@ -7791,7 +7795,7 @@ body:has(.nm-dock) .hud-hint {
 
 .hud-lights--on {
   background: #6e1f2b;
-  color: #ffd27a;
+  color: var(--tan-light);
   animation: twinkle 1.6s steps(2) infinite;
 }
 
@@ -7866,18 +7870,18 @@ body:has(.nm-dock) .hud-hint {
 }
 
 .nm-tab--cta {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   animation: cta-breathe 2.4s ease-in-out infinite;
 }
 
 .nm-tab--cta:hover {
-  background: var(--saffron);
+  background: var(--brown);
 }
 
 @keyframes cta-breathe {
   50% {
-    box-shadow: 0 0 0 5px rgba(255, 176, 32, 0.25);
+    box-shadow: 0 0 0 5px rgba(201, 146, 99, 0.25);
   }
 }
 
@@ -7997,7 +8001,7 @@ body:has(.nm-dock) .hud-hint {
   flex-direction: column;
   background: var(--ink);
   color: var(--cream);
-  border-left: 6px solid var(--saffron);
+  border-left: 6px solid var(--tan);
   box-shadow: 0 8px 0 rgba(16, 10, 14, 0.55);
   font-family: var(--font-display), sans-serif;
   user-select: text;
@@ -8105,7 +8109,7 @@ body:has(.nm-dock) .hud-hint {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: #ffd27a;
+  color: var(--tan-light);
 }
 
 .nm-lights-v {
@@ -8124,7 +8128,7 @@ body:has(.nm-dock) .hud-hint {
 }
 
 .nm-lights--on .nm-lights-v {
-  color: #ffd27a;
+  color: var(--tan-light);
   animation: twinkle 1.6s steps(2) infinite;
 }
 
@@ -8144,7 +8148,7 @@ body:has(.nm-dock) .hud-hint {
 
 .nm-filters .chip--on {
   background: var(--cream);
-  box-shadow: 0 3px 0 var(--saffron);
+  box-shadow: 0 3px 0 var(--brown);
   transform: skewX(var(--skew)) translateY(-2px);
 }
 
@@ -8219,14 +8223,14 @@ body:has(.nm-dock) .hud-hint {
 
 .nm-kind--heritage {
   background: #6e1f2b;
-  color: #ffd27a;
+  color: var(--tan-light);
 }
 .nm-kind--college {
   background: #2f5d7a;
 }
 .nm-kind--food {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 .nm-kind--nature {
   background: #2f737c;
@@ -8243,7 +8247,7 @@ body:has(.nm-dock) .hud-hint {
   font-size: 15px;
   padding: 7px 14px;
   box-shadow:
-    0 4px 0 #b36f00,
+    0 4px 0 var(--brown-deep),
     0 6px 0 rgba(16, 10, 14, 0.5);
 }
 
@@ -8277,7 +8281,7 @@ body:has(.nm-dock) .hud-hint {
 }
 
 .nm-link--map {
-  background: var(--saffron);
+  background: var(--brown);
 }
 
 .nm-link--book {
@@ -8308,7 +8312,7 @@ body:has(.nm-dock) .hud-hint {
   width: min(330px, calc(100vw - 60px));
   padding: 12px 16px 14px;
   background: rgba(34, 23, 31, 0.92);
-  border-left: 5px solid var(--saffron);
+  border-left: 5px solid var(--tan);
   box-shadow: var(--hard);
   font-family: var(--font-display), sans-serif;
   pointer-events: none;
@@ -8398,7 +8402,7 @@ body:has(.nm-dock) .hud-hint {
 }
 
 .nm-msg--me .nm-msg-who {
-  color: var(--saffron);
+  color: var(--tan);
 }
 
 .nm-compose {
@@ -8424,14 +8428,14 @@ body:has(.nm-dock) .hud-hint {
 }
 
 .nm-compose input:focus {
-  box-shadow: inset 0 -3px 0 var(--saffron);
+  box-shadow: inset 0 -3px 0 var(--tan);
 }
 
 .nm-compose .btn-primary {
   font-size: 16px;
   padding: 8px 16px;
   box-shadow:
-    0 4px 0 #b36f00,
+    0 4px 0 var(--brown-deep),
     0 6px 0 rgba(16, 10, 14, 0.5);
 }
 
@@ -8601,7 +8605,7 @@ body:has(.nm-dock) .hud-hint {
     width: auto;
     height: min(78vh, 560px);
     border-left: 0;
-    border-top: 5px solid var(--saffron);
+    border-top: 5px solid var(--tan);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     animation-name: sheet-up;
   }
@@ -8635,7 +8639,7 @@ body:has(.nm-dock) .hud-hint {
   font-size: 16px;
   padding: 8px 16px;
   box-shadow:
-    0 4px 0 #b36f00,
+    0 4px 0 var(--brown-deep),
     0 6px 0 rgba(16, 10, 14, 0.5);
 }
 
@@ -8703,7 +8707,7 @@ body:has(.nm-dock) .hud-hint {
 }
 
 .nm-field input:focus {
-  box-shadow: inset 0 -3px 0 var(--saffron);
+  box-shadow: inset 0 -3px 0 var(--tan);
 }
 
 .nm-filters--tight {
@@ -8865,7 +8869,7 @@ body:has(.nm-dock) .hud-hint {
 
 .pp-work a:hover b {
   text-decoration: underline;
-  text-decoration-color: var(--saffron);
+  text-decoration-color: var(--tan);
 }
 
 .pp-work-kind {
@@ -8948,15 +8952,15 @@ body:has(.nm-dock) .hud-hint {
   line-height: 1;
 }
 .you-look-go {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
   font-family: var(--font-display), sans-serif;
   font-weight: 800;
   font-style: italic;
   font-size: 15px;
   letter-spacing: 0.05em;
   padding: 8px 14px;
-  box-shadow: 0 3px 0 #b36f00;
+  box-shadow: 0 3px 0 var(--brown-deep);
   white-space: nowrap;
 }
 
@@ -9017,9 +9021,9 @@ body:has(.nm-dock) .hud-hint {
 }
 .wd-gender .chip--on,
 .wd-gender .chip--on:hover {
-  background: var(--saffron);
-  color: var(--ink);
-  box-shadow: 0 3px 0 #b36f00;
+  background: var(--brown);
+  color: var(--cream);
+  box-shadow: 0 3px 0 var(--brown-deep);
   transform: skewX(var(--skew));
 }
 .wd-note {
@@ -9045,8 +9049,8 @@ body:has(.nm-dock) .hud-hint {
   cursor: var(--cur-link);
 }
 .wd-arrow:hover {
-  background: var(--saffron);
-  color: var(--ink);
+  background: var(--brown);
+  color: var(--cream);
 }
 .wd-strip {
   display: flex;
@@ -9159,5 +9163,5 @@ body:has(.wd) .touch-tip {
   cursor: var(--cur-link);
 }
 .pause-source:hover {
-  color: var(--saffron);
+  color: var(--tan);
 }

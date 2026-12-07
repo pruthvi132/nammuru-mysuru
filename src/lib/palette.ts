@@ -75,7 +75,8 @@ export const UI = {
   INK: '#22171F',
   INK_SOFT: '#33232E',
   CREAM: '#FFF6E5',
-  SAFFRON: '#FFB020',
+  BROWN: '#8A5530',
+  TAN: '#C99263',
   ACTION: '#FF5A36',
   OPEN: '#3DDC84',
 } as const

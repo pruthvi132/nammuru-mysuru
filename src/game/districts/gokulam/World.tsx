@@ -241,7 +241,7 @@ function ShipClub() {
           frame={C.WALL_WHITE}
         />
         <group position={[w / 2 + 0.25, FH * 2, d / 2 - 0.4]} rotation={[0, Math.PI / 2, 0]}>
-          <Sign p={[0, 0, 0]} w={4.6} h={1.1} spec={{ title: 'BREATHE · BUILD · REPEAT', bg: '#2B2F45', fg: UI.SAFFRON }} frame={TEAL} />
+          <Sign p={[0, 0, 0]} w={4.6} h={1.1} spec={{ title: 'BREATHE · BUILD · REPEAT', bg: '#2B2F45', fg: UI.TAN }} frame={TEAL} />
         </group>
         <Door p={[-7.2, 0, d / 2]} w={1.2} h={2.4} c={TEAL} frame="#2B2F45" />
       </group>

@@ -3,7 +3,7 @@
 import type { Status } from '../status'
 
 /**
- * A person's status on their nameplate (Phase 5F): the saffron slanted tab under the
+ * A person's status on their nameplate (Phase 5F): the brown slanted tab under the
  * role — the slot and style that used to say BUILDING. Shown up close only, like the
  * rest of the nameplate's detail (see .np[data-lod] in globals.css).
  */

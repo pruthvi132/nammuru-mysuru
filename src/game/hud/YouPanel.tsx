@@ -70,7 +70,7 @@ export function YouShell({ children }: { children: ReactNode }) {
     <aside
       className={`pp you-pp${still ? ' you-pp--still' : ''}`}
       style={{
-        ['--accent' as string]: character ? getCharacter(character).accent : 'var(--saffron)',
+        ['--accent' as string]: character ? getCharacter(character).accent : 'var(--brown)',
       }}
     >
       <div className="pp-inner">{children}</div>

@@ -9,12 +9,12 @@ import { route } from '../tracking'
 const MAX = 90
 const SPACING = 0.9
 
-/** Marching saffron dots along the route to whoever you're tracking. */
+/** Marching tan dots along the route to whoever you're tracking. */
 export function Trail() {
   const ref = useRef<THREE.InstancedMesh>(null!)
   const geo = useMemo(() => new THREE.CircleGeometry(0.15, 16).rotateX(-Math.PI / 2), [])
   const mat = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: '#FFB020', transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false }),
+    () => new THREE.MeshBasicMaterial({ color: '#C99263', transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false }),
     [],
   )
   const m = useMemo(() => new THREE.Matrix4(), [])
