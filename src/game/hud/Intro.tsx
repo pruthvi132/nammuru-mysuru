@@ -16,6 +16,7 @@ import { requestJump } from '../player/jump'
 import { LOADING_LINES } from '../nammuru/places'
 import { useNammuru } from '../nammuru/platform'
 import { lightsLabel, untilLights } from '../nammuru/ui'
+import { LoaderLogo } from './Logo'
 
 type MomentId = 'now' | 'sunrise' | 'lights'
 type Moment = { id: MomentId; k: string; title: string; kn: string; line: string; hour: number | null; lights?: boolean }
@@ -244,11 +245,14 @@ export function Intro() {
               </button>
             )
           ) : (
-            <div className="loader slant">
-              <div className="loader-fill" style={{ width: `${pct}%` }} />
-              <span className="unslant loader-label">
-                {pct}% <LoadingLine />
-              </span>
+            <div className="loader-row">
+              <LoaderLogo fill={pct / 100} />
+              <div className="loader slant">
+                <div className="loader-fill" style={{ width: `${pct}%` }} />
+                <span className="unslant loader-label">
+                  {pct}% <LoadingLine />
+                </span>
+              </div>
             </div>
           )}
         </div>

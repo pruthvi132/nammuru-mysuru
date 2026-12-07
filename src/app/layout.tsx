@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Barlow, Barlow_Condensed, Noto_Sans_Kannada } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
-import { ANALYTICS_ON, GA_ID, IS_PRODUCTION, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site'
+import { ANALYTICS_ON, GA_ID, IS_PRODUCTION, SHARE_DESCRIPTION, SHARE_TITLE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const display = Barlow_Condensed({
@@ -36,11 +36,11 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
     locale: 'en_IN',
   },
-  twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: SHARE_TITLE, description: SHARE_DESCRIPTION },
   // only production is indexed; dev, previews and *.vercel.app say noindex (next.config.ts sends the header too)
   robots: IS_PRODUCTION ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
   formatDetection: { telephone: false, email: false, address: false },

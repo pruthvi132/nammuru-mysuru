@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
 import { SITE_URL } from '@/lib/site'
+import { LoaderLogo } from '@/game/hud/Logo'
 
 // WebGL world is client-only. Until it loads, the boot screen shows the intro's title in the same spot,
 // so it reads as one screen; it's also the page's text for search engines (the game itself is a canvas).
@@ -15,6 +16,15 @@ const Game = dynamic(() => import('@/game/Game'), {
         <h1>MYSURU</h1>
         <p className="intro-kn" lang="kn">ನಮ್ಮ ಮೈಸೂರು</p>
         <p>Walk Mysuru before you arrive. Meet who’s here when you do.</p>
+      </div>
+      {/* the same loading row the title screen shows, its palace lighting up on a loop until there's progress */}
+      <div className="intro-cta">
+        <div className="loader-row">
+          <LoaderLogo pulse />
+          <div className="loader slant">
+            <span className="unslant loader-label">LOADING THE CITY</span>
+          </div>
+        </div>
       </div>
     </div>
   ),

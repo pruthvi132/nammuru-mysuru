@@ -76,6 +76,12 @@ body {
   font-family: var(--font-display), sans-serif;
 }
 
+/* on the plain boot screen the bar and tile need a shade of their own to show */
+.boot .loader,
+.boot .loader-logo {
+  background: #33232e;
+}
+
 .game-root {
   position: fixed;
   inset: 0;
@@ -410,6 +416,75 @@ html.standalone .game-root {
   font-weight: 800;
   font-size: 17px;
   letter-spacing: 0.1em;
+}
+
+/* the palace mark beside the bar, lighting up from the ground as the city loads */
+.loader-row {
+  display: flex;
+  gap: 8px;
+}
+
+.loader-logo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  box-shadow: var(--hard);
+}
+
+.mark {
+  position: relative;
+  display: block;
+  width: 33px;
+  height: 40px;
+}
+
+.mark svg,
+.mark-lit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mark-dim {
+  fill: rgba(201, 146, 99, 0.22);
+}
+
+.mark-lit {
+  display: block;
+  transition: clip-path 0.3s ease;
+}
+
+.mark-lit-svg {
+  fill: var(--tan);
+}
+
+.mark .mark-door {
+  fill: var(--ink);
+}
+
+.mark--pulse .mark-lit {
+  animation: mark-rise 1.8s ease-in-out infinite;
+}
+
+@keyframes mark-rise {
+  0% {
+    clip-path: inset(100% 0 0 0);
+  }
+  65%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark--pulse .mark-lit {
+    animation: none;
+  }
 }
 
 /* --- Character select ----------------------------------------------------- */
@@ -7625,9 +7700,21 @@ html.touch .pause-row--primary:focus-visible {
     );
   }
   .intro-stack > .intro-cta > .btn-primary,
-  .intro-stack > .intro-cta > .loader {
+  .intro-stack > .intro-cta > .loader-row {
     width: calc(100% - 6px);
     margin-left: 3px;
+  }
+  .intro-stack > .intro-cta > .loader-row > .loader {
+    flex: 1;
+    width: auto;
+  }
+  /* the boot screen has no column yet: keep its loading row inside the screen */
+  .boot .intro-cta {
+    right: 18px;
+  }
+  .boot .loader-row > .loader {
+    flex: 0 1 360px;
+    min-width: 0;
   }
 }
 
