@@ -9,8 +9,9 @@ import { openPanel, useNammuru } from '../nammuru/platform'
 import { isTyping } from '../player/input'
 import { isTouch } from '../device'
 import { sfx } from '../audio/sfx'
-import { PalaceMark } from './Logo'
 import type { DistrictId } from '../districts/registry'
+import type { Place } from '../nammuru/places'
+import { stampTilt, stampURL } from '../stampArt'
 
 /** How long you stand at a place before it's stamped: long enough to have looked, short enough not to wait. */
 const DWELL = 2000
@@ -57,6 +58,22 @@ export function PassportWatcher() {
   return null
 }
 
+/** A place's ink stamp, as it sits on the page (tilted its own way). */
+export function StampImg({ p, at, className }: { p: Place; at: number; className?: string }) {
+  const [src, setSrc] = useState<string | null>(null)
+  useEffect(() => {
+    let live = true
+    stampURL(p, at)
+      .then((u) => live && setSrc(u))
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [p, at])
+  const style = { transform: `rotate(${stampTilt(p.id)}rad)` }
+  return src ? <img className={className} src={src} alt={`${p.name ?? p.label} stamp`} style={style} draggable={false} /> : <span className={className} style={style} />
+}
+
 /** The stamp coming down: the place, how many you have, and the way to the passport. */
 export function StampToast() {
   const fresh = usePassport((s) => s.fresh)
@@ -82,7 +99,7 @@ export function StampToast() {
     >
       <span className="unslant stamp-toast-in">
         <span className="stamp-toast-mark" aria-hidden>
-          <PalaceMark />
+          <StampImg p={p} at={shown!.at} className="stamp-toast-img" />
         </span>
         <span className="stamp-toast-text">
           <em>

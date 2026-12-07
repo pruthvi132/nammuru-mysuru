@@ -15,6 +15,7 @@ import { openYou } from '../hud/YouPanel'
 import { KIND_LABEL, PLACES, placeByLabel, placeLinks, type Place } from './places'
 import { STAMPABLE, usePassport } from '../passport'
 import { makePassportCard, sharePassportCard } from '../passportCard'
+import { StampImg } from '../hud/Passport'
 import {
   BACKEND,
   markSeen,
@@ -318,13 +319,6 @@ function WalkGuide() {
 
 // --- the passport --------------------------------------------------------------------------------
 
-const tilt = (id: string) => {
-  let h = 0
-  for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0
-  return ((h % 15) + 15) % 15 - 7
-}
-const stampDate = (ms: number) => new Date(ms).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }).toUpperCase()
-
 function Passport() {
   const stamps = usePassport((s) => s.stamps)
   const me = useDirectory((s) => s.me)
@@ -345,8 +339,13 @@ function Passport() {
       live = false
     }
   }, [stamps, name])
+  // each district's page: your stamps first, in the order you got them, then the places still to go
   const groups = DISTRICTS.filter((d) => d.built)
-    .map((d) => ({ d, items: STAMPABLE.filter((p) => p.district === d.id) }))
+    .map((d) => {
+      const all = STAMPABLE.filter((p) => p.district === d.id)
+      const done = all.filter((p) => stamps[p.id]).sort((a, b) => stamps[a.id] - stamps[b.id])
+      return { d, items: [...done, ...all.filter((p) => !stamps[p.id])] }
+    })
     .filter((g) => g.items.length)
   const share = async () => {
     const blob = card.current ?? (await makePassportCard(stamps, name).catch(() => null))
@@ -371,31 +370,33 @@ function Passport() {
         {note && <p className="pass-note">{note}</p>}
       </div>
       <div className="nm-scroll">
-        {groups.map(({ d, items }) => (
-          <section key={d.id} className="pass-group">
-            <h3 style={{ borderColor: d.accent }}>
-              {d.title}
-              <em>
-                {items.filter((p) => stamps[p.id]).length} / {items.length}
-              </em>
-            </h3>
-            <div className="pass-grid">
-              {items.map((p) =>
-                stamps[p.id] ? (
-                  <div key={p.id} className="pass-stamp" style={{ transform: `rotate(${tilt(p.id)}deg)` }} title={p.name ?? p.label}>
-                    <span className="pass-stamp-name">{p.label}</span>
-                    <span className="pass-stamp-date">{stampDate(stamps[p.id])}</span>
-                  </div>
-                ) : (
-                  <button key={p.id} className="pass-stamp pass-stamp--empty" onClick={() => goTo(p)} title={`Go to ${p.name ?? p.label}`}>
-                    <span className="pass-stamp-name">{p.label}</span>
-                    <span className="pass-stamp-date">GO ▸</span>
-                  </button>
-                ),
-              )}
-            </div>
-          </section>
-        ))}
+        {/* the pages: paper with a security print, each district's stamps in its own ink */}
+        <div className="pass-page">
+          {groups.map(({ d, items }) => (
+            <section key={d.id} className="pass-group">
+              <h3>
+                {d.title}
+                <em>
+                  {items.filter((p) => stamps[p.id]).length} / {items.length}
+                </em>
+              </h3>
+              <div className="pass-grid">
+                {items.map((p) =>
+                  stamps[p.id] ? (
+                    <div key={p.id} className="pass-slot" title={p.name ?? p.label}>
+                      <StampImg p={p} at={stamps[p.id]} className="pass-ink" />
+                    </div>
+                  ) : (
+                    <button key={p.id} className="pass-slot pass-slot--empty" onClick={() => goTo(p)} title={`Go to ${p.name ?? p.label}`}>
+                      <span className="pass-slot-name">{p.name ?? p.label}</span>
+                      <span className="pass-slot-go">GO ▸</span>
+                    </button>
+                  ),
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </Sheet>
   )

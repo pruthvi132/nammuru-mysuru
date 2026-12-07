@@ -9365,55 +9365,91 @@ body:has(.wd) .touch-tip {
   color: var(--tan-light);
 }
 
+.pass-page {
+  position: relative;
+  padding: 4px 14px 18px;
+  color: #4a3a2e;
+  background-color: #efe4cc;
+  /* a faint security print, like a real passport page */
+  background-image:
+    repeating-radial-gradient(circle at 18% 12%, rgba(30, 76, 151, 0.06) 0 1px, transparent 1px 8px),
+    repeating-radial-gradient(circle at 86% 78%, rgba(166, 43, 36, 0.05) 0 1px, transparent 1px 10px),
+    linear-gradient(90deg, rgba(74, 58, 46, 0.14), transparent 18px);
+  box-shadow: 0 4px 0 rgba(16, 10, 14, 0.45);
+}
+
 .pass-group h3 {
   position: sticky;
   top: -4px;
   z-index: 1;
-  margin: 12px 0 10px;
-  padding: 6px 0 6px 10px;
-  border-left: 5px solid;
-  background: var(--ink);
-  font-size: 15px;
+  margin: 10px -14px 8px;
+  padding: 8px 14px 6px;
+  background: #efe4cc;
+  border-bottom: 1.5px dashed rgba(74, 58, 46, 0.35);
+  font-size: 14px;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
+  color: #4a3a2e;
 }
 
 .pass-group h3 em {
   margin-left: 10px;
   font-style: normal;
   font-size: 12px;
-  color: var(--tan);
+  color: #8a5530;
 }
 
 .pass-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 12px 10px;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 6px 8px;
 }
 
-/* a rubber stamp: a double ring, the place in condensed caps, the date */
-.pass-stamp {
+.pass-slot {
   aspect-ratio: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  padding: 7px;
-  border-radius: 50%;
-  border: 3px solid var(--tan);
-  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4.5px var(--tan);
-  background: var(--ink-2, #33232e);
-  color: var(--cream);
-  text-align: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
   font-family: var(--font-display), sans-serif;
 }
 
-.pass-stamp-name {
-  font-size: 11px;
+/* the ink sits in the paper, not on it */
+.pass-ink {
+  display: block;
+  width: 108%;
+  height: 108%;
+  mix-blend-mode: multiply;
+  opacity: 0.93;
+  user-select: none;
+}
+
+.pass-slot--empty {
+  gap: 4px;
+  margin: 10%;
+  border: 2px dashed rgba(74, 58, 46, 0.28);
+  border-radius: 50%;
+  color: rgba(74, 58, 46, 0.55);
+  text-align: center;
+  cursor: var(--cur-link);
+}
+
+.pass-slot--empty:hover,
+.pass-slot--empty:focus-visible {
+  border-color: #8a5530;
+  color: #4a3a2e;
+}
+
+.pass-slot-name {
+  padding: 0 6px;
+  font-size: 10.5px;
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   overflow-wrap: break-word;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -9421,29 +9457,11 @@ body:has(.wd) .touch-tip {
   overflow: hidden;
 }
 
-.pass-stamp-date {
-  font-size: 10px;
+.pass-slot-go {
+  font-size: 9.5px;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--tan);
-}
-
-.pass-stamp--empty {
-  border: 2px dashed rgba(201, 146, 99, 0.4);
-  box-shadow: none;
-  background: transparent;
-  color: rgba(255, 246, 229, 0.42);
-  cursor: var(--cur-link);
-}
-
-.pass-stamp--empty:hover,
-.pass-stamp--empty:focus-visible {
-  border-color: var(--tan);
-  color: var(--cream);
-}
-
-.pass-stamp--empty .pass-stamp-date {
-  color: rgba(201, 146, 99, 0.7);
+  letter-spacing: 0.14em;
+  color: #8a5530;
 }
 
 /* the stamp landing: top centre, slammed down then settling */
@@ -9473,20 +9491,21 @@ body:has(.wd) .touch-tip {
 
 .stamp-toast-mark {
   flex: none;
-  width: 52px;
-  height: 52px;
+  width: 70px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  border: 3px solid var(--tan);
-  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4.5px var(--tan);
-  animation: stamp-down 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  background: #efe4cc;
+  box-shadow: 0 3px 0 rgba(16, 10, 14, 0.5);
 }
 
-.stamp-toast-mark .mark {
-  width: 24px;
-  height: 29px;
+.stamp-toast-img {
+  display: block;
+  width: 66px;
+  height: 66px;
+  mix-blend-mode: multiply;
+  animation: stamp-down 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 
 .stamp-toast-text {
@@ -9519,14 +9538,14 @@ body:has(.wd) .touch-tip {
 
 @keyframes stamp-down {
   0% {
-    transform: scale(1.9) rotate(-18deg);
+    scale: 1.9;
     opacity: 0;
   }
   60% {
     opacity: 1;
   }
   100% {
-    transform: scale(1) rotate(-6deg);
+    scale: 1;
     opacity: 1;
   }
 }
@@ -9561,7 +9580,7 @@ body:has(.wd) .touch-tip {
 
 @media (prefers-reduced-motion: reduce) {
   .stamp-toast,
-  .stamp-toast-mark {
+  .stamp-toast-img {
     animation: none;
   }
 }

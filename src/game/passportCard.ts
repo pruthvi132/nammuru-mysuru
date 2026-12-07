@@ -1,180 +1,211 @@
 import { SITE_URL } from '@/lib/site'
-import { DISTRICTS } from './districts/registry'
 import { STAMPABLE, type Stamps } from './passport'
+import { seeded, stampCanvas, stampFonts, stampTilt } from './stampArt'
 
-// The passport as a picture to share: story-sized (1080 × 1920), drawn on a canvas in the browser.
-// Every place in the guide is a circle; the ones you've been to are stamped with their name.
+// The passport as a picture to share: story-sized (1080 × 1920), drawn in the browser. A passport page lies on a
+// dark table, with the stamps you've collected pressed into it in their inks, newest on top.
 
 const W = 1080
 const H = 1920
 const INK = '#22171F'
-const INK_2 = '#33232E'
 const CREAM = '#FFF6E5'
 const TAN = '#C99263'
 const BROWN = '#8A5530'
+const PAPER = '#EFE4CC'
+const PAGE_INK = '#4A3A2E'
+/** Stamps shown on the page; the rest are counted in a line at the foot. */
+const MAX_SHOWN = 16
 
 // the site icon's palace, in its own 64-unit box
-const PALACE = [
-  'M31 6h2v7h-2z',
-  'M32 12 C41 14 46 21 46 29 H18 C18 21 23 14 32 12 Z',
-  'M20 30h24v4H20z',
-  'M13 36h38v19H13z',
-]
+const PALACE = ['M31 6h2v7h-2z', 'M32 12 C41 14 46 21 46 29 H18 C18 21 23 14 32 12 Z', 'M20 30h24v4H20z', 'M13 36h38v19H13z']
 const DOORS = 'M18 55 V45 A4 4 0 0 1 26 45 V55 Z M28 55 V44 A4 4 0 0 1 36 44 V55 Z M38 55 V45 A4 4 0 0 1 46 45 V55 Z'
 
-/** The font families next/font gave the page (their names are generated). */
-function family(v: string, fallback: string) {
-  const f = getComputedStyle(document.documentElement).getPropertyValue(v).trim()
-  return f || fallback
-}
-
-/** Break a label into at most three lines that fit `max` px. */
-function lines(ctx: CanvasRenderingContext2D, text: string, max: number) {
-  const words = text.split(/\s+/)
-  const out: string[] = []
-  let cur = ''
-  for (const w of words) {
-    const next = cur ? `${cur} ${w}` : w
-    if (ctx.measureText(next).width <= max || !cur) cur = next
-    else {
-      out.push(cur)
-      cur = w
-    }
+function palace(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, fill: string, doors: string | null) {
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.scale(size / 44, size / 44)
+  ctx.translate(-10, -4)
+  ctx.fillStyle = fill
+  for (const d of PALACE) ctx.fill(new Path2D(d))
+  if (doors) {
+    ctx.fillStyle = doors
+    ctx.fill(new Path2D(DOORS))
   }
-  if (cur) out.push(cur)
-  return out.slice(0, 3)
+  ctx.restore()
 }
 
-function tiltOf(id: string) {
-  let h = 0
-  for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0
-  return ((((h % 15) + 15) % 15) - 7) * (Math.PI / 180)
+/** Rows × columns for n stamps, filling the page without making them tiny. */
+function gridFor(n: number): [number, number] {
+  if (n <= 1) return [1, 1]
+  if (n <= 2) return [2, 1]
+  if (n <= 4) return [2, 2]
+  if (n <= 6) return [3, 2]
+  if (n <= 9) return [3, 3]
+  if (n <= 12) return [4, 3]
+  return [4, 4]
 }
 
 export async function makePassportCard(stamps: Stamps, name: string | null): Promise<Blob> {
-  const display = family('--font-display', 'sans-serif')
-  const body = family('--font-body', 'sans-serif')
-  const kannada = family('--font-kannada', 'sans-serif')
-  await Promise.all([
-    document.fonts.load(`800 italic 100px ${display}`),
-    document.fonts.load(`700 40px ${display}`),
-    document.fonts.load(`600 30px ${body}`),
-    document.fonts.load(`700 40px ${kannada}`, 'ಮೈಸೂರು'),
-  ]).catch(() => {})
-
+  const f = await stampFonts()
   const c = document.createElement('canvas')
   c.width = W
   c.height = H
   const ctx = c.getContext('2d')!
+
+  // the table
   ctx.fillStyle = INK
   ctx.fillRect(0, 0, W, H)
-  // a passport-page frame
-  ctx.strokeStyle = 'rgba(201, 146, 99, 0.35)'
-  ctx.lineWidth = 3
-  ctx.strokeRect(40, 40, W - 80, H - 80)
+  const glow = ctx.createRadialGradient(W / 2, H * 0.55, 100, W / 2, H * 0.55, H * 0.75)
+  glow.addColorStop(0, 'rgba(138, 85, 48, 0.22)')
+  glow.addColorStop(1, 'rgba(0, 0, 0, 0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, W, H)
 
-  // the mark and the name
-  ctx.save()
-  ctx.translate(86, 92)
-  ctx.scale(1.25, 1.25)
-  ctx.translate(-10, -4)
-  ctx.fillStyle = TAN
-  for (const d of PALACE) ctx.fill(new Path2D(d))
-  ctx.fillStyle = INK
-  ctx.fill(new Path2D(DOORS))
-  ctx.restore()
-  ctx.fillStyle = TAN
-  ctx.font = `800 italic 40px ${display}`
-  ctx.textBaseline = 'alphabetic'
-  ctx.fillText('NAMMA MYSURU', 160, 148)
-
-  // title, Kannada, holder
-  ctx.fillStyle = CREAM
-  ctx.font = `800 italic 128px ${display}`
-  ctx.fillText('MYSURU', 80, 330)
-  ctx.fillText('PASSPORT', 80, 450)
-  ctx.fillStyle = TAN
-  ctx.font = `700 44px ${kannada}`
-  ctx.fillText('ಮೈಸೂರು ಪಾಸ್‌ಪೋರ್ಟ್', 84, 520)
-  ctx.fillStyle = 'rgba(255, 246, 229, 0.7)'
-  ctx.font = `700 34px ${display}`
-  ctx.fillText(`HOLDER · ${(name?.split(' ')[0] ?? 'A VISITOR').toUpperCase()}`, 84, 580)
-
-  // the count, top right
+  // what this is
   const got = STAMPABLE.filter((p) => stamps[p.id]).length
+  palace(ctx, 80, 84, 48, TAN, INK)
+  ctx.fillStyle = TAN
+  ctx.font = `800 italic 40px ${f.display}`
+  ctx.textBaseline = 'alphabetic'
+  ctx.fillText('NAMMA MYSURU', 144, 126)
+  ctx.fillStyle = CREAM
+  ctx.font = `800 italic 104px ${f.display}`
+  ctx.fillText('MY MYSURU', 76, 252)
+  ctx.fillText('PASSPORT', 76, 350)
   ctx.textAlign = 'right'
   ctx.fillStyle = TAN
-  ctx.font = `800 italic 230px ${display}`
-  ctx.fillText(String(got), W - 84, 450)
+  ctx.font = `800 italic 170px ${f.display}`
+  ctx.fillText(String(got), W - 80, 300)
   ctx.fillStyle = CREAM
-  ctx.font = `700 34px ${display}`
-  ctx.fillText(`OF ${STAMPABLE.length} PLACES`, W - 84, 510)
+  ctx.font = `800 30px ${f.display}`
+  ctx.fillText(`OF ${STAMPABLE.length} PLACES`, W - 80, 346)
   ctx.textAlign = 'left'
 
-  // every place, in guide order by district: stamped, or a faint empty circle
-  const order = DISTRICTS.filter((d) => d.built).flatMap((d) => STAMPABLE.filter((p) => p.district === d.id))
-  const COLS = 8
-  const cell = (W - 140) / COLS
-  const r = cell * 0.42
-  const top = 660
-  order.forEach((p, i) => {
-    const cx = 70 + cell * (i % COLS) + cell / 2
-    const cy = top + cell * Math.floor(i / COLS) + cell / 2
-    ctx.save()
-    ctx.translate(cx, cy)
-    if (stamps[p.id]) {
-      ctx.rotate(tiltOf(p.id))
-      ctx.fillStyle = INK_2
+  // the page, a little askew on the table
+  const px = 80
+  const py = 410
+  const pw = W - 160
+  const ph = 1300
+  ctx.save()
+  ctx.translate(px + pw / 2, py + ph / 2)
+  ctx.rotate(-0.018)
+  ctx.translate(-pw / 2, -ph / 2)
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.55)'
+  ctx.shadowBlur = 40
+  ctx.shadowOffsetY = 18
+  ctx.fillStyle = PAPER
+  ctx.fillRect(0, 0, pw, ph)
+  ctx.shadowColor = 'transparent'
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(0, 0, pw, ph)
+  ctx.clip()
+  // security print: fine rings from two corners, and a faint palace in the middle
+  ctx.lineWidth = 1
+  for (const [cx, cy, col, step] of [
+    [pw * 0.15, ph * 0.1, 'rgba(30, 76, 151, 0.07)', 9],
+    [pw * 0.9, ph * 0.85, 'rgba(166, 43, 36, 0.06)', 11],
+  ] as const) {
+    ctx.strokeStyle = col
+    for (let r = step; r < ph * 1.2; r += step) {
       ctx.beginPath()
-      ctx.arc(0, 0, r, 0, Math.PI * 2)
-      ctx.fill()
-      ctx.strokeStyle = TAN
-      ctx.lineWidth = 4
-      ctx.beginPath()
-      ctx.arc(0, 0, r, 0, Math.PI * 2)
-      ctx.stroke()
-      ctx.lineWidth = 1.5
-      ctx.beginPath()
-      ctx.arc(0, 0, r - 7, 0, Math.PI * 2)
-      ctx.stroke()
-      ctx.fillStyle = CREAM
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      let size = 16
-      ctx.font = `800 ${size}px ${display}`
-      let ls = lines(ctx, p.label, r * 1.6)
-      while (ls.some((l) => ctx.measureText(l).width > r * 1.7) && size > 11) {
-        size -= 1
-        ctx.font = `800 ${size}px ${display}`
-        ls = lines(ctx, p.label, r * 1.6)
-      }
-      ls.forEach((l, k) => ctx.fillText(l, 0, (k - (ls.length - 1) / 2) * (size + 2)))
-    } else {
-      ctx.setLineDash([6, 8])
-      ctx.strokeStyle = 'rgba(201, 146, 99, 0.28)'
-      ctx.lineWidth = 3
-      ctx.beginPath()
-      ctx.arc(0, 0, r, 0, Math.PI * 2)
+      ctx.arc(cx, cy, r, 0, Math.PI * 2)
       ctx.stroke()
     }
-    ctx.restore()
-  })
+  }
+  ctx.globalAlpha = 0.06
+  palace(ctx, pw / 2 - 210, ph / 2 - 250, 420, PAGE_INK, null)
+  ctx.globalAlpha = 1
+  // the fold, where the page meets the spine
+  const fold = ctx.createLinearGradient(0, 0, 46, 0)
+  fold.addColorStop(0, 'rgba(74, 58, 46, 0.32)')
+  fold.addColorStop(1, 'rgba(74, 58, 46, 0)')
+  ctx.fillStyle = fold
+  ctx.fillRect(0, 0, 46, ph)
+  // the page's own print
+  ctx.fillStyle = PAGE_INK
+  ctx.font = `800 26px ${f.display}`
+  ctx.fillText('ENTRIES', 64, 64)
+  ctx.globalAlpha = 0.7
+  ctx.font = `700 22px ${f.display}`
+  ctx.fillText(`HOLDER · ${(name?.split(' ')[0] ?? 'A VISITOR').toUpperCase()}`, 64, 96)
+  ctx.textAlign = 'right'
+  ctx.fillText('NAMMA MYSURU PASSPORT', pw - 50, 64)
+  ctx.font = `800 26px ${f.display}`
+  ctx.fillText(String(Math.max(1, Math.ceil(got / MAX_SHOWN))).padStart(2, '0'), pw - 50, ph - 40)
+  ctx.textAlign = 'left'
+  ctx.globalAlpha = 1
+  ctx.strokeStyle = 'rgba(74, 58, 46, 0.3)'
+  ctx.setLineDash([8, 8])
+  ctx.beginPath()
+  ctx.moveTo(64, 120)
+  ctx.lineTo(pw - 50, 120)
+  ctx.stroke()
+  ctx.setLineDash([])
+
+  // the stamps: the newest MAX_SHOWN, in the order they were got, each pressed somewhere in its own cell
+  const got_ = STAMPABLE.filter((p) => stamps[p.id]).sort((a, b) => stamps[a.id] - stamps[b.id])
+  const shown = got_.slice(-MAX_SHOWN)
+  const top = 150
+  const bottom = got_.length > MAX_SHOWN ? 90 : 60
+  if (!shown.length) {
+    ctx.fillStyle = PAGE_INK
+    ctx.globalAlpha = 0.6
+    ctx.textAlign = 'center'
+    ctx.font = `800 italic 52px ${f.display}`
+    ctx.fillText('NO STAMPS YET', pw / 2, ph / 2 - 10)
+    ctx.font = `600 30px ${f.body}`
+    ctx.fillText('Walk Mysuru to collect them', pw / 2, ph / 2 + 40)
+    ctx.textAlign = 'left'
+    ctx.globalAlpha = 1
+  } else {
+    const [rows, cols] = gridFor(shown.length)
+    const cw = (pw - 90) / cols
+    const ch = (ph - top - bottom) / rows
+    // one stamp alone stays stamp-sized; a full page packs them so they just touch, like a well-used passport
+    const size = shown.length === 1 ? 600 : Math.min(cw, ch) * (shown.length > 9 ? 1.16 : 1.04)
+    shown.forEach((p, i) => {
+      const rand = seeded(`${p.id}:card`)
+      const col = i % cols
+      const row = Math.floor(i / cols)
+      const cx = 45 + cw * (col + 0.5) + (rand() - 0.5) * cw * 0.16
+      const cy = top + ch * (row + 0.5) + (rand() - 0.5) * ch * 0.16
+      const art = stampCanvas(p, stamps[p.id], Math.round(size), f)
+      ctx.save()
+      ctx.translate(cx, cy)
+      ctx.rotate(stampTilt(p.id))
+      ctx.globalCompositeOperation = 'multiply'
+      ctx.globalAlpha = 0.92
+      ctx.drawImage(art, -size / 2, -size / 2, size, size)
+      ctx.restore()
+    })
+    if (got_.length > MAX_SHOWN) {
+      ctx.fillStyle = PAGE_INK
+      ctx.globalAlpha = 0.75
+      ctx.textAlign = 'center'
+      ctx.font = `800 26px ${f.display}`
+      ctx.fillText(`+ ${got_.length - MAX_SHOWN} MORE STAMPS IN MY PASSPORT`, pw / 2, ph - 40)
+      ctx.textAlign = 'left'
+      ctx.globalAlpha = 1
+    }
+  }
+  ctx.restore()
+  ctx.restore()
 
   // the way in
-  const rows = Math.ceil(order.length / COLS)
-  const by = Math.min(H - 150, top + rows * cell + 34)
+  const by = 1772
   ctx.fillStyle = BROWN
   ctx.beginPath()
-  ctx.moveTo(84 + 10, by)
-  ctx.lineTo(W - 84 + 10, by)
-  ctx.lineTo(W - 84, by + 86)
-  ctx.lineTo(84, by + 86)
+  ctx.moveTo(80 + 10, by)
+  ctx.lineTo(W - 80 + 10, by)
+  ctx.lineTo(W - 80, by + 86)
+  ctx.lineTo(80, by + 86)
   ctx.closePath()
   ctx.fill()
   ctx.fillStyle = CREAM
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.font = `800 italic 40px ${display}`
+  ctx.font = `800 italic 40px ${f.display}`
   ctx.fillText(`COLLECT YOURS · ${new URL(SITE_URL).host.replace(/^www\./, '').toUpperCase()}`, W / 2, by + 45)
 
   return await new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('canvas'))), 'image/png'))
