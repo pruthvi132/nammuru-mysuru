@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useProgress } from '@react-three/drei'
 import { useGame } from '../store'
 import { useDirectory } from '../people/directory'
@@ -35,6 +35,7 @@ function preview(m: Moment) {
 function Moments({ sel, setSel, ready, onEnter }: { sel: number; setSel: (n: number) => void; ready: boolean; onEnter: (m: Moment) => void }) {
   useClock((s) => s.hour) // ticks the real time below
   const hour = mysuruHour(Date.now())
+  const pickedAtPress = useRef<boolean | null>(null)
   const realLights = untilLights()
   return (
     <div className="moments" role="listbox" aria-label="Pick your moment">
@@ -44,15 +45,30 @@ function Moments({ sel, setSel, ready, onEnter }: { sel: number; setSel: (n: num
           role="option"
           aria-selected={sel === i}
           className={`moment slant moment--${m.id}${sel === i ? ' moment--on' : ''}`}
-          onMouseEnter={() => {
+          // A mouse previews on hover. A tap only picks the card: phones fire a fake mouseenter and a
+          // focus before the click, so "was it already picked?" is read when the finger goes down,
+          // and the second tap is what goes in.
+          onPointerEnter={(e) => {
+            if (e.pointerType !== 'mouse') return
             setSel(i)
             preview(m)
+          }}
+          onPointerDown={() => {
+            pickedAtPress.current = sel === i
           }}
           onFocus={() => {
             setSel(i)
             preview(m)
           }}
-          onClick={() => (sel === i && ready ? onEnter(m) : (setSel(i), preview(m)))}
+          onClick={() => {
+            const picked = pickedAtPress.current ?? sel === i
+            pickedAtPress.current = null
+            if (picked && ready) onEnter(m)
+            else {
+              setSel(i)
+              preview(m)
+            }
+          }}
         >
           <span className="unslant moment-body">
             <span className="moment-k">{m.id === 'now' && sel !== i ? clockText(hour) : m.k}</span>
