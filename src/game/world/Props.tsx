@@ -16,7 +16,7 @@ import {
   STREET_SIGNS,
   TREES,
 } from '../layout'
-import { plane, rbox, sphere } from '../geometry'
+import { cyl, plane, rbox, sphere } from '../geometry'
 import { mat } from '../materials'
 import { grimeTex, petalsTex, rangoliTex, repeated, rng, signTexture, stripeTex, useFontsReady, type SignSpec } from '../textures'
 import { Box, Cyl, Sign, type V3 } from './kit'
@@ -104,6 +104,49 @@ export function Scooter({ x, z, rot, color }: { x: number; z: number; rot: numbe
       <Box s={[0.72, 0.06, 0.06]} p={[0, 1.24, 0.42]} c={DARK} rough={0.6} grade={false} />
       <Box s={[0.3, 0.2, 0.2]} p={[0, 1.2, 0.5]} radius={0.07} {...body} />
       <Cyl rt={0.075} h={0.04} p={[0, 1.2, 0.61]} r={[Math.PI / 2, 0, 0]} c="#FFF6E5" rough={0.2} grade={false} shadow={false} />
+    </group>
+  )
+}
+
+/** A rod from a to b (bicycle tubes). */
+function Rod({ a, b, r, c }: { a: V3; b: V3; r: number; c: string }) {
+  const A = new THREE.Vector3(...a)
+  const B = new THREE.Vector3(...b)
+  const len = A.distanceTo(B)
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize())
+  return <mesh geometry={cyl(r, r, len, 8)} material={mat(c, { rough: 0.45, metal: 0.4, grade: false })} position={A.add(B).multiplyScalar(0.5)} quaternion={q} castShadow />
+}
+
+/** A town bicycle on its stand, the kind hostels rent out. Local +Z = front wheel. */
+export function Bicycle({ x, z, rot, color }: { x: number; z: number; rot: number; color: string }) {
+  const tyre = useMemo(() => new THREE.TorusGeometry(0.33, 0.032, 8, 28), [])
+  const R = 0.36 // hub height
+  const rear: V3 = [0, R, -0.52]
+  const front: V3 = [0, R, 0.52]
+  const bb: V3 = [0, 0.32, -0.04]
+  const seat: V3 = [0, 0.86, -0.2]
+  const headTop: V3 = [0, 0.88, 0.34]
+  const headLow: V3 = [0, 0.7, 0.38]
+  return (
+    <group position={[x, BASE, z]} rotation={[0, rot, 0.07]}>
+      {[rear, front].map((h) => (
+        <group key={h[2]}>
+          <mesh geometry={tyre} material={mat(DARK, { rough: 0.8, grade: false })} position={h} rotation={[0, Math.PI / 2, 0]} castShadow />
+          <Cyl rt={0.045} h={0.1} p={h} r={[0, 0, Math.PI / 2]} c={C.STEEL} metal={0.6} rough={0.35} grade={false} shadow={false} />
+        </group>
+      ))}
+      <Rod a={rear} b={bb} r={0.018} c={color} />
+      <Rod a={rear} b={seat} r={0.016} c={color} />
+      <Rod a={bb} b={seat} r={0.022} c={color} />
+      <Rod a={seat} b={headTop} r={0.022} c={color} />
+      <Rod a={bb} b={headLow} r={0.024} c={color} />
+      <Rod a={headTop} b={headLow} r={0.028} c={color} />
+      <Rod a={headLow} b={front} r={0.017} c={C.STEEL} />
+      <Rod a={headTop} b={[0, 1.02, 0.28]} r={0.016} c={C.STEEL} />
+      <Box s={[0.56, 0.035, 0.035]} p={[0, 1.02, 0.28]} c={DARK} rough={0.6} grade={false} shadow={false} />
+      <Box s={[0.16, 0.06, 0.26]} p={[0, 0.92, -0.22]} radius={0.03} c={DARK} rough={0.7} grade={false} />
+      {/* the front basket */}
+      <Box s={[0.36, 0.2, 0.26]} p={[0, 0.9, 0.52]} c="#B8A37A" rough={0.9} grade={false} />
     </group>
   )
 }

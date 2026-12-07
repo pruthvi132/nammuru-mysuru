@@ -1,8 +1,8 @@
 import type { DistrictId } from '../districts/registry'
 import { FOOT_Z, GOPURAM, MAHISHASURA, NANDI, STAIR, TOP_Z, VIEW } from '../districts/chamundi/layout'
-import { CART, GATE, GURU, MARKET_FRONT, MK_PORTAL, SHOP_FRONT, STALLS, eatery } from '../districts/market/layout'
+import { CART, GATE, GURU, MARKET_FRONT, MK_PORTAL, ROAMBAY, SHOP_FRONT, STALLS, XPLOREST, eatery } from '../districts/market/layout'
 import { PALACE_PORTAL } from '../districts/palace'
-import { GOKULAM_PORTAL } from '../districts/gokulam/layout'
+import { BORRBO, GOKULAM_PORTAL, ZOSTEL, gateLine } from '../districts/gokulam/layout'
 import { GATE_Z, MG_PORTAL } from '../districts/manasagangotri/layout'
 import { CH_PORTAL } from '../districts/chamundi/layout'
 
@@ -19,7 +19,7 @@ export type Place = {
   /** what to call it on cards */
   name: string
   kn?: string
-  kind: 'heritage' | 'college' | 'food' | 'nature' | 'street'
+  kind: 'heritage' | 'college' | 'food' | 'nature' | 'street' | 'stay'
   story: string
   stand: [number, number]
   look: [number, number]
@@ -623,6 +623,54 @@ PLACES.push(
   },
 )
 
+// --- places to stay: real backpacker hostels. The buildings are stand-ins; the links go to the real ones. ----
+PLACES.push(
+  {
+    id: 'zostel',
+    name: 'Zostel Mysore',
+    district: 'gokulam',
+    label: 'ZOSTEL MYSORE',
+    kind: 'stay',
+    story: 'The Indian hostel chain keeps its Mysuru house down a quiet lane in Gokulam: dorms and private rooms, a lawn on the ground floor and a rooftop to sit out on. The house in the game is a stand-in.',
+    stand: [ZOSTEL.gate, -3.5],
+    look: [ZOSTEL.gate - 1, gateLine(ZOSTEL) - 4],
+    pitch: 0.12,
+  },
+  {
+    id: 'borrbo',
+    name: 'Palace Hostel by Borrbo',
+    district: 'gokulam',
+    label: 'PALACE HOSTEL BY BORRBO',
+    kind: 'stay',
+    story: 'An old three-storey house on 9th Cross, Gokulam 3rd Stage, now one of the biggest hostels in town. Adults only, with a room kept for yoga and a terrace up top. The house in the game is a stand-in.',
+    stand: [BORRBO.gate, -3.5],
+    look: [BORRBO.gate - 1, gateLine(BORRBO) - 4],
+    pitch: 0.16,
+  },
+  {
+    id: 'roambay',
+    name: 'Roambay Hostels',
+    district: 'market',
+    label: 'ROAMBAY HOSTELS',
+    kind: 'stay',
+    story: 'An old house on Dewans Road near Hardwicke Church, about two kilometres from the palace, with dorms around a courtyard, a small library and bikes to rent. The game puts it at the end of the market lane; the real one is a short auto ride away.',
+    stand: [ROAMBAY.x, -1],
+    look: [ROAMBAY.x, SHOP_FRONT + 2],
+    pitch: 0.12,
+  },
+  {
+    id: 'xplorest',
+    name: 'Xplorest',
+    district: 'market',
+    label: 'XPLOREST',
+    kind: 'stay',
+    story: 'A backpackers’ hostel by the Double Tank in Sunnadakeri, a neighbour of Roambay on Dewans Road. Mysuru Junction station is about a kilometre and a half away.',
+    stand: [XPLOREST.x, 1],
+    look: [XPLOREST.x, MARKET_FRONT - 2],
+    pitch: 0.12,
+  },
+)
+
 // every district's portal tells you what it is, but the guide doesn't list five of them
 for (const [district, pose] of [
   ['palace', PALACE_PORTAL],
@@ -677,6 +725,10 @@ const LINKS: Record<string, Pick<Place, 'map' | 'wiki' | 'book'>> = {
   rrr: { map: 'Hotel RRR, Gandhi Square, Mysuru' },
   gtr: { map: 'Gayathri Tiffin Room, Chamundipuram, Mysuru' },
   churumuri: { wiki: 'Churumuri' },
+  zostel: { map: 'Zostel Mysore, Gokulam, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.zostel.com/zostel/mysore' } },
+  borrbo: { map: 'Palace Hostel by Borrbo, 9th Cross Road, Gokulam 3rd Stage, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/323526/palace-hostel-by-borrbo/' } },
+  roambay: { map: 'Roambay Hostels, Dewans Road, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/302356/roambay-hostels/' } },
+  xplorest: { map: 'Xplorest hostel, Dewans Road, Sunnadakeri, Mysuru', book: { label: 'BOOK A BED', url: 'https://www.hostelworld.com/hostels/p/322533/xplorest/' } },
 }
 for (const p of PLACES) Object.assign(p, LINKS[p.id] ?? {})
 
@@ -686,6 +738,7 @@ export const KIND_LABEL: Record<Place['kind'], string> = {
   food: 'FOOD',
   nature: 'NATURE',
   street: 'STREET',
+  stay: 'STAY',
 }
 
 /** Rotating lines while the city loads. */

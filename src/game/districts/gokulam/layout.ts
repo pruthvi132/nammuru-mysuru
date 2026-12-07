@@ -3,6 +3,7 @@ import { BASE, type AABB, type BuildingSpec, type ShopSpec, type TreeSpec } from
 import { portalColliders } from '../palace'
 import { collegeColliders } from '../../layout'
 import type { CollegeSpec } from '../../world/mysuru/College'
+import type { SignSpec } from '../../textures'
 
 // Gokulam 3rd Stage, Mysuru — the café, yoga and indie builder district.
 // Calmer and greener than the Palace Quarter: a wide avenue (Gokulam Main Road) with a planted
@@ -59,12 +60,32 @@ export const GOKULAM_SHOPS: ShopSpec[] = [
 export const GOKULAM_SHOP_Z = -15
 
 const H = Math.PI / 2
-/** Independent houses — Gokulam's signature: two-storey homes behind gates, many let to yoga students. */
-export const BUNGALOWS: (BuildingSpec & { gate: number })[] = [
-  { x: -36, z: -18, rot: 0, w: 11, d: 9, floors: 2, wall: C.WALL_POWDER, accent: C.TERRACOTTA, tanks: 1, balconies: 'all', seed: 301, gate: -33 },
-  { x: -21.5, z: -18, rot: 0, w: 11, d: 9, floors: 2, wall: C.WALL_PINK, accent: C.WALL_WHITE, tanks: 1, balconies: 'alt', seed: 302, gate: -18.5 },
+export type Bungalow = BuildingSpec & { gate: number; hostel?: SignSpec }
+/** Independent houses — Gokulam's signature: two-storey homes behind gates, many let to yoga students.
+ *  Gokulam's backpacker hostels are houses like these, so two real ones stand in on the north side
+ *  (the walk guide says where each really is). */
+export const BUNGALOWS: Bungalow[] = [
+  {
+    x: -36, z: -18, rot: 0, w: 11, d: 9, floors: 2, wall: C.WALL_POWDER, accent: C.TERRACOTTA, tanks: 1, balconies: 'all', seed: 301, gate: -33,
+    hostel: { title: 'ZOSTEL MYSORE', sub: 'BACKPACKER HOSTEL · DORMS · ROOFTOP', bg: C.FLAME, fg: '#FFF6E5' },
+  },
+  {
+    x: -21.5, z: -18, rot: 0, w: 11, d: 9, floors: 3, wall: '#E9D8B4', accent: C.SILK_MAROON, tanks: 1, balconies: 'alt', seed: 302, gate: -18.5,
+    hostel: { title: 'PALACE HOSTEL', sub: 'BY BORRBO · DORMS · YOGA ROOM · TERRACE', bg: '#2B2F45', fg: C.WALL_BUTTER },
+  },
   { x: -15, z: -32, rot: H, w: 10, d: 9, floors: 2, wall: C.WALL_BUTTER, accent: C.TERRACOTTA, tanks: 1, balconies: 'all', seed: 303, gate: -29 },
   { x: 36, z: -18, rot: 0, w: 11, d: 9, floors: 2, wall: C.WALL_MINT, accent: C.WALL_WHITE, tanks: 1, balconies: 'alt', seed: 304, gate: 38.5 },
+]
+
+/** Where a front-facing bungalow's compound wall (and its gate) stands. */
+export const gateLine = (b: Bungalow) => b.z + b.d / 2 + 2.4
+export const ZOSTEL = BUNGALOWS[0]
+export const BORRBO = BUNGALOWS[1]
+/** Rental bikes on the footpath outside each hostel gate, nose to the wall: [x, z, colour]. */
+export const HOSTEL_BIKES: [number, number, string][] = [
+  [ZOSTEL.gate - 2.4, gateLine(ZOSTEL) + 0.95, '#2E6FA3'],
+  [ZOSTEL.gate - 3.1, gateLine(ZOSTEL) + 0.95, C.FLAME],
+  [BORRBO.gate - 2.4, gateLine(BORRBO) + 0.95, '#2F6B4F'],
 ]
 
 /** Blocks that frame the streets — not hero buildings. */
@@ -162,6 +183,7 @@ for (const b of BUNGALOWS) {
   }
 }
 for (const b of GOKULAM_FILLERS) footprint(b.x, b.z, b.w, b.d, b.rot)
+for (const [x, z] of HOSTEL_BIKES) box(x - 0.3, x + 0.3, z - 0.85, z + 0.85, 0, 1.2)
 for (const c of GOKULAM_COLLEGES) collegeColliders(gokulamColliders, c)
 box(-11.8, -10.8, 11.95, 12.95, 0, 1.2) // the yoga-mat basket
 for (const t of GOKULAM_TREES) {

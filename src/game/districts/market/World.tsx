@@ -8,12 +8,12 @@ import { BASE } from '../../layout'
 import { applyRoomLight, glassMat, lampMat, mat, texMat } from '../../materials'
 import { cyl, gable, plane, rbox, sphere } from '../../geometry'
 import { asphaltTex, paverTex, repeated, rng, roofTileTex, type SignSpec } from '../../textures'
-import { Awning, Box, Cyl, Shutter, Sign, Tank, type V3 } from '../../world/kit'
+import { Awning, Box, Cyl, Door, Parapet, Pot, Shutter, Sign, Tank, Win, type V3 } from '../../world/kit'
 import { Gulmohar, RainTree } from '../../world/Trees'
 import { Background } from '../../world/Background'
 import { StaticMerge } from '../../world/StaticMerge'
 import { Portal } from '../../world/Portal'
-import { Scooter } from '../../world/Props'
+import { Bicycle, Scooter } from '../../world/Props'
 import { KerbLines } from '../gokulam/World'
 import {
   mkColliders,
@@ -29,6 +29,9 @@ import {
   PLAZA,
   POTS,
   ROAD,
+  ROAMBAY,
+  ROAMBAY_BIKES,
+  XPLOREST,
   SCOOTERS,
   SHOP_FRONT,
   STALLS,
@@ -655,6 +658,96 @@ function HouseRow({ x0, x1, front, face, seed }: { x0: number; x1: number; front
   )
 }
 
+// --- the two hostels at the east end (really on Dewans Road) ---------------------------------------
+
+const OCHRE_WALL = '#EBCB8B'
+const LIME = '#F7F1E3'
+const SHUTTER_GREEN = '#2F6B4F'
+
+/** Roambay Hostels: an old two-storey house, symmetrical, with a red door under a small portico. Faces −Z. */
+function Roambay() {
+  const { x, w } = ROAMBAY
+  const H = 7.4
+  const balusters = Math.floor((w - 1.4) / 0.42)
+  return (
+    <group position={[x, BASE, SHOP_FRONT + 0.4]} rotation={[0, Math.PI, 0]}>
+      <Box s={[w - 0.06, H, 10]} p={[0, H / 2, -5]} c={OCHRE_WALL} />
+      <Box s={[w, 0.55, 0.3]} p={[0, 0.275, 0.1]} c="#B98F5A" />
+      <Box s={[w + 0.1, 0.24, 0.36]} p={[0, 3.6, 0.12]} c={LIME} />
+      <Box s={[w + 0.2, 0.32, 0.5]} p={[0, H - 0.1, 0.2]} c={LIME} />
+      {/* balustraded parapet with corner pedestals */}
+      <Box s={[w, 0.1, 0.24]} p={[0, H + 0.11, 0.05]} c={LIME} />
+      {Array.from({ length: balusters }, (_, i) => (
+        <Box key={i} s={[0.11, 0.5, 0.11]} p={[-w / 2 + 0.7 + (i + 0.5) * ((w - 1.4) / balusters), H + 0.41, 0.05]} c={LIME} shadow={false} />
+      ))}
+      <Box s={[w + 0.1, 0.12, 0.3]} p={[0, H + 0.72, 0.05]} c={LIME} />
+      {[-1, 1].map((sx) => (
+        <Box key={sx} s={[0.55, 0.95, 0.5]} p={[sx * (w / 2 - 0.27), H + 0.4, 0.05]} c={LIME} />
+      ))}
+      <Box s={[3.0, 0.8, 0.3]} p={[0, H + 1.15, 0.05]} c={LIME} />
+      <Box s={[3.3, 0.14, 0.4]} p={[0, H + 1.6, 0.05]} c="#B98F5A" />
+      {/* the red door, a step, and the portico over it */}
+      <Box s={[2.4, 0.14, 0.6]} p={[0, 0.07, 0.3]} c="#C9B79A" />
+      <Door p={[0, 0.14, 0]} w={1.5} h={2.6} c="#A8322B" frame={LIME} />
+      {[-1.35, 1.35].map((px) => (
+        <group key={px}>
+          <Cyl rt={0.15} rb={0.18} h={2.95} p={[px, 1.6, 0.75]} c={LIME} rough={0.6} />
+          <Box s={[0.42, 0.14, 0.42]} p={[px, 0.07, 0.75]} c={LIME} />
+          <Box s={[0.42, 0.16, 0.42]} p={[px, 3.12, 0.75]} c={LIME} />
+        </group>
+      ))}
+      <Box s={[3.4, 0.24, 1.15]} p={[0, 3.3, 0.5]} c={LIME} />
+      <Sign
+        p={[0, 4.18, 0.06]}
+        w={4.4}
+        h={0.74}
+        spec={{ title: 'ROAMBAY HOSTELS', sub: 'BACKPACKERS · DORMS · LIBRARY', bg: '#7A2E2A', fg: '#F4E3B0' }}
+        frame="#5A3A22"
+        depth={0.08}
+      />
+      {/* tall windows with green shutters, below; plainer ones above */}
+      {[-4.4, -2.75, 2.75, 4.4].map((wx) => (
+        <group key={wx}>
+          <Win p={[wx, 1.85, 0]} w={0.95} h={1.9} frame={LIME} grille shade={false} />
+          {[-1, 1].map((sx) => (
+            <Box key={sx} s={[0.44, 1.9, 0.05]} p={[wx + sx * 0.78, 1.85, 0.03]} c={SHUTTER_GREEN} shadow={false} />
+          ))}
+        </group>
+      ))}
+      {[-4.4, -1.4, 1.4, 4.4].map((wx) => (
+        <Win key={wx} p={[wx, 5.45, 0]} w={1.0} h={1.6} frame={LIME} shadeColor="#B98F5A" curtain={wx < 0 ? '#E9E4DA' : null} />
+      ))}
+      {[-2.15, 2.15].map((px) => (
+        <Pot key={px} p={[px, 0, 0.45]} s={1.15} />
+      ))}
+    </group>
+  )
+}
+
+/** Xplorest: a plain three-storey block across the lane. Faces +Z. */
+function Xplorest() {
+  const { x, w } = XPLOREST
+  const FH = 3.2
+  return (
+    <group position={[x, BASE, MARKET_FRONT]}>
+      <Box s={[w - 0.06, FH * 3, 10]} p={[0, (FH * 3) / 2, -5]} c="#DCE3E6" />
+      {[1, 2].map((f) => (
+        <Box key={f} s={[w + 0.16, 0.22, 0.34]} p={[0, f * FH, 0.1]} c={LIME} />
+      ))}
+      <group position={[0, 0, -5]}>
+        <Parapet w={w - 0.06} d={10} wall="#DCE3E6" trim={LIME} y={FH * 3} />
+        <Tank p={[w / 2 - 1.5, FH * 3, -3.2]} />
+      </group>
+      <Door p={[-2.5, 0, 0]} w={1.2} h={2.3} c="#1F4E8C" frame={LIME} />
+      <Win p={[1.1, 1.45, 0]} w={3.2} h={1.6} frame="#1F4E8C" shade={false} />
+      <Sign p={[0, 2.86, 0.06]} w={6.4} h={0.8} spec={{ title: 'XPLOREST', sub: 'BACKPACKERS HOSTEL', bg: '#1F4E8C', fg: '#FFF6E5' }} frame={LIME} depth={0.08} />
+      {[1, 2].map((f) =>
+        [-2, 2].map((wx) => <Win key={`${f}${wx}`} p={[wx, f * FH + 1.65, 0]} w={1.3} h={1.45} frame={LIME} curtain={(f + wx) % 3 === 0 ? '#D9846B' : null} />),
+      )}
+    </group>
+  )
+}
+
 function LampPost({ x, z }: { x: number; z: number }) {
   return (
     <group position={[x, BASE + 0.02, z]}>
@@ -728,9 +821,16 @@ export function MarketWorld() {
         <Hearth />
         <ChurumuriCart />
         <HouseRow x0={-70} x1={MARKET.x0} front={MARKET_FRONT} face={1} seed={71} />
-        <HouseRow x0={MARKET.x1} x1={70} front={MARKET_FRONT} face={1} seed={72} />
+        <HouseRow x0={MARKET.x1} x1={XPLOREST.x - XPLOREST.w / 2} front={MARKET_FRONT} face={1} seed={72} />
+        <Xplorest />
+        <HouseRow x0={XPLOREST.x + XPLOREST.w / 2} x1={70} front={MARKET_FRONT} face={1} seed={76} />
         <HouseRow x0={-70} x1={PLAZA.x0} front={SHOP_FRONT + 0.4} face={-1} seed={73} />
-        <HouseRow x0={mylari.x + mylari.w / 2} x1={70} front={SHOP_FRONT + 0.4} face={-1} seed={74} />
+        <HouseRow x0={mylari.x + mylari.w / 2} x1={ROAMBAY.x - ROAMBAY.w / 2} front={SHOP_FRONT + 0.4} face={-1} seed={74} />
+        <Roambay />
+        <HouseRow x0={ROAMBAY.x + ROAMBAY.w / 2} x1={70} front={SHOP_FRONT + 0.4} face={-1} seed={77} />
+        {ROAMBAY_BIKES.map(([bx, c]) => (
+          <Bicycle key={bx} x={bx} z={SHOP_FRONT - 0.5} rot={0} color={c} />
+        ))}
         {/* the plaza's back wall, and the houses behind it */}
         <Box s={[PLAZA.x1 - PLAZA.x0, 2.4, 0.4]} p={[(PLAZA.x0 + PLAZA.x1) / 2, BASE + 1.2, SHOP_FRONT + 7.2]} c={CREAM} />
         <Box s={[PLAZA.x1 - PLAZA.x0 + 0.2, 0.18, 0.6]} p={[(PLAZA.x0 + PLAZA.x1) / 2, BASE + 2.45, SHOP_FRONT + 7.2]} c={C.TERRACOTTA} />

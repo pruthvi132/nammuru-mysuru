@@ -1,5 +1,5 @@
 import { registerDistrict, type Surface } from '../active'
-import { CART, GATE, GURU, MARKET_FRONT, MK_PORTAL, MK_TREES, PLAZA, ROAD, SHOP_FRONT, STALLS, eatery, mkColliders, mkGround } from './layout'
+import { CART, GATE, ROAMBAY, XPLOREST, GURU, MARKET_FRONT, MK_PORTAL, MK_TREES, PLAZA, ROAD, SHOP_FRONT, STALLS, eatery, mkColliders, mkGround } from './layout'
 
 // Devaraja Market — Mysuru's old-town food lane: the market, Mysore Pak, butter dosa, pulao, Andhra meals.
 
@@ -28,6 +28,8 @@ registerDistrict({
     { x: eatery('hanumanthu').x + 1, z: front, r: 5.2, label: 'HOTEL HANUMANTHU' },
     { x: eatery('mylari').x, z: front, r: 4.8, label: 'VINAYAKA MYLARI' },
     { x: CART.x, z: CART.z, r: 3.2, label: 'CHURUMURI CART' },
+    { x: ROAMBAY.x, z: front - 0.6, r: 5, label: 'ROAMBAY HOSTELS' },
+    { x: XPLOREST.x, z: MARKET_FRONT + 2, r: 4.6, label: 'XPLOREST' },
   ],
   area: 'DEVARAJA MOHALLA',
   spawn: { x: -14, z: 1.2, face: Math.PI * 0.82 },

@@ -6,12 +6,12 @@ import { C, UI } from '@/lib/palette'
 import { BASE } from '../../layout'
 import { mat, texMat } from '../../materials'
 import { plane, rbox } from '../../geometry'
-import { asphaltTex, fontVar, grassTex, paverTex, repeated, rng, stripeTex, useFontsReady } from '../../textures'
+import { asphaltTex, fontVar, grassTex, paverTex, repeated, rng, stripeTex, useFontsReady, type SignSpec } from '../../textures'
 import { Box, Cyl, Door, Pot, Sign, Win } from '../../world/kit'
 import { Building } from '../../world/Building'
 import { CompoundWall } from '../../world/CompoundWall'
 import { Bench, Railing } from '../../world/Park'
-import { Scooter } from '../../world/Props'
+import { Bicycle, Scooter } from '../../world/Props'
 import { ShopUnit } from '../../world/ShopRow'
 import { Bush, Gulmohar, RainTree } from '../../world/Trees'
 import { Background } from '../../world/Background'
@@ -28,7 +28,9 @@ import {
   GOKULAM_SHOPS,
   GOKULAM_SHOP_Z,
   GOKULAM_TREES,
+  HOSTEL_BIKES,
   MAIN,
+  ZOSTEL,
   MEDIAN,
   MEDIAN_GAP,
   MURAL,
@@ -432,6 +434,50 @@ function Bungalow(b: (typeof BUNGALOWS)[number]) {
         </group>
       ))}
       <Bush p={front ? [span[0] + 1.2, BASE + 1.3, wallAt + 0.3] : [wallAt + 0.3, BASE + 1.3, span[0] + 1.2]} s={1.15} seed={b.seed + 7} flower={C.BOUGAIN} />
+      {b.hostel && front && <HostelArch x={b.gate} z={wallAt} spec={b.hostel} frame={b.accent ?? C.TERRACOTTA} />}
+    </>
+  )
+}
+
+/** A hostel's name on an arch over the gate, high enough to walk under. */
+function HostelArch({ x, z, spec, frame }: { x: number; z: number; spec: SignSpec; frame: string }) {
+  return (
+    <group position={[x, BASE, z]}>
+      {[-1.3, 1.3].map((v) => (
+        <Box key={v} s={[0.1, 1.45, 0.1]} p={[v, 2.02 + 0.72, 0]} c={C.GRILLE} metal={0.4} rough={0.5} grade={false} />
+      ))}
+      <Sign p={[0, 3.12, 0]} w={3.1} h={0.66} spec={spec} frame={frame} depth={0.08} />
+    </group>
+  )
+}
+
+/** Zostel's lawn inside the compound, and its rooftop: an umbrella and a few stools. */
+function ZostelExtras() {
+  const b = ZOSTEL
+  const front = b.z + b.d / 2
+  const wallAt = front + 2.4
+  const umbrella = useMemo(() => {
+    const m = new THREE.MeshStandardMaterial({ map: repeated(stripeTex('#FFF6E5', C.FLAME), 6, 1), roughness: 0.85, side: THREE.DoubleSide })
+    return { m, g: new THREE.CylinderGeometry(0.05, 1.2, 0.42, 24, 1, true) }
+  }, [])
+  const H = b.floors * 3.2
+  const x0 = b.x - b.w / 2 - 0.85
+  const x1 = b.x + b.w / 2 + 0.85
+  return (
+    <>
+      {[
+        [x0, b.gate - 0.7],
+        [b.gate + 0.7, x1],
+      ].map(([a, c]) => (
+        <Box key={a} s={[c - a, 0.05, wallAt - front - 0.3]} p={[(a + c) / 2, BASE + 0.025, (front + wallAt) / 2]} c={C.GRASS} rough={0.95} shadow={false} />
+      ))}
+      <group position={[b.x + b.w / 2 - 1.6, BASE + H, front - 1.4]}>
+        <Cyl rt={0.03} h={2.1} p={[0, 1.05, 0]} c="#2B2F45" metal={0.4} rough={0.5} grade={false} />
+        <mesh geometry={umbrella.g} material={umbrella.m} position={[0, 2.2, 0]} castShadow receiveShadow />
+        {[0.6, 2.7, 4.8].map((a) => (
+          <Cyl key={a} rt={0.17} h={0.45} p={[Math.sin(a) * 0.75, 0.225, Math.cos(a) * 0.75]} c={C.WOOD} rough={0.7} />
+        ))}
+      </group>
     </>
   )
 }
@@ -463,6 +509,10 @@ export function GokulamWorld() {
           t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} />,
         )}
         <YogaMats />
+        <ZostelExtras />
+        {HOSTEL_BIKES.map(([x, z, c]) => (
+          <Bicycle key={x} x={x} z={z} rot={Math.PI} color={c} />
+        ))}
         <Scooter x={-31} z={-9.8} rot={Math.PI / 2} color={C.WALL_POWDER} />
         <Scooter x={19.6} z={-10} rot={Math.PI + 0.1} color={C.FLAME} />
         {/* Chamundi Hill closes the view down 4th Cross */}

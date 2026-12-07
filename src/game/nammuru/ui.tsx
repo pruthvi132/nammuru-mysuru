@@ -244,6 +244,7 @@ const FILTERS: { id: 'all' | Place['kind']; label: string }[] = [
   { id: 'food', label: 'FOOD' },
   { id: 'street', label: 'STREET' },
   { id: 'nature', label: 'NATURE' },
+  { id: 'stay', label: 'STAY' },
 ]
 
 function WalkGuide() {

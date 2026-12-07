@@ -55,6 +55,16 @@ export const SCOOTERS: [number, number, string][] = [
 /** Ledges either side of the gate passage where the flower sellers keep their baskets. */
 export const LEDGE = 0.95
 
+/** Two backpacker hostels that are really neighbours on Dewans Road, a short auto ride away; the game sets them
+ *  facing each other at the lane's east end. Roambay is an old house with a portico; Xplorest a plain three-storey block. */
+export const ROAMBAY = { x: 37, w: 12 }
+export const XPLOREST = { x: 39.5, w: 8 }
+/** Roambay's bikes on the footpath, nose to the wall: [x, colour]. */
+export const ROAMBAY_BIKES: [number, string][] = [
+  [ROAMBAY.x - 3.6, '#2E6FA3'],
+  [ROAMBAY.x - 4.3, '#C4252F'],
+]
+
 export const MK_PORTAL = { x: -36, z: 10.5, face: Math.PI }
 /** The portal's plaza between the street's west end and GTR. */
 export const PLAZA = { x0: -46, x1: -27 }
@@ -113,6 +123,10 @@ for (const s of [-1, 1]) {
   box(edge, edge - s * LEDGE, MARKET_FRONT - 3.2, MARKET_FRONT, 0, 0.7)
 }
 for (const [x, z] of SCOOTERS) box(x - 0.3, x + 0.3, z - 0.65, z + 0.75, 0, 1.3)
+// Roambay's portico pillars and pots, and its bikes
+for (const px of [-1.35, 1.35]) box(ROAMBAY.x + px - 0.25, ROAMBAY.x + px + 0.25, SHOP_FRONT - 0.65, SHOP_FRONT + 0.4, 0, 3.4)
+for (const px of [-2.15, 2.15]) box(ROAMBAY.x + px - 0.25, ROAMBAY.x + px + 0.25, SHOP_FRONT - 0.3, SHOP_FRONT + 0.4, 0, 1)
+for (const [x] of ROAMBAY_BIKES) box(x - 0.3, x + 0.3, SHOP_FRONT - 1.4, SHOP_FRONT + 0.4, 0, 1.2)
 box(CART.x - 1.3, CART.x + 1.3, CART.z - 0.7, CART.z + 0.7, 0, 2.2)
 box(POTS.x - 1.4, POTS.x + 1.4, POTS.z - 0.7, POTS.z + 0.7, 0, 1.6)
 for (const t of MK_TREES) {

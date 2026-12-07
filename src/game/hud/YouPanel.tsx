@@ -9,6 +9,8 @@ import { isTyping, requestLook } from '../player/input'
 import { useGame } from '../store'
 import { HOSTED } from '@/lib/hosting'
 import { useCanSetStatus } from './StatusEditor'
+import { Wardrobe, openWardrobe } from './Wardrobe'
+import { closeWardrobe, useWardrobe } from '../wardrobe'
 
 // THE YOU PANEL — one panel, three tabs: PROFILE (V) · STATUS (N) · INVITES (I).
 // Opened from your tag bottom-right, the keys, the pause menu or the missions. design.md §10.6: the same
@@ -43,6 +45,7 @@ export function openYou(tab: YouTab) {
     ob.setStep(1)
     return g.startCreate()
   }
+  closeWardrobe()
   if (youTab(g)) switchedAt = performance.now()
   if (tab === 'profile') g.setProfileOpen(true)
   else if (tab === 'status') g.setStatusOpen(true)
@@ -50,6 +53,7 @@ export function openYou(tab: YouTab) {
 }
 
 export function closeYou() {
+  closeWardrobe()
   useGame.setState({
     profileOpen: false,
     statusOpen: false,
@@ -143,16 +147,21 @@ export function ProfilePanel() {
   const open = useGame((s) => s.profileOpen && s.phase === 'play')
   const me = useDirectory((s) => s.me)
   const net = useNet((s) => s.status)
+  const dressing = useWardrobe((s) => s.open)
   useYouKeys()
 
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
+      const wardrobe = useWardrobe.getState().open
       if (e.code === 'Escape') {
         e.preventDefault()
         e.stopPropagation()
-        closeYou()
+        // in the wardrobe, Esc puts your old look back and returns to the profile
+        if (wardrobe) closeWardrobe()
+        else closeYou()
       }
+      if (wardrobe) return
       if (e.code === 'Enter' && !e.repeat && !(e.target as HTMLElement).closest('button')) {
         e.preventDefault()
         edit(1)
@@ -163,6 +172,7 @@ export function ProfilePanel() {
   }, [open])
 
   if (!open || !me) return null
+  if (dressing) return <Wardrobe />
 
   const live = me.status === 'approved'
   const elsewhere = live && net === 'replaced'
@@ -170,7 +180,6 @@ export function ProfilePanel() {
   const links = [me.portfolio && host(me.portfolio), me.linkedin && 'LinkedIn', me.x && `@${me.x.replace(/^@/, '')}`].filter(Boolean) as string[]
 
   const rows: { label: string; value: string | null; step: number }[] = [
-    { label: 'LOOK', value: getCharacter(me.character).name, step: 0 },
     {
       label: 'WHO YOU ARE',
       value: [me.role, me.company].filter(Boolean).join(' · ') + (me.open_to_work ? ' · Open to work' : ''),
@@ -188,6 +197,17 @@ export function ProfilePanel() {
       <p className={`you-p-state${live && !elsewhere ? ' you-p-state--live' : ''}`}>
         <span className="np-dot" /> {state}
       </p>
+
+      <button className="you-look" onClick={openWardrobe}>
+        <span className="you-look-swatch" style={{ background: getCharacter(me.character).accent }} />
+        <span className="you-look-text">
+          <span className="cr-label">YOUR LOOK</span>
+          <span className="you-look-name">{getCharacter(me.character).name}</span>
+        </span>
+        <span className="you-look-go slant">
+          <span className="unslant">CHANGE LOOK ▸</span>
+        </span>
+      </button>
 
       <div className="you-rows">
         {rows.map((r) => (

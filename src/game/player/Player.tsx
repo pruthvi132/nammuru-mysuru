@@ -21,6 +21,7 @@ import { useAccess } from '../access'
 import { DraftPlate } from '../hud/DraftPlate'
 import { MyStatusBubble } from '../hud/MyStatusBubble'
 import { footstep } from '../audio/footsteps'
+import { useWardrobe } from '../wardrobe'
 
 const RADIUS = 0.38
 const spawnOf = () => new THREE.Vector3(active.def.spawn.x, 0, active.def.spawn.z)
@@ -55,7 +56,9 @@ export function Player() {
   // Guests are invisible; members are themselves. While becoming visible, your ghost waits
   // behind the gate (and the email step) and you take shape from "pick your look" onward.
   const shaping = !!me || (gateStage === 'steps' && stepsFor(gatePath)[step] !== 'email')
-  const characterId = phase === 'create' && shaping ? draftCharacter : me ? me.character : 'invisible'
+  // in the wardrobe you wear whatever you're trying on
+  const trying = useWardrobe((s) => (s.open ? s.pick : null))
+  const characterId = phase === 'create' && shaping ? draftCharacter : me ? (trying ?? me.character) : 'invisible'
   const charRef = useRef(characterId)
   charRef.current = characterId
   const avatar = useRef<AvatarState>({ mode: 'idle', speed: 0, waveUntil: 0 })
@@ -73,6 +76,8 @@ export function Player() {
     manual: false,
     repathT: 0,
     lookAt: new THREE.Vector3(6, 3, -4),
+    dressing: false,
+    dressYaw: 0,
     landmarkT: 0,
     initialised: false,
   })
@@ -125,8 +130,12 @@ export function Player() {
     const tracking = game.trackId ? bodies.get(game.trackId) : undefined
     const stage = tracking ? game.trackStage : null
     const cinematic = stage === 'fly' || stage === 'hold'
-    const play = game.phase === 'play' && !talking && !game.searchOpen && !game.paused && !cinematic && !game.portalOpen && !game.travel
+    // the wardrobe: you stand still and turn round to face the camera, which comes round in front of you
+    const dressing = game.phase === 'play' && game.profileOpen && useWardrobe.getState().open
+    const play = game.phase === 'play' && !talking && !game.searchOpen && !game.paused && !cinematic && !game.portalOpen && !game.travel && !dressing
     const select = game.phase === 'create'
+    if (dressing && !s.dressing) s.dressYaw = Math.atan2(s.camPos.x - s.pos.x, s.camPos.z - s.pos.z)
+    s.dressing = dressing
     if (game.district !== s.district) {
       // arrived in a district: step out of its portal (or start at its spawn)
       const first = s.district === ''
@@ -241,6 +250,7 @@ export function Player() {
     if (speed > 0.15) s.facing = dampAngle(s.facing, Math.atan2(s.vel.x, s.vel.z), 12, dt)
     else if (talking) s.facing = dampAngle(s.facing, Math.atan2(talking.x - s.pos.x, talking.z - s.pos.z), 8, dt)
     else if (select) s.facing = dampAngle(s.facing, 0, 5, dt) // face the camera on the select screen
+    else if (dressing) s.facing = dampAngle(s.facing, s.dressYaw, 6, dt)
     else if (play && since < 1.6) s.facing = dampAngle(s.facing, Math.PI + yaw, 5, dt) // turn to face the street
     root.current.position.copy(s.pos)
     root.current.rotation.y = s.facing
@@ -296,6 +306,20 @@ export function Player() {
       s.camPos.lerp(v.goal, 1 - Math.exp(-4 * dt))
       s.lookAt.lerp(v.head, 1 - Math.exp(-5 * dt))
       camera.fov = damp(camera.fov, 46, 4, dt)
+      camera.updateProjectionMatrix()
+    } else if (dressing) {
+      // the wardrobe: in front of you, a little above; on a portrait phone you sit above the look bar
+      const portrait = camera.aspect < 1
+      // (looking at your knees, not your face, keeps all of you above the bar)
+      v.head.set(s.pos.x, s.pos.y + (portrait ? 0.55 : 0.6), s.pos.z)
+      v.dir.set(Math.sin(s.dressYaw), portrait ? 0.32 : 0.22, Math.cos(s.dressYaw)).normalize()
+      const want = portrait ? 4.6 : 4.4
+      const hit = rayDistance(v.head, v.dir, want + 0.4)
+      v.goal.copy(v.head).addScaledVector(v.dir, Math.max(1.4, Math.min(want, hit - 0.35)))
+      v.goal.y = Math.max(v.goal.y, active.def.ground(v.goal.x, v.goal.z) + 0.9)
+      s.camPos.lerp(v.goal, 1 - Math.exp(-3.5 * dt))
+      s.lookAt.lerp(v.head, 1 - Math.exp(-4 * dt))
+      camera.fov = damp(camera.fov, 44, 3, dt)
       camera.updateProjectionMatrix()
     } else if (select) {
       // character-select framing: hero on the right, junction + metro behind

@@ -306,6 +306,24 @@ export async function submitProfile(): Promise<{ ok: boolean; error?: string }> 
   return { ok: true }
 }
 
+/** The wardrobe's save: just your look. On the web that's one column; the hosted build saves the whole card. */
+export async function saveLook(character: string): Promise<{ ok: boolean; error?: string }> {
+  const me = useDirectory.getState().me
+  const ob = useOnboarding.getState()
+  if (HOSTED || !me) {
+    ob.fromProfile()
+    ob.patch({ character, gender: genderOf(character) ?? ob.draft.gender })
+    return submitProfile()
+  }
+  if (!supabase) return { ok: false, error: 'Sign-in isn’t configured yet.' }
+  const { error } = await supabase.from('profiles').update({ character }).eq('id', me.id)
+  if (error) return { ok: false, error: error.message }
+  // the draft follows, so editing the rest of your profile starts from the look you're wearing
+  ob.patch({ character, gender: genderOf(character) ?? ob.draft.gender })
+  await refreshDirectory()
+  return { ok: true }
+}
+
 /**
  * Invite path, after sign-in: re-check + use the code, publish the profile (approved,
  * no review) and receive your own codes — one transaction on the server.
