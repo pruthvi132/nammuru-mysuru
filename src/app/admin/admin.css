@@ -99,7 +99,7 @@
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.04em;
-  box-shadow: 0 5px 0 #a8341c, 0 8px 0 rgba(12, 14, 22, 0.5);
+  box-shadow: 0 5px 0 #a8341c, 0 8px 0 rgba(16, 10, 14, 0.5);
 }
 
 .adm-err {
@@ -199,7 +199,7 @@
 }
 
 .adm-tab--on em {
-  background: rgba(28, 31, 43, 0.16);
+  background: rgba(34, 23, 31, 0.16);
 }
 
 .adm-tab--alert:not(.adm-tab--on) em {
@@ -387,7 +387,7 @@
 
 .adm-who {
   padding: 20px 22px;
-  background: rgba(12, 14, 22, 0.25);
+  background: rgba(16, 10, 14, 0.25);
 }
 
 .adm-status {
@@ -674,7 +674,7 @@
 .adm-inv-note {
   height: 38px;
   font-size: 14px;
-  background: rgba(12, 14, 22, 0.35);
+  background: rgba(16, 10, 14, 0.35);
 }
 
 .adm-inv-row .adm-chip {

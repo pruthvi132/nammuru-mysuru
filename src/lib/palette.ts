@@ -72,8 +72,8 @@ export const C = {
 } as const
 
 export const UI = {
-  INK: '#1C1F2B',
-  INK_SOFT: '#2A2F40',
+  INK: '#22171F',
+  INK_SOFT: '#33232E',
   CREAM: '#FFF6E5',
   SAFFRON: '#FFB020',
   ACTION: '#FF5A36',

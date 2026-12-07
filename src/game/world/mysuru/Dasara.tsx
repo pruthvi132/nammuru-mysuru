@@ -79,7 +79,7 @@ export function TrinTrinDock({ p, rot = 0, n = 5 }: { p: V3; rot?: number; n?: n
       <group position={[-(n * 0.75) / 2 - 0.4, BASE, -0.2]}>
         <Box s={[0.5, 1.6, 0.4]} p={[0, 0.8, 0]} c="#2F6B4F" />
         <Box s={[0.36, 0.3, 0.05]} p={[0, 1.25, 0.22]} c="#9FC3CE" grade={false} shadow={false} />
-        <Sign p={[0, 2.05, 0]} w={1.4} h={0.55} spec={{ title: 'TRIN TRIN', kn: 'ಟ್ರಿನ್ ಟ್ರಿನ್', sub: 'PUBLIC BICYCLE', bg: '#F2C230', fg: '#1C1F2B' }} frame="#2F6B4F" depth={0.04} />
+        <Sign p={[0, 2.05, 0]} w={1.4} h={0.55} spec={{ title: 'TRIN TRIN', kn: 'ಟ್ರಿನ್ ಟ್ರಿನ್', sub: 'PUBLIC BICYCLE', bg: '#F2C230', fg: '#22171F' }} frame="#2F6B4F" depth={0.04} />
       </group>
       {Array.from({ length: n }, (_, i) => {
         const x = -((n - 1) * 0.75) / 2 + i * 0.75

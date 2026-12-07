@@ -207,14 +207,14 @@ export function Intro() {
             <div className="intro-kicker">YOU’RE INVITED</div>
             <h1>{inviter.name.split(' ')[0].toUpperCase()} INVITED YOU</h1>
             {inviter.role && <p className="intro-invite-role">{inviter.role}</p>}
-            <p>Walk the city of designers and builders. When you’re ready, you go live — no review.</p>
+            <p>Walk Mysuru with the people who are here. When you’re ready, you go live, no review.</p>
           </div>
         ) : (
           <div className="intro-title">
             <div className="intro-kicker">NAMMURU</div>
             <h1>MYSURU</h1>
             <p className="intro-kn" lang="kn">ನಮ್ಮೂರು ಮೈಸೂರು</p>
-            <p>Walk the palace city. Meet the people who build it.</p>
+            <p>Walk Mysuru before you arrive. Meet who’s here when you do.</p>
             {!me && <p className="intro-note">You’ll arrive invisible. Move in whenever you’re ready.</p>}
           </div>
         )}

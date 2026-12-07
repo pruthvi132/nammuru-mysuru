@@ -14,7 +14,7 @@ const Game = dynamic(() => import('@/game/Game'), {
         <div className="intro-kicker">NAMMURU</div>
         <h1>MYSURU</h1>
         <p className="intro-kn" lang="kn">ನಮ್ಮೂರು ಮೈಸೂರು</p>
-        <p>Walk the palace city. Meet the people who build it.</p>
+        <p>Walk Mysuru before you arrive. Meet who’s here when you do.</p>
       </div>
     </div>
   ),

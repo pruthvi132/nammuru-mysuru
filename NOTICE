@@ -1,0 +1,17 @@
+Nammuru Mysuru
+Copyright (C) 2026 Pruthvi
+
+Nammuru Mysuru is a modified version of People of City
+(https://github.com/peopleofcity/peopleofcity), Copyright (C) 2026 People of City,
+licensed under the GNU Affero General Public License, version 3 (see LICENSE).
+
+Modified from October 2026 onwards: the city was rebuilt as Mysuru (its districts,
+landmarks, walk guide, places to stay, looks and wardrobe, and interface), among other changes.
+The full history of changes is in this repository's git log.
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU Affero General Public License as published by the Free Software Foundation, either
+version 3 of the License, or (at your option) any later version. It is distributed WITHOUT
+ANY WARRANTY; see the License for details.
+
+Character models: CC0, by Quaternius (see public/models/CREDITS.md).

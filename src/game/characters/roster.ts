@@ -58,7 +58,7 @@ export const ROSTER: CharacterDef[] = [
     gender: 'f',
     alt: {
       file: modelUrl('/models/characters/rockstar.glb'),
-      colors: { Skin: SKIN.d, Black: INK, LightBlue: '#23262F', White: CREAM, Red_Dark: C.FLAME, Red: C.FLAME, Earrings: C.KERB_YELLOW, Eyebrows: HAIR, Eye: '#1C1F2B' },
+      colors: { Skin: SKIN.d, Black: INK, LightBlue: '#23262F', White: CREAM, Red_Dark: C.FLAME, Red: C.FLAME, Earrings: C.KERB_YELLOW, Eyebrows: HAIR, Eye: '#22171F' },
     },
     accent: C.FLAME,
     colors: { Skin: SKIN.b, Pink: C.FLAME, Black: INK, Grey: '#6B7083', Hair_Brown: HAIR, Brown: '#4A3A30' },
@@ -75,7 +75,7 @@ export const ROSTER: CharacterDef[] = [
       colors: { Skin: SKIN.b, White: '#1F8A70', Orange: INK, Grey: INK, Hair_Blond: HAIR, Hair_Brown: HAIR, Brown: '#3B302A' },
     },
     accent: '#1F8A70',
-    colors: { Skin: SKIN.a, Purple: '#1F8A70', White: CREAM, LightBlue: INK, Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    colors: { Skin: SKIN.a, Purple: '#1F8A70', White: CREAM, LightBlue: INK, Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
   },
   {
     id: 'founder',
@@ -86,7 +86,7 @@ export const ROSTER: CharacterDef[] = [
     gender: 'f',
     alt: {
       file: modelUrl('/models/characters/investor.glb'),
-      colors: { Skin: SKIN.a, Suit: C.BMTC_BLUE, Black: '#2B2D33', White: CREAM, Tie: C.KERB_YELLOW, Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+      colors: { Skin: SKIN.a, Suit: C.BMTC_BLUE, Black: '#2B2D33', White: CREAM, Tie: C.KERB_YELLOW, Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
     },
     accent: C.BMTC_BLUE,
     colors: { Skin: SKIN.d, Black: C.BMTC_BLUE, White: CREAM, Hair_Blond: HAIR, Hair_Brown: HAIR, Brown: '#2B2D33' },
@@ -124,7 +124,7 @@ export const ROSTER: CharacterDef[] = [
       Gold: C.KERB_YELLOW,
       Hair: HAIR,
       Eyebrows: HAIR,
-      Eye: '#1C1F2B',
+      Eye: '#22171F',
     },
   },
   {
@@ -136,7 +136,7 @@ export const ROSTER: CharacterDef[] = [
     gender: 'f',
     alt: {
       file: modelUrl('/models/characters/developer.glb'),
-      colors: { Skin: SKIN.c, Purple: C.TERRACOTTA, White: CREAM, LightBlue: '#4A4D55', Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+      colors: { Skin: SKIN.c, Purple: C.TERRACOTTA, White: CREAM, LightBlue: '#4A4D55', Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
     },
     accent: C.TERRACOTTA,
     colors: { Skin: SKIN.e, White: CREAM, Orange: C.TERRACOTTA, Grey: '#4A4D55', Hair_Blond: HAIR, Hair_Brown: HAIR, Brown: '#3B302A' },
@@ -162,7 +162,7 @@ export const ROSTER: CharacterDef[] = [
       LightBrown: C.WALL_BUTTER,
       Hair: HAIR,
       Eyebrows: HAIR,
-      Eye: '#1C1F2B',
+      Eye: '#22171F',
     },
   },
   {
@@ -186,7 +186,7 @@ export const ROSTER: CharacterDef[] = [
       Red: C.WALL_PINK,
       Earrings: C.KERB_YELLOW,
       Eyebrows: HAIR,
-      Eye: '#1C1F2B',
+      Eye: '#22171F',
     },
   },
   {
@@ -201,7 +201,7 @@ export const ROSTER: CharacterDef[] = [
       colors: { Skin: SKIN.b, Black: '#3A3F55', White: CREAM, Hair_Blond: HAIR, Hair_Brown: HAIR, Brown: '#23262F' },
     },
     accent: '#3A3F55',
-    colors: { Skin: SKIN.d, Suit: '#3A3F55', Black: '#23262F', White: CREAM, Tie: C.FLAME, Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    colors: { Skin: SKIN.d, Suit: '#3A3F55', Black: '#23262F', White: CREAM, Tie: C.FLAME, Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
   },
   {
     id: 'hero',
@@ -260,7 +260,7 @@ ROSTER.push(
     rig: 'modular',
     gender: 'm',
     accent: SILK_MAROON,
-    colors: { Skin: SKIN.a, Suit: '#F4ECDA', Black: '#F4ECDA', White: '#F4ECDA', Tie: SILK_GOLD, Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    colors: { Skin: SKIN.a, Suit: '#F4ECDA', Black: '#F4ECDA', White: '#F4ECDA', Tie: SILK_GOLD, Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
     extras: [{ kind: 'peta', c: SILK_MAROON, c2: SILK_GOLD }],
     alt: {
       file: modelUrl('/models/characters/formal_f.glb'),
@@ -276,7 +276,7 @@ ROSTER.push(
     rig: 'modular',
     gender: 'm',
     accent: '#C4252F',
-    colors: { Skin: SKIN.b, Purple: '#23262F', White: '#3A3F35', LightBlue: '#4A4D55', Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    colors: { Skin: SKIN.b, Purple: '#23262F', White: '#3A3F35', LightBlue: '#4A4D55', Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
     extras: [{ kind: 'capBack', c: '#C4252F' }, { kind: 'camera' }],
     alt: {
       file: modelUrl('/models/characters/creative.glb'),
@@ -291,7 +291,7 @@ ROSTER.push(
     rig: 'modular',
     gender: 'm',
     accent: '#1F4E8C',
-    colors: { Skin: SKIN.e, Skin_Darker: '#8A5A3E', White: '#F3EDE1', LightBlue: '#1F4E8C', Red_Dark: '#F2A51A', LightBrown: '#3E5C8A', Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    colors: { Skin: SKIN.e, Skin_Darker: '#8A5A3E', White: '#F3EDE1', LightBlue: '#1F4E8C', Red_Dark: '#F2A51A', LightBrown: '#3E5C8A', Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
     extras: [{ kind: 'backpack', c: '#C4252F', c2: '#23262F' }],
     alt: {
       file: modelUrl('/models/characters/creative.glb'),
@@ -307,7 +307,7 @@ ROSTER.push(
     rig: 'modular',
     gender: 'm',
     accent: '#7A5A3A',
-    colors: { Skin: SKIN.c, Suit: '#7A5A3A', Black: '#3B302A', White: '#F3EDE1', Tie: '#2F6B4F', Hair: '#3A3A3A', Eyebrows: '#3A3A3A', Eye: '#1C1F2B' },
+    colors: { Skin: SKIN.c, Suit: '#7A5A3A', Black: '#3B302A', White: '#F3EDE1', Tie: '#2F6B4F', Hair: '#3A3A3A', Eyebrows: '#3A3A3A', Eye: '#22171F' },
     extras: [{ kind: 'glasses', c: '#3B302A' }],
     alt: {
       file: modelUrl('/models/characters/founder.glb'),
@@ -324,7 +324,7 @@ ROSTER.push(
     gender: 'm',
     accent: '#E07A1F',
     hide: ['Backpack'],
-    colors: { Skin: SKIN.a, Green: '#F3EDE1', LightGreen: '#F3EDE1', Brown: '#E07A1F', Brown2: '#3B302A', Black: '#F3EDE1', Grey: '#E07A1F', Gold: SILK_GOLD, Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    colors: { Skin: SKIN.a, Green: '#F3EDE1', LightGreen: '#F3EDE1', Brown: '#E07A1F', Brown2: '#3B302A', Black: '#F3EDE1', Grey: '#E07A1F', Gold: SILK_GOLD, Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
     extras: [{ kind: 'mat', c: '#7A3E8E' }],
     alt: {
       file: modelUrl('/models/characters/adventurer_f.glb'),
@@ -340,7 +340,7 @@ ROSTER.push(
     rig: 'modular',
     gender: 'm',
     accent: '#E8B21C',
-    colors: { Skin: SKIN.d, Skin_Darker: '#7A4A30', White: '#F3EDE1', LightBlue: '#2B2F45', Red_Dark: '#E8B21C', LightBrown: '#5A6B8A', Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    colors: { Skin: SKIN.d, Skin_Darker: '#7A4A30', White: '#F3EDE1', LightBlue: '#2B2F45', Red_Dark: '#E8B21C', LightBrown: '#5A6B8A', Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
     extras: [{ kind: 'beret', c: '#C4252F' }],
     alt: {
       file: modelUrl('/models/characters/founder.glb'),
@@ -356,7 +356,7 @@ ROSTER.push(
     rig: 'modular',
     gender: 'm',
     accent: '#2E9E6B',
-    colors: { Skin: SKIN.e, Purple: '#2E9E6B', White: '#F3EDE1', LightBlue: '#23262F', Hair: HAIR, Eyebrows: HAIR, Eye: '#1C1F2B' },
+    colors: { Skin: SKIN.e, Purple: '#2E9E6B', White: '#F3EDE1', LightBlue: '#23262F', Hair: HAIR, Eyebrows: HAIR, Eye: '#22171F' },
     extras: [{ kind: 'helmet', c: '#F2A51A', c2: '#23262F' }],
     alt: {
       file: modelUrl('/models/characters/creative.glb'),

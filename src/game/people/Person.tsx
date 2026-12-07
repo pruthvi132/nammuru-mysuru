@@ -94,7 +94,7 @@ export function Person({ p }: { p: Profile }) {
     [],
   )
   const markerEdge = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: '#1C1F2B', depthTest: false, transparent: true, toneMapped: false, side: THREE.BackSide }),
+    () => new THREE.MeshBasicMaterial({ color: '#22171F', depthTest: false, transparent: true, toneMapped: false, side: THREE.BackSide }),
     [],
   )
   const ringMat = useMemo(

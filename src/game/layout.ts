@@ -157,7 +157,7 @@ export const COLLEGES: CollegeSpec[] = [
   },
   {
     id: 'cava', x: -31.5, z: 14, rot: Math.PI, w: 13, d: 11, floors: 2, style: 'art', wall: C.HERITAGE_CREAM,
-    sign: { title: 'CAVA', kn: 'ಚಾಮರಾಜೇಂದ್ರ ದೃಶ್ಯಕಲಾ ಅಕಾಡೆಮಿ', sub: 'ACADEMY OF VISUAL ARTS · 1906', bg: '#1C1F2B', fg: C.TURMERIC },
+    sign: { title: 'CAVA', kn: 'ಚಾಮರಾಜೇಂದ್ರ ದೃಶ್ಯಕಲಾ ಅಕಾಡೆಮಿ', sub: 'ACADEMY OF VISUAL ARTS · 1906', bg: '#22171F', fg: C.TURMERIC },
     board: { lx: -4.8 },
   },
 ]
@@ -340,8 +340,8 @@ export const STREET_SIGNS = [
 ]
 
 export const POSTERS = [
-  { x: -12.6, z: -8.27, rot: 0, spec: { title: 'YOGA CLASSES', kn: 'ಯೋಗ ತರಗತಿ', sub: '6 AM · TOWN HALL GARDENS', bg: C.KERB_YELLOW, fg: '#1C1F2B' } },
-  { x: -10.6, z: -8.27, rot: 0, spec: { title: 'DESIGN MEETUP', sub: 'SAT 11 AM · ARAMANE TIFFIN ROOM', bg: '#1C1F2B', fg: '#FFB020' } },
+  { x: -12.6, z: -8.27, rot: 0, spec: { title: 'YOGA CLASSES', kn: 'ಯೋಗ ತರಗತಿ', sub: '6 AM · TOWN HALL GARDENS', bg: C.KERB_YELLOW, fg: '#22171F' } },
+  { x: -10.6, z: -8.27, rot: 0, spec: { title: 'DESIGN MEETUP', sub: 'SAT 11 AM · ARAMANE TIFFIN ROOM', bg: '#22171F', fg: '#FFB020' } },
   { x: -8.27, z: 16, rot: Math.PI / 2, spec: { title: 'VEENA CLASSES', kn: 'ವೀಣೆ ತರಗತಿ', sub: 'MYSORE BANI · ALL AGES', bg: C.SILK_MAROON, fg: C.SILK_GOLD } },
   { x: -8.27, z: 19.4, rot: Math.PI / 2, spec: { title: 'DASARA EXHIBITION', kn: 'ದಸರಾ ವಸ್ತುಪ್ರದರ್ಶನ', sub: 'EVERY EVENING · NEAR THE PALACE', bg: C.WALL_WHITE, fg: C.SIGN_RED } },
 ]

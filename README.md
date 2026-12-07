@@ -2,41 +2,27 @@
 
 # Nammuru Mysuru · ನಮ್ಮೂರು ಮೈಸೂರು
 
-### Walk the palace city. Meet the people who build it.
+### Walk Mysuru before you arrive. Meet who's here when you do.
 
 *Nammuru* is Kannada for "our town".
 
-A stylised 3D Mysuru you walk through in the browser. Every character is a real designer or builder. Find them around the Palace and in Gokulam, see what they're building, and say hi.
+A 3D Mysuru you walk through in the browser, on a laptop or a phone. Every place in it is real, with its story, a map, tickets and places to stay. The people are real too: see who's in town, what they're working on, and say hi.
 
 ![Palace Road at night, Sunday 7 PM: Amba Vilas lit up with bulbs at the end of the street](docs/mysuru/palace-lit.jpg)
 
 </div>
 
-Built on [People of City](FOUNDATION.md), the open foundation behind People of Bengaluru (AGPL-3.0). The engine, the people and the social layer are theirs; the city is Mysuru.
+## What makes it Mysuru
 
-## The city
-
-**Palace Quarter (Devaraja Mohalla)**, the first district:
-
-- **Amba Vilas, at the end of Palace Road.** Grey granite, pink marble domes, the gilded central tower, behind the fort wall and its gate, across an open maidan.
-- **The Sunday illumination.** The city runs on Mysuru's real clock. From 7 to 8 PM on Sundays the palace lights up, bulb by bulb, like the real one, and the HUD tells you to look down Palace Road.
-- **Dodda Gadiyara**, the clock tower in Town Hall Gardens. Its hands keep Mysuru time.
-- **Sayyaji Rao Road:** Iyengar's Bakery, Mysore Silk House, a sandalwood and agarbatti shop, Mysore Pak Stores, and the Aramane Tiffin Room on the corner.
-- **A flower and kumkum stall**, a corner of Devaraja Market: cones of kumkum and turmeric, marigolds, jasmine.
-- **A tonga** waiting on Palace Road.
-- **The 201 to Chamundi Hill** at the city bus stop.
-- **On the horizon:** Chamundi Hill with the temple gopura on top, and St Philomena's twin spires.
-- **College road.** Maharaja's College, Mysore Medical College and Maharani's College line Palace Road; CAVA (the Chamarajendra Academy of Visual Arts) is on Sayyaji Rao Road. Each has its name board out front, in Kannada and English.
-- **The college signpost** at Sayyaji Rao Circle points to the rest: University of Mysore, SJCE · JSS STU, NIE, VVCE, JSS Medical College, St Philomena's, Yuvaraja's, AIISH, SDMIMD, Amrita Mysuru.
-
-**Gokulam (3rd Stage)**, through the portal: 4th Cross is the engineering colleges' road, with VVCE (which really is in Gokulam 3rd Stage), SJCE and NIE. Also Banyan Brew, the Shala House (yoga at 6, co-working from 9), Hotel Annapoorna, an elaneeru stand, independent houses, and the mural wall: *MADE IN MYSURU · ನಿಧಾನವೇ ಪ್ರಧಾನ*.
-
-**Coming soon** in the portal: Vijayanagar, Manasagangotri (the University of Mysore campus), Chamundi Hill.
+- **It works before anyone's in it.** The walk guide tells one true story about every place, and each card opens the real place in Maps, with tickets (Chamundeshwari's sevas) and beds (nine backpacker hostels) where there are any.
+- **Built for arrivals.** Yoga students in Gokulam, backpackers, new college students and Dasara crowds are the ones who need a city and its people fast.
+- **It runs on Mysuru's clock.** The palace lights up on Sundays from 7 to 8 PM, bulb by bulb, and the HUD counts down to it.
+- **Five districts, through the portal:** the Palace Quarter, Gokulam, Devaraja Market, Manasagangotri and Kukkarahalli Lake, and Chamundi Hill.
 
 <table>
 <tr>
 <td><img src="docs/mysuru/palace-road-day.jpg" alt="Palace Road by day, the palace and fort gate at the end"></td>
-<td><img src="docs/mysuru/sayyaji-rao-road.jpg" alt="Shops on Sayyaji Rao Road: Iyengar's Bakery, Mysore Silk House, Gandhada Angadi"></td>
+<td><img src="docs/mysuru/kumkum-stall.jpg" alt="A kumkum and flower stall"></td>
 </tr>
 <tr>
 <td><img src="docs/mysuru/college-road.jpg" alt="Maharaja's and Maharani's College name boards on Palace Road"></td>
@@ -48,6 +34,14 @@ Built on [People of City](FOUNDATION.md), the open foundation behind People of B
 </tr>
 </table>
 
+## The city
+
+- **Palace Quarter (Devaraja Mohalla):** Amba Vilas at the end of Palace Road, Dodda Gadiyara keeping Mysuru time, Sayyaji Rao Road's shops, the colleges with their name boards, a tonga, and the 201 to Chamundi Hill.
+- **Gokulam:** the yoga quarter. The Shala House, Banyan Brew, VVCE and NIE, the mural wall, and five backpacker hostels behind their gates.
+- **Devaraja Market:** the market arcade and its flower sellers, Guru Sweet Mart, Mylari, Hanumanthu, RRR and GTR, the churumuri cart, and three more hostels at the lane's end.
+- **Manasagangotri:** Crawford Hall, SJCE and AIISH on University Road, the bund along Kukkarahalli Lake, and one more hostel past SJCE.
+- **Chamundi Hill:** the steps, Nandi, the temple and the view.
+
 ## Run it
 
 ```bash
@@ -55,7 +49,7 @@ npm install
 npm run dev            # http://localhost:3000
 ```
 
-It runs as a guest walk-through with sample residents, no backend needed.
+With no configuration it runs as a guest walk-through with sample residents.
 
 | URL flag | What it does |
 |---|---|
@@ -65,31 +59,31 @@ It runs as a guest walk-through with sample residents, no backend needed.
 
 Before sharing: `npm test && npx tsc --noEmit -p . && npm run build`
 
-## The people
+## Accounts, profiles and chat (Supabase)
 
-- **Without a database**, the residents are the fictional sample cast in `src/game/people/profiles.ts`. Put real people there (only people who've agreed), with `location: 'Palace Quarter'` or `'Gokulam'` and a `spot` or `path` to stand on.
-- **With Supabase**, real profiles, sign-in, connect and chat work. Follow [Getting started in FOUNDATION.md](FOUNDATION.md#getting-started): create a Supabase project, run `supabase/schema.sql`, copy `.env.example` to `.env.local`.
+1. Create a Supabase project and copy `.env.example` to `.env.local` with its URL, publishable key and secret key. The secret key is server-only: never commit it.
+2. In the SQL Editor, run `supabase/schema.sql` once (or `supabase db push` with the CLI).
+3. Under Authentication → Emails, make the Magic Link template show the code (`Your code is {{ .Token }}`): sign-in uses the six-digit code.
+4. Add yourself as a user (Authentication → Users → Add user, Auto Confirm), then make yourself an admin:
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
+   ```
+5. Open the admin at `http://admin.localhost:3000` (or `/admin`), issue invite codes, and use one yourself (`?invite=CODE`).
 
 ## Deploy
 
-1. Import this repo into [Vercel](https://vercel.com/new). It's a standard Next.js app.
-2. Optional: add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` in the project's environment variables for the social layer.
-3. When you have a domain, set it in `src/lib/site.ts` (`SITE_URL`, hosts) and `src/lib/server/env.ts` (`PRODUCTION_URL`). They're set to `nammuru-mysuru.vercel.app` for now.
+Import the repo into Vercel (a standard Next.js app), add the Supabase variables, and set your domain in `src/lib/site.ts` and `src/lib/server/env.ts`. It runs at [nammuru-mysuru.vercel.app](https://nammuru-mysuru.vercel.app).
 
-## Where Mysuru lives in the code
+## Where things live
 
 | | |
 |---|---|
-| Palace, fort, bulbs | `src/game/world/mysuru/Palace.tsx` |
-| Illumination schedule | `src/game/scene/illumination.ts` |
-| Chamundi Hill, St Philomena's | `src/game/world/mysuru/Skyline.tsx` |
-| Clock tower, stall, tonga | `src/game/world/mysuru/Street.tsx` |
-| Colleges, name boards, signpost | `src/game/world/mysuru/College.tsx`; which college stands where: `COLLEGES` in `src/game/layout.ts`, `GOKULAM_COLLEGES` in `src/game/districts/gokulam/layout.ts` |
-| Palace Quarter layout, signs | `src/game/layout.ts`, `src/game/districts/palace.ts` |
-| Gokulam | `src/game/districts/gokulam/` |
-| Districts list | `src/game/districts/registry.ts` |
-| Mysuru colours | `src/lib/palette.ts` (palace granite, silk, sandal, kumkum…) |
+| Districts | `src/game/districts/` (one folder each; the list is `registry.ts`) |
+| Walk guide, places, links | `src/game/nammuru/places.ts` |
+| Palace, illumination | `src/game/world/mysuru/Palace.tsx`, `src/game/scene/illumination.ts` |
+| Looks and the wardrobe | `src/game/characters/roster.ts`, `src/game/hud/Wardrobe.tsx` |
+| Mysuru colours | `src/lib/palette.ts` |
 
 ## License
 
-[AGPL-3.0](LICENSE), same as the foundation. If you run it as a public website, its source has to be public too. People of City asks that cities not use the People of City, People of Bengaluru or People of SF names or logos in a way that suggests they're official; see [SUBMISSIONS.md](SUBMISSIONS.md) to showcase this city to them.
+[AGPL-3.0](LICENSE). Nammuru Mysuru began from open-source code; the original copyright and what changed are in [NOTICE](NOTICE). If you run a version of it as a public website, its source has to be public too.

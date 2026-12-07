@@ -20,10 +20,10 @@ export const PUBLIC_HOSTS = ['nammuru-mysuru.vercel.app']
 
 export const SITE_NAME = 'Nammuru Mysuru'
 
-export const SITE_TITLE = 'Nammuru Mysuru — walk the palace city, meet its designers and builders'
+export const SITE_TITLE = 'Nammuru Mysuru — walk Mysuru before you arrive, meet who’s here when you do'
 
 export const SITE_DESCRIPTION =
-  'A stylised 3D Mysuru you can walk through. Every character is a real designer or builder: find them around the Palace and in Gokulam, see what they’re building, and say hi.'
+  'A 3D Mysuru you can walk: the palace, Gokulam, Devaraja Market, Kukkarahalli and Chamundi Hill. Every place is real, with its story, a map, tickets and places to stay. The people are real too: see who’s in town, what they’re working on, and say hi.'
 
 /** Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. Empty: no analytics. Loads only on production (see ANALYTICS_ON). */
 export const GA_ID = ''
@@ -36,5 +36,5 @@ export const IS_PRODUCTION = process.env.VERCEL_ENV === 'production'
 
 export const ANALYTICS_ON = IS_PRODUCTION && !!GA_ID
 
-/** This city's source (AGPL-3.0, as the People of City foundation it's built on). Linked from the pause menu. */
+/** This city's source code (AGPL-3.0). Linked from the pause menu. */
 export const SOURCE_URL = 'https://github.com/pruthvi132/nammuru-mysuru'
