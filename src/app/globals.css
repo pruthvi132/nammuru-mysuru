@@ -5513,6 +5513,11 @@ html.touch .ch-list {
   flex-wrap: wrap;
 }
 
+.intro-signin b {
+  color: var(--tan-light);
+  white-space: nowrap;
+}
+
 .intro-later {
   border: 0;
   background: none;
@@ -7747,7 +7752,8 @@ html.touch .pause-row--primary:focus-visible {
    signed in, JOIN if not), the place name top left, and two icons top right (find, pause). The invisible
    bar, the YOU tag, the lights pill and the head counts are desktop furniture. A prompt (the portal's
    TRAVEL, a person's SAY HI) takes the row's place while it's up. */
-.nm-tab--join {
+.nm-tab--join,
+.nm-tab--signin {
   display: none;
 }
 
@@ -7788,6 +7794,13 @@ body:has(.nm-tab--me) .you {
   .nm-tab--join {
     display: inline-flex;
     color: #dcebfa;
+  }
+  /* residents coming back: a cream button, so it reads as the way in rather than another tab */
+  .nm-tab.nm-tab--signin {
+    display: inline-flex;
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 0 3px 0 #c9bfa9;
   }
   .nm-tab--join .unslant {
     display: inline-flex;

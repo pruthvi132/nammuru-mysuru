@@ -136,6 +136,7 @@ export function Intro() {
   const ready = useGame((s) => s.ready)
   const enter = useGame((s) => s.enter)
   const me = useDirectory((s) => s.me)
+  const hasAccount = useDirectory((s) => !!s.userId)
   const { progress } = useProgress()
   const pct = ready ? 100 : Math.min(99, Math.round(progress))
   // invite landing (?invite=CODE): check the code while the city loads, greet them with who vouched
@@ -187,6 +188,14 @@ export function Intro() {
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  // residents coming back: into the city, then straight to the email sign-in (same screen as the pause menu's)
+  const signIn = () => {
+    if (!ready) return
+    enter()
+    useAccess.setState({ signinNext: true })
+    useGame.getState().startCreate()
+  }
+
   // straight into the gate, on the code step with the ✓ already showing
   const accept = () => {
     if (!ready) return
@@ -232,6 +241,7 @@ export function Intro() {
                 </button>
               </>
             ) : (
+              <>
               <button className="btn-primary slant" onClick={() => start()} autoFocus>
                 <span className="unslant">
                   {MOMENTS[sel].id === 'sunrise'
@@ -243,6 +253,12 @@ export function Intro() {
                         : 'ENTER THE PALACE QUARTER ▸'}
                 </span>
               </button>
+              {!HOSTED && !me && !hasAccount && (
+                <button className="intro-later intro-signin" onClick={signIn}>
+                  ALREADY A RESIDENT? <b>SIGN IN ▸</b>
+                </button>
+              )}
+              </>
             )
           ) : (
             <div className="loader-row">

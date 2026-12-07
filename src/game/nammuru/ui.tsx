@@ -116,6 +116,7 @@ export function NammuruDock() {
   const busy = useGame((s) => !!s.openId || s.searchOpen || s.paused || s.portalOpen || !!s.travel || s.profileOpen || s.statusOpen || s.invitesOpen || s.connectOpen)
   // on the website, anyone signed in (approved or still in review) gets their face here: it opens YOU
   const signedIn = useDirectory((s) => s.me)
+  const hasAccount = useDirectory((s) => !!s.userId)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -186,23 +187,37 @@ export function NammuruDock() {
           </button>
         ) : (
           WEB && (
-            // phones only (desktop has the invisible bar): the one way in, which also has SIGN IN
-            <button
-              className="nm-tab nm-tab--join slant"
-              onClick={() => {
-                openPanel(null)
-                useOnboarding.getState().setStep(0)
-                useGame.getState().startCreate()
-              }}
-            >
-              <span className="unslant">
-                <svg className="nm-join-icon" viewBox="0 0 24 32" aria-hidden>
-                  <circle cx="12" cy="8" r="5.5" />
-                  <path d="M2.5 31v-7.5C2.5 18 6.8 15.5 12 15.5s9.5 2.5 9.5 8V31" />
-                </svg>
-                JOIN
-              </span>
-            </button>
+            // phones only (desktop has the invisible bar): SIGN IN for residents coming back, JOIN for everyone new
+            <>
+              {!hasAccount && (
+                <button
+                  className="nm-tab nm-tab--signin slant"
+                  onClick={() => {
+                    openPanel(null)
+                    useAccess.setState({ signinNext: true })
+                    useGame.getState().startCreate()
+                  }}
+                >
+                  <span className="unslant">SIGN IN</span>
+                </button>
+              )}
+              <button
+                className="nm-tab nm-tab--join slant"
+                onClick={() => {
+                  openPanel(null)
+                  useOnboarding.getState().setStep(0)
+                  useGame.getState().startCreate()
+                }}
+              >
+                <span className="unslant">
+                  <svg className="nm-join-icon" viewBox="0 0 24 32" aria-hidden>
+                    <circle cx="12" cy="8" r="5.5" />
+                    <path d="M2.5 31v-7.5C2.5 18 6.8 15.5 12 15.5s9.5 2.5 9.5 8V31" />
+                  </svg>
+                  JOIN
+                </span>
+              </button>
+            </>
           )
         )}
       </div>
