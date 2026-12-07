@@ -67,6 +67,12 @@ export const ROAMBAY_BIKES: [number, string][] = [
   [ROAMBAY.x - 4.3, '#C4252F'],
 ]
 
+/** Chikka Gadiyara, the little clock tower (1886), on its own round island at the lane's west end, in front of the
+ *  plaza. In the real city it stands at the market's south gate, near K. R. Circle. r = the island's radius. */
+export const CHIKKA = { x: -42, z: 0, r: 3.4 }
+/** Brahmin's Soda Factory, a narrow shop-house in the south row past Mylari (really in Mandi Mohalla, off Old Bank Road). */
+export const SODA = { x: 26, w: 5.2 }
+
 export const MK_PORTAL = { x: -36, z: 10.5, face: Math.PI }
 /** The portal's plaza between the street's west end and GTR. */
 export const PLAZA = { x0: -46, x1: -27 }
@@ -78,8 +84,10 @@ export const MK_TREES: TreeSpec[] = [
   { x: -43, z: 6.4, s: 1.0, seed: 614, kind: 'rain' },
 ]
 
+export const onIsland = (x: number, z: number) => Math.hypot(x - CHIKKA.x, z - CHIKKA.z) < CHIKKA.r
+
 export function mkGround(x: number, z: number) {
-  if (Math.abs(z) < ROAD) return 0
+  if (Math.abs(z) < ROAD && !onIsland(x, z)) return 0
   return BASE
 }
 
@@ -130,6 +138,10 @@ for (const px of [-1.35, 1.35]) box(ROAMBAY.x + px - 0.25, ROAMBAY.x + px + 0.25
 for (const px of [-2.15, 2.15]) box(ROAMBAY.x + px - 0.25, ROAMBAY.x + px + 0.25, SHOP_FRONT - 0.3, SHOP_FRONT + 0.4, 0, 1)
 for (const [x] of ROAMBAY_BIKES) box(x - 0.3, x + 0.3, SHOP_FRONT - 1.4, SHOP_FRONT + 0.4, 0, 1.2)
 box(CART.x - 1.3, CART.x + 1.3, CART.z - 0.7, CART.z + 0.7, 0, 2.2)
+// the clock tower's plinth (the island round it is a step up, like the footpath)
+box(CHIKKA.x - 1.5, CHIKKA.x + 1.5, CHIKKA.z - 1.5, CHIKKA.z + 1.5)
+// the soda counter stands a little proud of the shop row
+box(SODA.x - SODA.w / 2, SODA.x + SODA.w / 2, SHOP_FRONT - 0.35, SHOP_FRONT + 0.4, 0, 1.2)
 box(POTS.x - 1.4, POTS.x + 1.4, POTS.z - 0.7, POTS.z + 0.7, 0, 1.6)
 for (const t of MK_TREES) {
   const r = t.kind === 'gulmohar' ? 0.3 : 0.45 * t.s

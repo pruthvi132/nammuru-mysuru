@@ -15,7 +15,7 @@ import { StaticMerge } from '../../world/StaticMerge'
 import { Portal } from '../../world/Portal'
 import { KerbLines } from '../gokulam/World'
 import { GardenHostel } from '../../world/GardenHostel'
-import { mgColliders, LEO, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
+import { mgColliders, GREEN, LEO, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
 
 const EXT = 120
 const KOTA = '#CFC6B4'
@@ -217,6 +217,18 @@ export function ManasagangotriWorld() {
           accent="#3D2A5C"
           sign={{ title: 'LEO VISHROAM', sub: 'HOSTEL · GARDEN · WORK DESKS', bg: '#3D2A5C', fg: '#F4E3B0' }}
           seed={791}
+        />
+        {/* the Green Hotel: whitewashed, green shutters; the Malgudi Coffee Shop inside */}
+        <GardenHostel
+          p={[GREEN.x, BASE, GREEN.wall]}
+          rot={Math.PI}
+          w={GREEN.w}
+          setback={GREEN.setback}
+          depth={GREEN.depth}
+          wall="#F7F4EC"
+          accent="#2F6B4F"
+          sign={{ title: 'THE GREEN HOTEL', sub: 'MALGUDI COFFEE SHOP · CHITTARANJAN PALACE', bg: '#2F6B4F', fg: '#F7F4EC' }}
+          seed={792}
         />
         <Canteen />
         {MG_COLLEGES.map((c) => (

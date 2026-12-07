@@ -5,8 +5,8 @@ export type SpotId = 'darshini' | 'shops' | 'park' | 'busstop' | 'coconut' | 'pe
 
 export const SPOTS: Record<SpotId, { label: string; blurb: string; slots: [number, number, number][] }> = {
   darshini: {
-    label: 'ARAMANE TIFFIN ROOM',
-    blurb: 'Filter coffee and a masala dose',
+    label: 'INDRA CAFÉ’S PARAS',
+    blurb: 'Ghee roast dose and filter coffee',
     slots: [
       [18, -5.85, Math.PI],
       [18.65, -7.0, -0.9],

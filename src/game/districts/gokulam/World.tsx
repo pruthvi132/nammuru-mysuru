@@ -26,6 +26,7 @@ import {
   GOKULAM_FILLERS,
   GOKULAM_PORTAL,
   GOKULAM_SHOPS,
+  KALIDASA_POST,
   GOKULAM_SHOP_Z,
   GOKULAM_TREES,
   HOSTEL_BIKES,
@@ -176,7 +177,7 @@ function BrewLab() {
           p={[0, G + 0.55, d / 2 + 0.1]}
           w={6.4}
           h={1.05}
-          spec={{ title: 'BANYAN BREW', kn: 'ಆಲದ ಮರ ಕಾಫಿ', sub: 'SPECIALTY COFFEE · CHIKKAMAGALURU BEANS', bg: '#2B2F45', fg: C.WALL_BUTTER }}
+          spec={{ title: 'ANOKHI GARDEN', kn: 'ಅನೋಖಿ ಗಾರ್ಡನ್', sub: 'GARDEN CAFÉ · GUESTHOUSE · FRESH BREAD', bg: '#2F5D3A', fg: '#F4E3B0' }}
           frame={C.TERRACOTTA}
         />
         <Box s={[w + 0.24, 0.22, d + 0.24]} p={[0, G + 0.02, 0]} c={C.TERRACOTTA} />
@@ -561,6 +562,13 @@ export function GokulamWorld() {
         <ZostelExtras />
         <BeeduRoof />
         <TripprSign />
+        {/* the street sign for Kalidasa Road, next door in VV Mohalla */}
+        <group position={[KALIDASA_POST[0], BASE, KALIDASA_POST[1]]}>
+          {[-1, 1].map((sx) => (
+            <Box key={sx} s={[0.12, 2.3, 0.12]} p={[sx * 1.75, 1.15, -0.06]} c={C.GRILLE} metal={0.4} rough={0.5} grade={false} />
+          ))}
+          <Sign p={[0, 1.8, 0]} w={3.8} h={1.0} spec={{ title: 'KALIDASA ROAD', kn: 'ಕಾಳಿದಾಸ ರಸ್ತೆ', sub: 'VANI VILAS MOHALLA · CAFÉS', bg: '#2F6B4F', fg: '#FFF6E5' }} frame={C.WALL_WHITE} depth={0.06} />
+        </group>
         {HOSTEL_BIKES.map(([x, z, c]) => (
           <Bicycle key={x} x={x} z={z} rot={Math.PI} color={c} />
         ))}

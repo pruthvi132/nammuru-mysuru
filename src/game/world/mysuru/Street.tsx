@@ -39,7 +39,7 @@ const KN_DIGITS = '೦೧೨೩೪೫೬೭೮೯'
 const kn = (n: number) => String(n).replace(/\d/g, (d) => KN_DIGITS[+d])
 
 /** The dial, as on the real tower: Kannada numerals (೧ to ೧೨) round a cream face. */
-function dialTexture() {
+export function dialTexture() {
   const S = 512
   const c = document.createElement('canvas')
   c.width = c.height = S

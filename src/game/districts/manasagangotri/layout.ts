@@ -44,6 +44,10 @@ export const CANTEEN = { x: 9, z: 9.5, w: 5, d: 3.4 }
  *  east end of University Road past SJCE. wall = its compound wall's line (z); the house faces the road. */
 export const LEO = { x: 39.8, w: 10, wall: 7.4, setback: 3.4, depth: 8.5 }
 
+/** The Green Hotel (the Chittaranjan Palace, really on Vinoba Road in Jayalakshmipuram beside the campus), home of the
+ *  Malgudi Coffee Shop: a white house behind a garden wall at the west end of University Road, past AIISH. */
+export const GREEN = { x: -45.5, w: 10, wall: 7.4, setback: 3.4, depth: 8.5 }
+
 /** Stone benches along the bund, facing the water (x positions). */
 export const BENCHES = [-34, -22, -10, 6, 18, 30]
 
@@ -97,5 +101,13 @@ box(LEO.x + 1.1, LEO.x + LEO.w / 2, LEO.wall - 0.15, LEO.wall + 0.15, 0, 1.7)
 box(LEO.x - LEO.w / 2, LEO.x + LEO.w / 2, LEO.wall + LEO.setback, LEO.wall + LEO.setback + LEO.depth)
 box(LEO.x - LEO.w / 2 - 0.15, LEO.x - LEO.w / 2 + 0.15, LEO.wall, LEO.wall + LEO.setback, 0, 1.7)
 box(LEO.x + LEO.w / 2 - 0.15, LEO.x + LEO.w / 2 + 0.15, LEO.wall, LEO.wall + LEO.setback, 0, 1.7)
+// the Green Hotel: the same garden-house shape as Leo's
+for (const g of [GREEN]) {
+  box(g.x - g.w / 2, g.x - 1.1, g.wall - 0.15, g.wall + 0.15, 0, 1.7)
+  box(g.x + 1.1, g.x + g.w / 2, g.wall - 0.15, g.wall + 0.15, 0, 1.7)
+  box(g.x - g.w / 2, g.x + g.w / 2, g.wall + g.setback, g.wall + g.setback + g.depth)
+  box(g.x - g.w / 2 - 0.15, g.x - g.w / 2 + 0.15, g.wall, g.wall + g.setback, 0, 1.7)
+  box(g.x + g.w / 2 - 0.15, g.x + g.w / 2 + 0.15, g.wall, g.wall + g.setback, 0, 1.7)
+}
 mgColliders.push(...portalColliders(MG_PORTAL.x, MG_PORTAL.z, MG_PORTAL.face))
 void H

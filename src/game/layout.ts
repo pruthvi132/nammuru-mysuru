@@ -5,7 +5,7 @@ import type { CollegeSpec } from './world/mysuru/College'
 // Mysuru, the Palace Quarter (Devaraja Mohalla) — one hand-placed intersection (design.md §6.4).
 // Palace Road runs along Z toward Amba Vilas Palace (−Z, in the Background); Sayyaji Rao Road along X.
 // Origin = junction.
-//   NE: Aramane Tiffin Room + shop row     NW: Chamundi Residency + market stall
+//   NE: Indra Café’s Paras + shop row     NW: Chamundi Residency + market stall
 //   SW: Chandana Labs (startup house)      SE: Town Hall Gardens (Dodda Gadiyara) + bus stop
 
 export const ROAD = 5.25 // road half-width to kerb face
@@ -208,7 +208,7 @@ export const LANDMARKS = [
   { x: -12, z: -72, r: 11, label: 'JAMBOO SAVARI' },
   { x: 24, z: 6.5, r: 3.5, label: 'CITY BUS STOP' },
   { x: 0, z: 0, r: 5.5, label: 'SAYYAJI RAO CIRCLE' },
-  { x: 14.5, z: -9, r: 8, label: 'ARAMANE TIFFIN ROOM' },
+  { x: 14.5, z: -9, r: 8, label: 'INDRA CAFÉ’S PARAS' },
   { x: 34, z: -9, r: 12, label: 'SAYYAJI RAO ROAD' },
   { x: 20, z: 20, r: 5, label: 'DODDA GADIYARA' },
   { x: 20, z: 20, r: 13, label: 'TOWN HALL GARDENS' },
@@ -341,7 +341,7 @@ export const STREET_SIGNS = [
 
 export const POSTERS = [
   { x: -12.6, z: -8.27, rot: 0, spec: { title: 'YOGA CLASSES', kn: 'ಯೋಗ ತರಗತಿ', sub: '6 AM · TOWN HALL GARDENS', bg: C.KERB_YELLOW, fg: '#22171F' } },
-  { x: -10.6, z: -8.27, rot: 0, spec: { title: 'DESIGN MEETUP', sub: 'SAT 11 AM · ARAMANE TIFFIN ROOM', bg: '#22171F', fg: '#C99263' } },
+  { x: -10.6, z: -8.27, rot: 0, spec: { title: 'DESIGN MEETUP', sub: 'SAT 11 AM · CHANDANA LABS', bg: '#22171F', fg: '#C99263' } },
   { x: -8.27, z: 16, rot: Math.PI / 2, spec: { title: 'VEENA CLASSES', kn: 'ವೀಣೆ ತರಗತಿ', sub: 'MYSORE BANI · ALL AGES', bg: C.SILK_MAROON, fg: C.SILK_GOLD } },
   { x: -8.27, z: 19.4, rot: Math.PI / 2, spec: { title: 'DASARA EXHIBITION', kn: 'ದಸರಾ ವಸ್ತುಪ್ರದರ್ಶನ', sub: 'EVERY EVENING · NEAR THE PALACE', bg: C.WALL_WHITE, fg: C.SIGN_RED } },
 ]

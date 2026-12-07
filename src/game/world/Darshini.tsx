@@ -10,7 +10,7 @@ const G = 4.2 // ground floor height
 const U = 3.2 // upper floor height
 
 /**
- * Aramane Tiffin Room — the corner tiffin café and the social hub of the block.
+ * Indra Café’s Paras — the corner tiffin room and the social hub of the block (the real one is on Sayyaji Rao Road).
  * Open-fronted ground floor with a steel counter, standing tables on the pavement.
  * Local +Z faces 80 Feet Road.
  */
@@ -56,7 +56,7 @@ export function Darshini() {
         p={[0, 3.6, front + 0.22]}
         w={10}
         h={1.05}
-        spec={{ title: 'ARAMANE TIFFIN ROOM', kn: 'ಅರಮನೆ ಟಿಫಿನ್ ರೂಂ', sub: 'MYSORE MASALA DOSE · KESARI BATH · FILTER COFFEE', bg: C.KERB_YELLOW, fg: C.SIGN_RED }}
+        spec={{ title: 'INDRA CAFÉ’S PARAS', kn: 'ಇಂದ್ರ ಕೆಫೆ ಪಾರಸ್', sub: 'GHEE ROAST MASALA DOSE · BUTTER MYSORE PAK', bg: C.KERB_YELLOW, fg: C.SIGN_RED }}
         frame={C.SIGN_RED}
       />
       <Awning p={[0, 2.98, front]} w={10.4} depth={1.7} a={C.WALL_WHITE} b={C.TERRACOTTA} />
@@ -67,7 +67,7 @@ export function Darshini() {
         r={[0, -Math.PI / 2, 0]}
         w={4.4}
         h={1.7}
-        spec={{ title: 'FILTER KAAPI', kn: 'ಫಿಲ್ಟರ್ ಕಾಫಿ', sub: 'STRONG · HOT · SINCE 1987', bg: C.SIGN_RED, fg: C.WALL_BUTTER }}
+        spec={{ title: 'FILTER KAAPI', kn: 'ಫಿಲ್ಟರ್ ಕಾಫಿ', sub: 'STRONG · HOT · SINCE 1956', bg: C.SIGN_RED, fg: C.WALL_BUTTER }}
         frame={C.WALL_MINT}
         depth={0.04}
       />

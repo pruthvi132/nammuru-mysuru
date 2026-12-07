@@ -1,5 +1,5 @@
 import { registerDistrict, type Surface } from '../active'
-import { BUND, CANTEEN, DRIVE, GATE_Z, MG_PORTAL, MG_TREES, ROAD, mgColliders, mgGround, LEO } from './layout'
+import { BUND, CANTEEN, DRIVE, GATE_Z, GREEN, MG_PORTAL, MG_TREES, ROAD, mgColliders, mgGround, LEO } from './layout'
 
 // Manasagangotri — the University of Mysore campus by Kukkarahalli Lake.
 
@@ -24,6 +24,7 @@ registerDistrict({
     { x: 26, z: 8, r: 7, label: 'SJCE' },
     { x: -34, z: 9, r: 7, label: 'AIISH' },
     { x: LEO.x, z: LEO.wall - 1.6, r: 4.6, label: 'LEO VISHROAM' },
+    { x: GREEN.x, z: GREEN.wall - 1.6, r: 5, label: 'MALGUDI COFFEE SHOP' },
     { x: 0, z: -10, r: 46, label: 'KUKKARAHALLI LAKE' },
   ],
   area: 'UNIVERSITY ROAD',

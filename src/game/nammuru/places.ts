@@ -1,13 +1,13 @@
 import type { DistrictId } from '../districts/registry'
 import { FOOT_Z, GOPURAM, MAHISHASURA, NANDI, STAIR, TOP_Z, VIEW } from '../districts/chamundi/layout'
-import { CART, GATE, GURU, MARKET_FRONT, MK_PORTAL, RAHEES, ROAMBAY, SHOP_FRONT, STALLS, XPLOREST, eatery } from '../districts/market/layout'
+import { CART, CHIKKA, SODA, GATE, GURU, MARKET_FRONT, MK_PORTAL, RAHEES, ROAMBAY, SHOP_FRONT, STALLS, XPLOREST, eatery } from '../districts/market/layout'
 import { PALACE_PORTAL } from '../districts/palace'
-import { BEEDU, BORRBO, GOKULAM_PORTAL, ROAMBAY_GK, TRIPPR, ZOSTEL, gateAt, gateLine } from '../districts/gokulam/layout'
-import { GATE_Z, LEO, MG_PORTAL } from '../districts/manasagangotri/layout'
+import { BEEDU, BORRBO, GOKULAM_PORTAL, KALIDASA_POST, ROAMBAY_GK, TRIPPR, ZOSTEL, gateAt, gateLine } from '../districts/gokulam/layout'
+import { GATE_Z, GREEN, LEO, MG_PORTAL } from '../districts/manasagangotri/layout'
 import { CH_PORTAL } from '../districts/chamundi/layout'
 
 // THE WALK GUIDE (Nammuru): places worth stopping at, one true line each, and where to stand to see them.
-// Stories are checked facts about the real places; the cafés and studios in the game are made up and say so.
+// Stories are checked facts about the real places; the few cafés and studios drawn for the game say they're made up.
 // stand = where you land; look = what you face. Landmark labels match the districts' landmark lists, so the
 // same line shows as a story card when you walk up to it.
 
@@ -494,15 +494,16 @@ PLACES.push(
     map: 'Mysore City Bus Stand',
   },
   {
-    id: 'aramane',
-    name: 'Aramane Tiffin Room',
+    id: 'paras',
+    name: 'Indra Café’s Paras',
     district: 'palace',
-    label: 'ARAMANE TIFFIN ROOM',
-    kn: 'ಅರಮನೆ ಟಿಫಿನ್ ರೂಂ',
+    label: 'INDRA CAFÉ’S PARAS',
+    kn: 'ಇಂದ್ರ ಕೆಫೆ ಪಾರಸ್',
     kind: 'food',
-    story: 'Masala dose, kesari bath and filter coffee from early morning. Aramane means palace; this tiffin room is made up, but the old town is full of ones like it.',
+    story: 'An old-school tiffin room on Sayyaji Rao Road since 1956: ghee roast Mysore masala dose, quick service, and a sweet counter famous for its butter Mysore pak. The real one is a short walk from the palace; the building here is a stand-in.',
     stand: [14.5, -3],
     look: [14.5, -11],
+    map: 'Indra Cafe Paras, Sayyaji Rao Road, Mysuru',
   },
   {
     id: 'chandana',
@@ -539,15 +540,17 @@ PLACES.push(
     look: [-16, -12],
   },
   {
-    id: 'banyan',
-    name: 'Banyan Brew',
+    id: 'anokhi',
+    name: 'Anokhi Garden',
     district: 'gokulam',
-    label: 'BANYAN BREW',
-    kn: 'ಬನಿಯನ್ ಬ್ರೂ',
+    label: 'ANOKHI GARDEN',
+    kn: 'ಅನೋಖಿ ಗಾರ್ಡನ್',
     kind: 'food',
-    story: 'Coffee on a terrace for the yoga crowd. Banyan Brew is made up; Gokulam’s real cafés are on the same few streets.',
-    stand: [-34, 5],
+    story: 'Where Gokulam goes after morning practice: a garden café and guesthouse with smoothie bowls, fresh juice and bread from its own oven, and yoga, kirtan and talks in the evenings. The building in the game is a stand-in.',
+    stand: [-34, 4],
     look: [-34, 12],
+    pitch: -0.12,
+    map: 'Anokhi Garden, Gokulam, Mysuru',
   },
   {
     id: 'gokulampark',
@@ -561,15 +564,16 @@ PLACES.push(
     look: [27.5, 24],
   },
   {
-    id: 'annapoorna',
-    name: 'Hotel Annapoorna',
+    id: 'durgabhavan',
+    name: 'Hotel Sri Durga Bhavan',
     district: 'gokulam',
-    label: 'HOTEL ANNAPOORNA',
-    kn: 'ಹೋಟೆಲ್ ಅನ್ನಪೂರ್ಣ',
+    label: 'SRI DURGA BHAVAN',
+    kn: 'ಶ್ರೀ ದುರ್ಗಾ ಭವನ',
     kind: 'food',
-    story: 'Meals, ragi mudde and filter coffee. The hotel is made up; ragi mudde, a ball of finger millet eaten with saaru, is the real thing.',
+    story: 'Gokulam’s breakfast stop from seven in the morning: dose, idli and vada, and banana buns, the sweet fried buns also called Mangalore buns. The real one is on 2nd Main Road, Gokulam 2nd Stage.',
     stand: [20, -4.5],
     look: [20, -12],
+    map: 'Hotel Sri Durga Bhavan, Gokulam, Mysuru',
   },
   {
     id: 'fourthcross',
@@ -620,6 +624,64 @@ PLACES.push(
     stand: [stall('kumkum'), MARKET_FRONT + 5.4],
     look: [stall('kumkum'), MARKET_FRONT],
     map: 'Devaraja Market, Mysuru',
+  },
+)
+
+// --- everyday Mysuru: the counters, cafés and corners people actually meet at. Real places; where the game moves
+// one onto another street, the card says where it really is. ------------------------------------------------
+PLACES.push(
+  {
+    id: 'chikkagadiyara',
+    name: 'Chikka Gadiyara',
+    district: 'market',
+    label: 'CHIKKA GADIYARA',
+    kn: 'ಚಿಕ್ಕ ಗಡಿಯಾರ',
+    kind: 'heritage',
+    story: 'The little clock: Dufferin Clock Tower, put up for Lord Dufferin’s visit in 1886, the first by a Viceroy. Smaller than Dodda Gadiyara but older and more ornate. Since 2012 it has stood in a tiled square with seats and fountains, at the market’s south gate near K. R. Circle.',
+    stand: [CHIKKA.x + 14, 1.6],
+    look: [CHIKKA.x, CHIKKA.z],
+    pitch: -0.42,
+    map: 'Chikka Gadiyara, Mysuru',
+    wiki: 'Dufferin Clock Tower',
+  },
+  {
+    id: 'soda',
+    name: 'Brahmin’s Soda Factory',
+    district: 'market',
+    label: 'BRAHMIN’S SODA FACTORY',
+    kind: 'food',
+    story: 'Homemade sodas since 1934: sarsaparilla is the one to try, then the fruit salad with ice cream or the three-in-one sundae. Still a family counter, with machines that came from England. The real one is in Mandi Mohalla, off Old Bank Road.',
+    stand: [SODA.x - 1, 2.2],
+    look: [SODA.x, SHOP_FRONT],
+    pitch: 0.06,
+    map: 'Brahmins Soda Factory, Mysuru',
+  },
+  {
+    id: 'kalidasa',
+    name: 'Kalidasa Road',
+    district: 'gokulam',
+    label: 'KALIDASA ROAD',
+    kn: 'ಕಾಳಿದಾಸ ರಸ್ತೆ',
+    kind: 'street',
+    story: 'Next door in VV Mohalla, the road Mysuru goes out on for coffee. Sutra Bistro, Westend Coffee and Kapoor’s Cafe are all on it or just off it, and college students fill them in the evenings.',
+    stand: [KALIDASA_POST[0] - 1.5, KALIDASA_POST[1] + 6],
+    look: [KALIDASA_POST[0], KALIDASA_POST[1]],
+    pitch: 0.12,
+    map: 'Kalidasa Road, Mysuru',
+  },
+  {
+    id: 'malgudi',
+    name: 'Malgudi Coffee Shop',
+    district: 'manasagangotri',
+    label: 'MALGUDI COFFEE SHOP',
+    kn: 'ಮಾಲ್ಗುಡಿ ಕಾಫಿ',
+    kind: 'food',
+    story: 'Filter coffee, quiche and homemade cake in the Green Hotel, the Chittaranjan Palace built in 1916 for a Mysuru princess. The café is run entirely by women and has long been a university haunt. The real one is on Vinoba Road in Jayalakshmipuram, beside the campus.',
+    stand: [GREEN.x + 2.5, 1.5],
+    look: [GREEN.x, GREEN.wall + 4],
+    pitch: 0.02,
+    map: 'Malgudi Coffee Shop, The Green Hotel, Mysuru',
+    wiki: 'Chittaranjan Palace',
   },
 )
 

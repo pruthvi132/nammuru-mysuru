@@ -40,7 +40,7 @@ export const GOKULAM_SHOPS: ShopSpec[] = [
     x: 20,
     floors: 2,
     wall: C.WALL_BUTTER,
-    sign: { title: 'HOTEL ANNAPOORNA', kn: 'ಹೋಟೆಲ್ ಅನ್ನಪೂರ್ಣ', sub: 'MEALS · RAGI MUDDE · FILTER COFFEE', bg: C.SIGN_RED, fg: C.WALL_BUTTER },
+    sign: { title: 'SRI DURGA BHAVAN', kn: 'ಶ್ರೀ ದುರ್ಗಾ ಭವನ', sub: 'DOSE · IDLI VADA · BANANA BUNS', bg: C.SIGN_RED, fg: C.WALL_BUTTER },
     shutter: 'open',
     goods: [C.WALL_BUTTER, '#C98A3A', C.WALL_WHITE, C.AUTO_GREEN],
     balcony: false,
@@ -58,6 +58,9 @@ export const GOKULAM_SHOPS: ShopSpec[] = [
   },
 ]
 export const GOKULAM_SHOP_Z = -15
+
+/** A street sign at the east end of the avenue's north footpath, for Kalidasa Road in VV Mohalla next door: [x, z]. */
+export const KALIDASA_POST: [number, number] = [43.5, -10.2]
 
 const H = Math.PI / 2
 export type Bungalow = BuildingSpec & { gate: number; hostel?: SignSpec }
@@ -197,6 +200,7 @@ for (const b of BUNGALOWS) {
   }
 }
 for (const b of GOKULAM_FILLERS) footprint(b.x, b.z, b.w, b.d, b.rot)
+for (const s of [-1, 1]) box(KALIDASA_POST[0] + s * 1.75 - 0.1, KALIDASA_POST[0] + s * 1.75 + 0.1, KALIDASA_POST[1] - 0.15, KALIDASA_POST[1] + 0.05, 0, 2.4)
 for (const [x, z] of HOSTEL_BIKES) box(x - 0.3, x + 0.3, z - 0.85, z + 0.85, 0, 1.2)
 for (const dz of [-1.35, 1.35]) box(TRIPPR_BOARD[0] - 0.1, TRIPPR_BOARD[0] + 0.1, TRIPPR_BOARD[1] + dz - 0.1, TRIPPR_BOARD[1] + dz + 0.1, 0, 2.6)
 for (const c of GOKULAM_COLLEGES) collegeColliders(gokulamColliders, c)

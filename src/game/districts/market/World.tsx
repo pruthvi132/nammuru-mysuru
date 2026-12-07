@@ -6,8 +6,8 @@ import { useFrame } from '@react-three/fiber'
 import { C } from '@/lib/palette'
 import { BASE } from '../../layout'
 import { applyRoomLight, glassMat, lampMat, mat, texMat } from '../../materials'
-import { cyl, gable, plane, rbox, sphere } from '../../geometry'
-import { asphaltTex, paverTex, repeated, rng, roofTileTex, type SignSpec } from '../../textures'
+import { cyl, gable, plane, rbox, sphere, torus } from '../../geometry'
+import { asphaltTex, paverTex, repeated, rng, roofTileTex, useFontsReady, type SignSpec } from '../../textures'
 import { Awning, Box, Cyl, Door, Parapet, Pot, Shutter, Sign, Tank, Win, type V3 } from '../../world/kit'
 import { Gulmohar, RainTree } from '../../world/Trees'
 import { Background } from '../../world/Background'
@@ -16,9 +16,12 @@ import { Portal } from '../../world/Portal'
 import { Bicycle, Scooter } from '../../world/Props'
 import { GardenHostel } from '../../world/GardenHostel'
 import { KerbLines } from '../gokulam/World'
+import { dialTexture } from '../../world/mysuru/Street'
 import {
   mkColliders,
   CART,
+  CHIKKA,
+  SODA,
   EATERIES,
   GATE,
   GURU,
@@ -660,6 +663,145 @@ function HouseRow({ x0, x1, front, face, seed }: { x0: number; x1: number; front
   )
 }
 
+// --- Chikka Gadiyara: the little clock tower -------------------------------------------------------
+
+const TOWER_CREAM = '#F3E8CF'
+const TOWER_TRIM = '#B8503A'
+const TOWER_STONE = '#9C958A'
+const RECESS = '#5A4A42'
+const DIAL_R = 0.62
+
+/** Arched recesses on all four faces of a square storey: w wide, h tall from y, the face `out` from the axis. */
+function Arches({ y, w, h, out }: { y: number; w: number; h: number; out: number }) {
+  return (
+    <>
+      {[0, 1, 2, 3].map((k) => (
+        <group key={k} rotation={[0, (k * Math.PI) / 2, 0]}>
+          <Box s={[w, h - w / 2, 0.16]} p={[0, y + (h - w / 2) / 2, out]} c={RECESS} grade={false} shadow={false} />
+          <Cyl rt={w / 2} h={0.16} p={[0, y + h - w / 2, out]} r={[Math.PI / 2, 0, 0]} c={RECESS} grade={false} shadow={false} seg={14} />
+        </group>
+      ))}
+    </>
+  )
+}
+
+/** Dufferin Clock Tower (1886): slimmer and older than Dodda Gadiyara, on a tiled island with a low rail and four lamps.
+ *  The hands stand still; the real clock has stopped more than once. */
+function ChikkaGadiyara() {
+  useFontsReady()
+  const face = useMemo(() => new THREE.MeshStandardMaterial({ map: dialTexture(), roughness: 0.55 }), [])
+  const faceGeo = useMemo(() => new THREE.CircleGeometry(DIAL_R * 0.98, 36), [])
+  const kota = mat(KOTA, { rough: 0.85 })
+  const DIAL_Y = 9.1
+  const DIAL_OUT = 1.06
+  return (
+    <group position={[CHIKKA.x, 0, CHIKKA.z]}>
+      {/* the island: a kerb ring and tiles, at footpath height */}
+      <Cyl rt={CHIKKA.r} h={BASE} p={[0, BASE / 2, 0]} c="#BDB6A6" rough={0.8} seg={40} />
+      <mesh geometry={cyl(CHIKKA.r - 0.25, CHIKKA.r - 0.25, 0.02, 40)} material={kota} position={[0, BASE + 0.01, 0]} receiveShadow />
+      {Array.from({ length: 16 }, (_, i) => (i / 16) * Math.PI * 2).map((a) => (
+        <Cyl key={a} rt={0.05} h={0.7} p={[Math.cos(a) * (CHIKKA.r - 0.3), BASE + 0.35, Math.sin(a) * (CHIKKA.r - 0.3)]} c={C.GRILLE} metal={0.4} rough={0.5} grade={false} seg={6} shadow={false} />
+      ))}
+      <mesh geometry={torus(CHIKKA.r - 0.3, 0.035)} material={mat(C.GRILLE, { metal: 0.4, rough: 0.5, grade: false })} position={[0, BASE + 0.68, 0]} rotation={[Math.PI / 2, 0, 0]} />
+      {[0, 1, 2, 3].map((k) => {
+        const a = Math.PI / 4 + (k * Math.PI) / 2
+        return (
+          <group key={k} position={[Math.cos(a) * 2.3, BASE, Math.sin(a) * 2.3]}>
+            <Cyl rt={0.05} rb={0.08} h={2.6} p={[0, 1.3, 0]} c="#24262B" metal={0.5} rough={0.5} grade={false} seg={8} />
+            <mesh geometry={sphere(0.2, 10, 8)} material={lampMat()} position={[0, 2.75, 0]} />
+          </group>
+        )
+      })}
+      <group position={[0, BASE, 0]}>
+        {/* plinth and steps */}
+        <Box s={[3.0, 0.35, 3.0]} p={[0, 0.175, 0]} c={TOWER_STONE} />
+        <Box s={[2.6, 0.35, 2.6]} p={[0, 0.525, 0]} c={TOWER_STONE} />
+        {/* base storey, arched on every side */}
+        <Box s={[2.2, 3.4, 2.2]} p={[0, 0.7 + 1.7, 0]} c={TOWER_CREAM} />
+        <Arches y={0.9} w={1.0} h={2.6} out={1.11} />
+        <Box s={[2.5, 0.25, 2.5]} p={[0, 4.2, 0]} c={TOWER_TRIM} />
+        {/* the shaft, with slim pilasters at the corners */}
+        <Box s={[1.8, 3.2, 1.8]} p={[0, 4.3 + 1.6, 0]} c={TOWER_CREAM} />
+        {[-1, 1].flatMap((i) => [-1, 1].map((j) => <Box key={`${i}${j}`} s={[0.22, 3.2, 0.22]} p={[i * 0.86, 5.9, j * 0.86]} c={TOWER_TRIM} />))}
+        <Arches y={5.0} w={0.55} h={1.7} out={0.91} />
+        <Box s={[2.2, 0.22, 2.2]} p={[0, 7.6, 0]} c={TOWER_TRIM} />
+        {/* the clock storey */}
+        <Box s={[2.0, 2.2, 2.0]} p={[0, 7.7 + 1.1, 0]} c={TOWER_CREAM} />
+        {[0, 1, 2, 3].map((k) => (
+          <group key={k} rotation={[0, (k * Math.PI) / 2, 0]}>
+            <Cyl rt={DIAL_R + 0.1} h={0.1} p={[0, DIAL_Y - BASE, DIAL_OUT - 0.04]} r={[Math.PI / 2, 0, 0]} c={C.PALACE_GOLD} metal={0.5} rough={0.4} grade={false} seg={24} />
+            <mesh geometry={faceGeo} material={face} position={[0, DIAL_Y - BASE, DIAL_OUT + 0.02]} />
+            {/* stopped at twenty to four (φ: clockwise from twelve, as you face the dial) */}
+            {([[1.92, 0.36, 0.06, 0.04], [4.19, 0.52, 0.045, 0.05]] as const).map(([phi, len, wid, out]) => (
+              <Box key={phi} s={[wid, len, 0.02]} p={[(Math.sin(phi) * len) / 2, DIAL_Y - BASE + (Math.cos(phi) * len) / 2, DIAL_OUT + out]} r={[0, 0, -phi]} c="#2B2B2B" grade={false} shadow={false} />
+            ))}
+          </group>
+        ))}
+        <Box s={[2.3, 0.22, 2.3]} p={[0, 9.9, 0]} c={TOWER_TRIM} />
+        {/* an open cupola on four columns, a little dome and a finial */}
+        {[-1, 1].flatMap((i) => [-1, 1].map((j) => <Cyl key={`c${i}${j}`} rt={0.09} h={1.3} p={[i * 0.72, 10.65, j * 0.72]} c={TOWER_CREAM} seg={8} />))}
+        <Box s={[1.9, 0.18, 1.9]} p={[0, 11.35, 0]} c={TOWER_TRIM} />
+        <mesh geometry={sphere(0.82, 16, 10)} material={mat(TOWER_CREAM, { rough: 0.55 })} position={[0, 11.45, 0]} scale={[1, 1.15, 1]} castShadow />
+        <Cyl rt={0.03} rb={0.12} h={0.8} p={[0, 12.75, 0]} c={C.PALACE_GOLD} metal={0.6} rough={0.35} grade={false} seg={8} />
+      </group>
+    </group>
+  )
+}
+
+// --- Brahmin's Soda Factory (really in Mandi Mohalla, off Old Bank Road) -----------------------------
+
+/** A narrow shop-house: a green counter with a marble top, racks of marble-stoppered bottles, the old blue board. */
+function SodaFactory() {
+  const dark = useRoom(DARK_IN, 'warm')
+  const win = useRoom('#3B3A36', 'warm')
+  const glass = useMemo(() => mat('#5E9C7A', { rough: 0.2, metal: 0.1, grade: false }), [])
+  const red = useMemo(() => mat('#C4503A', { rough: 0.5, grade: false }), [])
+  const { x, w } = SODA
+  const h = 6.6
+  const bottles: [number, number][] = []
+  for (const y of [1.55, 2.05]) for (let i = 0; i < 9; i++) bottles.push([-w / 2 + 0.9 + i * ((w - 1.8) / 8), y])
+  return (
+    <group position={[x, BASE, SHOP_FRONT + 0.4]} rotation={[0, Math.PI, 0]}>
+      <Box s={[w - 0.06, h, 10]} p={[0, h / 2, -5]} c="#CFE0D2" />
+      <Box s={[w, 0.3, 0.34]} p={[0, h, 0.08]} c="#F7F1E3" />
+      {/* the open shop: a lit room behind the counter */}
+      <Box s={[w - 0.9, 2.75, 0.06]} p={[0, 1.38, 0.03]} material={dark} shadow={false} />
+      {[-1, 1].map((sx) => (
+        <Box key={sx} s={[0.35, 2.75, 0.3]} p={[sx * (w / 2 - 0.27), 1.38, 0.12]} c="#F7F1E3" />
+      ))}
+      {/* shelves of bottles against the back */}
+      {[1.38, 1.88].map((y) => (
+        <Box key={y} s={[w - 1.2, 0.05, 0.22]} p={[0, y, 0.12]} c={C.WOOD} shadow={false} />
+      ))}
+      {bottles.map(([bx, by]) => (
+        <group key={`${bx},${by}`} position={[bx, by, 0.14]}>
+          <mesh geometry={cyl(0.065, 0.065, 0.26, 8)} material={glass} position={[0, 0.13, 0]} />
+          <mesh geometry={cyl(0.03, 0.05, 0.1, 8)} material={glass} position={[0, 0.31, 0]} />
+        </group>
+      ))}
+      {/* the counter: green wood, a marble top, an ice-cream tub and a crate of soda on it */}
+      <Box s={[w - 1.0, 1.0, 0.6]} p={[0, 0.5, 0.42]} c="#3F6E5A" />
+      <Box s={[w - 0.8, 0.07, 0.76]} p={[0, 1.035, 0.42]} c="#EEEBE4" rough={0.3} />
+      <Cyl rt={0.24} h={0.34} p={[-1.4, 1.24, 0.42]} c="#E9E4DA" metal={0.5} rough={0.3} grade={false} seg={14} />
+      <Box s={[0.9, 0.22, 0.5]} p={[0.9, 1.18, 0.42]} c="#8C3A2A" />
+      {[-0.27, 0, 0.27].flatMap((dx) => [-0.1, 0.1].map((dz) => (
+        <group key={`${dx},${dz}`} position={[0.9 + dx, 1.29, 0.42 + dz]}>
+          <mesh geometry={cyl(0.055, 0.055, 0.24, 8)} material={glass} position={[0, 0.12, 0]} />
+          <mesh geometry={cyl(0.03, 0.03, 0.04, 6)} material={red} position={[0, 0.26, 0]} />
+        </group>
+      )))}
+      <Sign p={[0, 3.3, 0.12]} w={w - 0.5} h={0.8} spec={{ title: 'BRAHMIN’S SODA FACTORY', sub: 'SINCE 1934 · SARSAPARILLA · ICE CREAM', bg: '#1F4E8C', fg: '#FFF6E5' }} frame={C.GRILLE} depth={0.06} />
+      <Box s={[w, 0.2, 0.5]} p={[0, 3.85, 0.2]} c="#F7F1E3" />
+      {[-w / 4, w / 4].map((wx) => (
+        <group key={wx}>
+          <Box s={[0.95, 1.2, 0.06]} p={[wx, 4.9, 0.03]} material={win} shadow={false} />
+          <Box s={[1.2, 0.1, 0.32]} p={[wx, 5.6, 0.15]} c="#F7F1E3" />
+        </group>
+      ))}
+    </group>
+  )
+}
+
 // --- the two hostels at the east end (really on Dewans Road) ---------------------------------------
 
 const OCHRE_WALL = '#EBCB8B'
@@ -834,7 +976,10 @@ export function MarketWorld() {
         <Xplorest />
         <HouseRow x0={XPLOREST.x + XPLOREST.w / 2} x1={70} front={MARKET_FRONT} face={1} seed={76} />
         <HouseRow x0={-70} x1={PLAZA.x0} front={SHOP_FRONT + 0.4} face={-1} seed={73} />
-        <HouseRow x0={mylari.x + mylari.w / 2} x1={ROAMBAY.x - ROAMBAY.w / 2} front={SHOP_FRONT + 0.4} face={-1} seed={74} />
+        <HouseRow x0={mylari.x + mylari.w / 2} x1={SODA.x - SODA.w / 2} front={SHOP_FRONT + 0.4} face={-1} seed={74} />
+        <SodaFactory />
+        <HouseRow x0={SODA.x + SODA.w / 2} x1={ROAMBAY.x - ROAMBAY.w / 2} front={SHOP_FRONT + 0.4} face={-1} seed={78} />
+        <ChikkaGadiyara />
         <Roambay />
         <HouseRow x0={ROAMBAY.x + ROAMBAY.w / 2} x1={70} front={SHOP_FRONT + 0.4} face={-1} seed={77} />
         {ROAMBAY_BIKES.map(([bx, c]) => (
