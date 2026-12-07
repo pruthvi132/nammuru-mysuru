@@ -14,7 +14,7 @@ import { useDirectory } from '../people/directory'
 import { openYou } from '../hud/YouPanel'
 import { KIND_LABEL, PLACES, placeByLabel, placeLinks, type Place } from './places'
 import { STAMPABLE, usePassport } from '../passport'
-import { makePassportCard, sharePassportCard } from '../passportCard'
+import { usePassportShare } from '../hud/usePassportShare'
 import { StampImg } from '../hud/Passport'
 import {
   BACKEND,
@@ -336,24 +336,8 @@ function WalkGuide() {
 
 function Passport() {
   const stamps = usePassport((s) => s.stamps)
-  const me = useDirectory((s) => s.me)
-  const [note, setNote] = useState<string | null>(null)
   const got = STAMPABLE.filter((p) => stamps[p.id]).length
-  // the card is drawn as soon as the passport opens (and again if a stamp lands), so SHARE opens the share sheet at once
-  const card = useRef<Blob | null>(null)
-  const name = me?.name ?? null
-  useEffect(() => {
-    let live = true
-    card.current = null
-    makePassportCard(stamps, name)
-      .then((b) => {
-        if (live) card.current = b
-      })
-      .catch(() => {})
-    return () => {
-      live = false
-    }
-  }, [stamps, name])
+  const { share, note } = usePassportShare()
   // each district's page: your stamps first, in the order you got them, then the places still to go
   const groups = DISTRICTS.filter((d) => d.built)
     .map((d) => {
@@ -362,12 +346,6 @@ function Passport() {
       return { d, items: [...done, ...all.filter((p) => !stamps[p.id])] }
     })
     .filter((g) => g.items.length)
-  const share = async () => {
-    const blob = card.current ?? (await makePassportCard(stamps, name).catch(() => null))
-    if (!blob) return setNote('COULDN’T MAKE THE CARD. TRY AGAIN.')
-    const r = await sharePassportCard(blob, got)
-    setNote(r === 'saved' ? 'SAVED: POST IT TO YOUR STORY' : r === 'failed' ? 'COULDN’T SHARE THE CARD. TRY AGAIN.' : null)
-  }
   return (
     <Sheet title="MYSURU PASSPORT" kn="ಮೈಸೂರು ಪಾಸ್‌ಪೋರ್ಟ್">
       <div className="pass-head">

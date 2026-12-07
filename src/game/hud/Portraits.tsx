@@ -36,6 +36,25 @@ export function usePortrait(character: string): string | null {
   return url ?? null
 }
 
+/** The photo for a character style, taking it if need be; null if it can't be taken here (lite mode, or it failed). */
+export function portraitFor(character: string): Promise<string | null> {
+  const s = usePortraits.getState()
+  if (s.urls[character]) return Promise.resolve(s.urls[character])
+  if (useQuality.getState().lite || s.failed[character]) return Promise.resolve(null)
+  if (!s.queue.includes(character)) usePortraits.setState({ queue: [...s.queue, character] })
+  return new Promise((resolve) => {
+    const stop = usePortraits.subscribe((n) => {
+      if (n.urls[character]) {
+        stop()
+        resolve(n.urls[character])
+      } else if (n.failed[character]) {
+        stop()
+        resolve(null)
+      }
+    })
+  })
+}
+
 /** Waits for the model, lets it settle into its idle pose for a few frames, then keeps the picture. */
 function Shot({ id }: { id: string }) {
   const gl = useThree((s) => s.gl)

@@ -46,7 +46,20 @@ function WordStamp({ text, ink, framed = true, className }: { text: string; ink:
  * The photo page of a Namma Mysuru passport: the character's portrait, their name as a passport writes it, what they
  * do, where they're from, a signature and the two machine-readable lines. Your own page also counts your stamps.
  */
-export function PassportBio({ p, own, onStamps }: { p: BioPerson; own?: boolean; onStamps?: () => void }) {
+export function PassportBio({
+  p,
+  own,
+  onStamps,
+  onShare,
+  note,
+}: {
+  p: BioPerson
+  own?: boolean
+  onStamps?: () => void
+  /** Your own page: share your passport (the photo page and your stamps, as a picture). */
+  onShare?: () => void
+  note?: string | null
+}) {
   const photo = usePortrait(p.character)
   const look = getCharacter(p.character)
   const { surname, given } = splitName(p.name)
@@ -105,11 +118,21 @@ export function PassportBio({ p, own, onStamps }: { p: BioPerson; own?: boolean;
           </div>
         ))}
       </dl>
-      {own && onStamps && (
-        <button className="pbio-stamps" onClick={onStamps}>
-          SEE MY STAMPS ▸
-        </button>
+      {own && (onStamps || onShare) && (
+        <div className="pbio-acts">
+          {onShare && (
+            <button className="pbio-stamps pbio-share" onClick={onShare}>
+              SHARE MY PASSPORT ▸
+            </button>
+          )}
+          {onStamps && (
+            <button className="pbio-stamps" onClick={onStamps}>
+              SEE MY STAMPS ▸
+            </button>
+          )}
+        </div>
       )}
+      {note && <p className="pbio-note">{note}</p>}
 
       <div className="pbio-mrz" aria-label="Machine-readable lines">
         <span>{l1}</span>

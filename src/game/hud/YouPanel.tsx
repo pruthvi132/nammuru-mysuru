@@ -12,6 +12,7 @@ import { useCanSetStatus } from './StatusEditor'
 import { Wardrobe, openWardrobe } from './Wardrobe'
 import { closeWardrobe, useWardrobe } from '../wardrobe'
 import { PassportBio } from './PassportBio'
+import { usePassportShare } from './usePassportShare'
 import { openPanel } from '../nammuru/platform'
 
 // THE YOU PANEL — one panel, three tabs: PROFILE (V) · STATUS (N) · INVITES (I).
@@ -150,6 +151,7 @@ export function ProfilePanel() {
   const me = useDirectory((s) => s.me)
   const net = useNet((s) => s.status)
   const dressing = useWardrobe((s) => s.open)
+  const { share, note } = usePassportShare(open && !dressing)
   useYouKeys()
 
   useEffect(() => {
@@ -213,6 +215,8 @@ export function ProfilePanel() {
           closeYou()
           openPanel('passport')
         }}
+        onShare={share}
+        note={note}
       />
       <p className={`you-p-state${live && !elsewhere ? ' you-p-state--live' : ''}`}>
         <span className="np-dot" /> {state}

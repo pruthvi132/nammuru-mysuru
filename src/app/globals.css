@@ -9857,3 +9857,28 @@ body:has(.wd) .touch-tip {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.pbio-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pbio-acts .pbio-stamps {
+  margin-top: 0;
+}
+
+/* the share: filled, so it leads */
+.pbio-share {
+  background: #8a5530;
+  color: var(--cream);
+}
+
+.pbio-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #8a5530;
+}
