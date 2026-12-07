@@ -36,9 +36,10 @@ export const IS_PRODUCTION = process.env.VERCEL_ENV === 'production'
 export const ANALYTICS_ON = IS_PRODUCTION && !!GA_ID
 
 /** This city's source code (AGPL-3.0). Linked from the pause menu. */
-/** What a shared link says (WhatsApp, X, LinkedIn…): a hook first, under a real night-time frame of Palace Road
- *  (app/opengraph-image.jpg). The tab title and search snippet stay plain (SITE_TITLE, SITE_DESCRIPTION). */
-export const SHARE_TITLE = 'This isn’t a video. It’s Mysuru, and you can walk it.'
-export const SHARE_DESCRIPTION =
-  'Stand on Palace Road as the bulbs come on, grab a dose at Mylari, climb Chamundi Hill. A 3D Mysuru in your browser, then see who’s in town and say hi. Free, no app.'
+/** What a shared link says (WhatsApp, X, LinkedIn…), under a real night-time frame of Palace Road (app/opengraph-image.jpg).
+ *  WhatsApp chats show only the photo, the title and the address for a big preview, so the title carries the pitch on
+ *  its own (two lines at most); the description shows in Status, small previews and other apps, and WhatsApp asks for
+ *  80 characters or fewer. The tab title and search snippet stay plain (SITE_TITLE, SITE_DESCRIPTION). */
+export const SHARE_TITLE = 'This isn’t a video. It’s Mysuru in 3D, and you can walk it.'
+export const SHARE_DESCRIPTION = 'The palace lit up, a Mylari dose, Chamundi Hill. Free in your browser, no app.'
 export const SOURCE_URL = 'https://github.com/pruthvi132/nammuru-mysuru'
