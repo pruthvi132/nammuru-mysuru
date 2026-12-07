@@ -9584,3 +9584,263 @@ body:has(.wd) .touch-tip {
     animation: none;
   }
 }
+
+/* the passport-photo booth: a small canvas kept off screen */
+.portrait-studio {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  pointer-events: none;
+}
+
+/* --- the passport photo page, at the top of every profile ------------------------------------------ */
+
+.pbio {
+  position: relative;
+  flex: none;
+  container-type: inline-size;
+  margin: 6px 0 14px;
+  padding: 12px 14px 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  color: #2b211b;
+  background-color: #efe4cc;
+  background-image:
+    repeating-radial-gradient(circle at 92% 8%, rgba(30, 76, 151, 0.07) 0 1px, transparent 1px 7px),
+    repeating-radial-gradient(circle at 6% 96%, rgba(166, 43, 36, 0.06) 0 1px, transparent 1px 9px);
+  box-shadow: 0 5px 0 rgba(16, 10, 14, 0.45);
+  font-family: var(--font-display), sans-serif;
+  user-select: text;
+}
+
+.pbio-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1.5px dashed rgba(74, 58, 46, 0.35);
+}
+
+.pbio-mark .mark {
+  width: 22px;
+  height: 27px;
+}
+
+.pbio-mark .mark-dim {
+  fill: transparent;
+}
+
+.pbio-mark .mark-lit-svg {
+  fill: #8a5530;
+}
+
+.pbio-mark .mark .mark-door {
+  fill: #efe4cc;
+}
+
+.pbio-issuer,
+.pbio-doc {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  color: #4a3a2e;
+}
+
+.pbio-issuer small,
+.pbio-doc small {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: #8a5530;
+}
+
+.pbio-issuer small {
+  font-family: var(--font-kannada), sans-serif;
+  letter-spacing: 0;
+}
+
+.pbio-doc {
+  margin-left: auto;
+  text-align: right;
+}
+
+.pbio-main {
+  display: flex;
+  gap: 14px;
+}
+
+.pbio-photo {
+  flex: none;
+  width: 96px;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #d9e1e6;
+  box-shadow: 0 0 0 1px rgba(74, 58, 46, 0.25);
+}
+
+.pbio-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* printed onto the page: a touch warmer and flatter than the screen */
+  filter: sepia(0.12) saturate(0.92) contrast(0.96);
+}
+
+.pbio-photo-wait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 36%, var(--accent) 0 17%, transparent 18%),
+    radial-gradient(ellipse 46% 30% at 50% 100%, var(--accent) 0 98%, transparent 100%);
+  opacity: 0.35;
+}
+
+.pbio-names {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.pbio-k {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #7a6a5a;
+}
+
+.pbio-name {
+  margin-bottom: 5px;
+  font-size: 24px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.pbio-name--given {
+  font-size: 19px;
+}
+
+.pbio-sign {
+  margin-top: auto;
+  padding: 0 2px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  font-style: italic;
+  color: #1e4c97;
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  border-bottom: 1px solid rgba(74, 58, 46, 0.4);
+}
+
+.pbio-k--sign {
+  margin-top: 2px;
+  font-size: 8.5px;
+}
+
+.pbio-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 14px;
+  margin: 12px 0 0;
+}
+
+.pbio-fields > div {
+  min-width: 0;
+}
+
+.pbio-fields .pbio-wide {
+  grid-column: 1 / -1;
+}
+
+.pbio-fields dd {
+  margin: 1px 0 0;
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.pbio-stamps {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1.5px solid #8a5530;
+  border-radius: 999px;
+  background: transparent;
+  color: #8a5530;
+  font-family: var(--font-display), sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  cursor: var(--cur-link);
+}
+
+.pbio-stamps:hover,
+.pbio-stamps:focus-visible {
+  background: #8a5530;
+  color: var(--cream);
+}
+
+/* the machine-readable lines, as a passport prints them */
+.pbio-mrz {
+  display: flex;
+  flex-direction: column;
+  margin: 12px -14px -10px;
+  padding: 8px 14px 9px;
+  background: rgba(255, 255, 255, 0.35);
+  border-top: 1px solid rgba(74, 58, 46, 0.2);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* 44 characters exactly across the page (a monospace character is about 0.6em wide) */
+  font-size: calc((100cqw - 30px) / 26.6);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #2b211b;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* stamps pressed onto the page */
+.pbio-ink {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+}
+
+.pbio-ink--open {
+  width: 150px;
+  right: 10px;
+  top: 92px;
+  transform: rotate(-11deg);
+}
+
+.pbio-ink--specimen {
+  width: 72%;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  opacity: 0.55;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

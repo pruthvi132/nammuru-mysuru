@@ -43,6 +43,7 @@ export function rowToProfile(r: ProfileRow, slot: [number, number, number]): Pro
     status: rowStatus(r),
     college: r.college || undefined,
     work: readWork(r.work),
+    since: Date.parse(r.created_at) || undefined,
   }
 }
 

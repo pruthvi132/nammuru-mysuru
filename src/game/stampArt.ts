@@ -325,6 +325,48 @@ export function stampCanvas(p: Place, at: number, size: number, f: Fonts): HTMLC
   return c
 }
 
+/**
+ * A word stamp for a passport page: a framed box (OPEN TO WORK) or bare letters (SPECIMEN), roughed up like the
+ * place stamps. `w` × `h` px.
+ */
+export function wordStampCanvas(text: string, ink: string, w: number, h: number, f: Fonts, framed = true): HTMLCanvasElement {
+  const c = document.createElement('canvas')
+  c.width = Math.round(w)
+  c.height = Math.round(h)
+  const ctx = c.getContext('2d')!
+  ctx.translate(w / 2, h / 2)
+  ctx.strokeStyle = ink
+  ctx.fillStyle = ink
+  if (framed) {
+    ctx.lineWidth = h * 0.07
+    roundRect(ctx, w * 0.94, h * 0.84, h * 0.1)
+    ctx.stroke()
+    ctx.lineWidth = h * 0.025
+    roundRect(ctx, w * 0.94 - h * 0.17, h * 0.84 - h * 0.17, h * 0.06)
+    ctx.stroke()
+  }
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  const size = fit(ctx, text, w * (framed ? 0.78 : 0.96), h * (framed ? 0.42 : 0.8), 8, (s) => `800 ${s}px ${f.display}`)
+  ctx.font = `800 ${size}px ${f.display}`
+  ctx.fillText(text, 0, h * 0.03)
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
+  distress(ctx, Math.max(w, h), seeded(text))
+  return c
+}
+
+const words = new Map<string, Promise<string>>()
+/** A word stamp as an image (cached). */
+export function wordStampURL(text: string, ink: string, framed = true, w = 360, h = 120): Promise<string> {
+  const key = `${text}:${ink}:${framed}:${w}x${h}`
+  let u = words.get(key)
+  if (!u) {
+    u = stampFonts().then((f) => wordStampCanvas(text, ink, w, h, f, framed).toDataURL('image/png'))
+    words.set(key, u)
+  }
+  return u
+}
+
 const urls = new Map<string, Promise<string>>()
 /** A stamp as an image for the page (cached per place and date). */
 export function stampURL(p: Place, at: number, size = 300): Promise<string> {

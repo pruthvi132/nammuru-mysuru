@@ -11,6 +11,8 @@ import { HOSTED } from '@/lib/hosting'
 import { useCanSetStatus } from './StatusEditor'
 import { Wardrobe, openWardrobe } from './Wardrobe'
 import { closeWardrobe, useWardrobe } from '../wardrobe'
+import { PassportBio } from './PassportBio'
+import { openPanel } from '../nammuru/platform'
 
 // THE YOU PANEL — one panel, three tabs: PROFILE (V) · STATUS (N) · INVITES (I).
 // Opened from your tag bottom-right, the keys, the pause menu or the missions. design.md §10.6: the same
@@ -193,7 +195,25 @@ export function ProfilePanel() {
   return (
     <YouShell>
       <YouTabs active="profile" />
-      <h2 className="cr-title">{me.name.toUpperCase()}</h2>
+      <h2 className="sr-only">{me.name}</h2>
+      <PassportBio
+        own
+        p={{
+          id: me.id,
+          name: me.name,
+          role: me.role,
+          company: me.company ?? undefined,
+          location: me.location,
+          college: me.college || undefined,
+          character: me.character,
+          openToWork: me.open_to_work,
+          since: Date.parse(me.created_at) || undefined,
+        }}
+        onStamps={() => {
+          closeYou()
+          openPanel('passport')
+        }}
+      />
       <p className={`you-p-state${live && !elsewhere ? ' you-p-state--live' : ''}`}>
         <span className="np-dot" /> {state}
       </p>

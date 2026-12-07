@@ -9,9 +9,10 @@ import { activeStatus } from '../status'
 import { isTyping } from '../player/input'
 import { ConnectBlock, ConnectFlow } from './Connections'
 import { useNet } from '../net/useNet'
-import { districtInfo, placeLabel, type DistrictId } from '../districts/registry'
+import { districtInfo, type DistrictId } from '../districts/registry'
 import { HOSTED } from '@/lib/hosting'
 import { SayHi, WorkList } from '../nammuru/ui'
+import { PassportBio } from './PassportBio'
 
 const byId = (id: string | null) => (id ? getPeople().find((p) => p.id === id) : undefined)
 
@@ -122,19 +123,9 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
           </button>
         </div>
 
-        <h2 className="pp-name">{p.name}</h2>
-        <div className="pp-role">
-          {p.role}
-          {p.company && (
-            <>
-              {' '}
-              <span>·</span> {p.company}
-            </>
-          )}
-        </div>
-        <div className="pp-loc">
-          <span className="pp-pin" /> {placeLabel(p.location)}
-        </div>
+        {/* who they are, as their passport's photo page */}
+        <h2 className="sr-only">{p.name}</h2>
+        <PassportBio p={p} />
 
         {activeStatus(p.status) && (
           <div className="pp-note">
@@ -142,14 +133,6 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
             <span className="pp-note-body">
               <span className="pp-note-k">STATUS</span>
               <span className="pp-note-t">{p.status!.text}</span>
-            </span>
-          </div>
-        )}
-
-        {p.openToWork && (
-          <div className="pp-status slant pp-status--open">
-            <span className="unslant">
-              <span className="np-dot" /> OPEN TO WORK
             </span>
           </div>
         )}
@@ -167,12 +150,6 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
           </section>
         )}
         <WorkList id={p.id} />
-        {p.college && (
-          <section className="pp-section">
-            <h3>STUDIED AT</h3>
-            <p>{p.college}</p>
-          </section>
-        )}
         {p.skills.length > 0 && (
           <div className="pp-skills">
             {p.skills.map((k) => (
@@ -182,12 +159,6 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
             ))}
           </div>
         )}
-        <section className="pp-section">
-          <h3>PLAYS AS</h3>
-          <p>
-            <span className="pp-swatch" /> {style.name}
-          </p>
-        </section>
 
         <div className="pp-links">
           {HOSTED ? <SayHi id={p.id} sample={p.sample} /> : <ConnectBlock p={p} onConnect={() => setConnecting(true)} />}

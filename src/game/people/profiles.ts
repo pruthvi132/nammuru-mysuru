@@ -29,6 +29,8 @@ export type Profile = {
   sample?: boolean
   /** Their status above the nameplate (Phase 5F): a short line + emoji. */
   status?: Status
+  /** When they became a resident (ms), for their passport page. */
+  since?: number
 }
 
 const PI = Math.PI

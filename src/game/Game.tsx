@@ -35,6 +35,7 @@ import { AudioDirector } from './audio/AudioDirector'
 import { startNammuru } from './nammuru/platform'
 import { NammuruDock, NammuruPanels, StoryCard } from './nammuru/ui'
 import { PassportWatcher, StampToast } from './hud/Passport'
+import { PortraitStudio } from './hud/Portraits'
 import { useGame } from './store'
 import { isTablet, isTouch, profile, showQualityDebug, useDebugToggles, useQuality, type DebugToggles } from './device'
 import { FrameGraph, RenderStats } from './hud/FrameGraph'
@@ -112,6 +113,7 @@ export default function Game() {
       <StoryCard />
       <PassportWatcher />
       <StampToast />
+      <PortraitStudio />
       <NammuruDock />
       <NammuruPanels />
       <Search />
