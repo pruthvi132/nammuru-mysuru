@@ -49,7 +49,7 @@ export function HUD() {
           {!HOSTED && <ConnectHud />}
           <button className="slant hud-find" onClick={() => useGame.getState().setSearch(true)}>
             <span className="unslant">
-              <span className="find-glass" /> FIND SOMEONE <span className="keycap">F</span>
+              <span className="find-glass" /> <span className="hud-find-label">FIND SOMEONE</span> <span className="keycap">F</span>
             </span>
           </button>
         </div>

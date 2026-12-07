@@ -7652,41 +7652,86 @@ html.touch .pause-row--primary:focus-visible {
   }
 }
 
-/* Phones in the city: the bottom edge holds, from the bottom up, the invisible bar (when you're a guest),
-   the dock, then the story card. A prompt (the portal's TRAVEL, a person's SAY HI) takes the dock's place
-   while it's up, so nothing is ever drawn over something you might tap. */
+/* Phones in the city, kept spare: one row at the bottom (GUIDE · WORK · KATTE, and you: your face if you're
+   signed in, JOIN if not), the place name top left, and two icons top right (find, pause). The invisible
+   bar, the YOU tag, the lights pill and the head counts are desktop furniture. A prompt (the portal's
+   TRAVEL, a person's SAY HI) takes the row's place while it's up. */
+.nm-tab--join {
+  display: none;
+}
+
+/* the dock's YOU opens the same panel as the YOU tag, so with the dock up the tag stands down */
+body:has(.nm-tab--me) .you {
+  display: none;
+}
+
 @media (max-width: 820px), (max-height: 520px) {
-  body:has(.ghostbar) .nm-dock {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
+  .ghostbar,
+  .you,
+  .nm-live,
+  .nm-count,
+  .hud-lights,
+  .hud-city,
+  .hud-find-label,
+  .hud-find .keycap {
+    display: none;
+  }
+  .hud-weather:not(.hud-weather--held) {
+    display: none;
+  }
+  .hud-find {
+    padding: 8px 10px;
+  }
+  .hud-find .find-glass {
+    width: 14px;
+    height: 14px;
+  }
+  .nm-tabs {
+    gap: 2px;
+    padding: 4px;
+  }
+  .nm-tab {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .nm-tab--join {
+    display: inline-flex;
+    color: #dcebfa;
+  }
+  .nm-tab--join .unslant {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nm-join-icon {
+    width: 12px;
+    height: 16px;
+    fill: rgba(220, 235, 250, 0.1);
+    stroke: #dcebfa;
+    stroke-width: 2;
+    stroke-dasharray: 3 2.4;
   }
   body:has(.prompt) .nm-dock {
     opacity: 0;
     pointer-events: none;
   }
-  body:has(.ghostbar) .prompt {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+  .nm-story-card {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+    padding: 12px 14px;
   }
-  body:has(.ghostbar) .nm-story-card {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 134px);
+  .nm-story-card .nm-story {
+    font-size: 13px;
   }
-  body:has(.ghostbar):has(.prompt) .nm-story-card {
-    display: none;
+  .nm-link {
+    min-height: 26px;
+    font-size: 11px;
+    padding: 4px 8px;
   }
-  /* the top-right column is narrow next to the place name: a smaller lights pill, and toasts below it */
-  .hud-lights {
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    padding: 3px 8px;
+  .touch-tip {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 64px);
   }
   .toast {
-    top: calc(env(safe-area-inset-top, 0px) + 112px);
-  }
-}
-
-/* the first-run thumb hints sit above the bottom stack instead of peeking out beside it */
-@media (max-width: 820px), (max-height: 520px) {
-  body:has(.ghostbar) .touch-tip {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 140px);
+    top: calc(env(safe-area-inset-top, 0px) + 84px);
   }
 }
 

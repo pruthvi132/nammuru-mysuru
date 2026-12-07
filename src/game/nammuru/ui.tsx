@@ -10,6 +10,8 @@ import { isTyping, requestLook } from '../player/input'
 import { requestJump } from '../player/jump'
 import { useClock } from '../scene/time'
 import { isTouch } from '../device'
+import { useDirectory } from '../people/directory'
+import { openYou } from '../hud/YouPanel'
 import { KIND_LABEL, PLACES, placeByLabel, placeLinks, type Place } from './places'
 import {
   BACKEND,
@@ -109,6 +111,8 @@ export function NammuruDock() {
   const here = useNammuru((s) => s.here)
   const residents = useNammuru((s) => s.residents)
   const busy = useGame((s) => !!s.openId || s.searchOpen || s.paused || s.portalOpen || !!s.travel || s.profileOpen || s.statusOpen || s.invitesOpen || s.connectOpen)
+  // on the website, anyone signed in (approved or still in review) gets their face here: it opens YOU
+  const signedIn = useDirectory((s) => s.me)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -162,22 +166,41 @@ export function NammuruDock() {
         {tab('work', 'WORK', 'B')}
         {tab('katte', 'KATTE', 'K')}
         {state === 'member' && (!WEB || me) && tab('chats', 'CHATS', 'T', unread)}
-        {state === 'member' && me && (
+        {(WEB ? signedIn : state === 'member' && me) ? (
           <button
             className="nm-tab nm-tab--me slant"
+            aria-label="You: your card, look, status and invites"
             onClick={() => {
               openPanel(null)
-              const ob = useOnboarding.getState()
-              ob.fromProfile()
-              ob.setStep(1)
-              useGame.getState().startCreate()
+              openYou('profile')
             }}
           >
             <span className="unslant">
-              <Face id={me.id} name={me.name} size={20} />
-              <span className="nm-me-label">YOUR CARD</span>
+              <Face id={(WEB ? signedIn : me)!.id} name={(WEB ? signedIn : me)!.name} size={20} />
+              <span className="nm-me-label">YOU</span>
+              <span className="nm-kbd">V</span>
             </span>
           </button>
+        ) : (
+          WEB && (
+            // phones only (desktop has the invisible bar): the one way in, which also has SIGN IN
+            <button
+              className="nm-tab nm-tab--join slant"
+              onClick={() => {
+                openPanel(null)
+                useOnboarding.getState().setStep(0)
+                useGame.getState().startCreate()
+              }}
+            >
+              <span className="unslant">
+                <svg className="nm-join-icon" viewBox="0 0 24 32" aria-hidden>
+                  <circle cx="12" cy="8" r="5.5" />
+                  <path d="M2.5 31v-7.5C2.5 18 6.8 15.5 12 15.5s9.5 2.5 9.5 8V31" />
+                </svg>
+                JOIN
+              </span>
+            </button>
+          )
         )}
       </div>
       {residents.length > 0 && (
