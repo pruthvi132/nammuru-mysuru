@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Barlow, Barlow_Condensed, Noto_Sans_Kannada } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { Analytics } from '@vercel/analytics/next'
 import { ANALYTICS_ON, GA_ID, IS_PRODUCTION, SHARE_DESCRIPTION, SHARE_TITLE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -70,6 +71,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {IS_PRODUCTION && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
         {children}
+        {/* Vercel Web Analytics: visitor and page-view counts, production only */}
+        {IS_PRODUCTION && <Analytics />}
       </body>
       {ANALYTICS_ON && <GoogleAnalytics gaId={GA_ID} />}
     </html>
