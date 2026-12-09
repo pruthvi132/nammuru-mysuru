@@ -17,6 +17,7 @@ import { Bicycle, Scooter } from '../../world/Props'
 import { GardenHostel } from '../../world/GardenHostel'
 import { KerbLines } from '../gokulam/World'
 import { dialTexture } from '../../world/mysuru/Street'
+import { LOGOS } from '../../logos'
 import {
   mkColliders,
   CART,
@@ -845,7 +846,7 @@ function Roambay() {
         p={[0, 4.18, 0.06]}
         w={4.4}
         h={0.74}
-        spec={{ title: 'ROAMBAY HOSTELS', sub: 'BACKPACKERS · DORMS · LIBRARY', bg: '#7A2E2A', fg: '#F4E3B0' }}
+        spec={{ title: 'ROAMBAY HOSTELS', sub: 'BACKPACKERS · DORMS · LIBRARY', bg: '#7A2E2A', fg: '#F4E3B0', logo: LOGOS.roambay }}
         frame="#5A3A22"
         depth={0.08}
       />
@@ -884,7 +885,7 @@ function Xplorest() {
       </group>
       <Door p={[-2.5, 0, 0]} w={1.2} h={2.3} c="#1F4E8C" frame={LIME} />
       <Win p={[1.1, 1.45, 0]} w={3.2} h={1.6} frame="#1F4E8C" shade={false} />
-      <Sign p={[0, 2.86, 0.06]} w={6.4} h={0.8} spec={{ title: 'XPLOREST', sub: 'BACKPACKERS HOSTEL', bg: '#1F4E8C', fg: '#FFF6E5' }} frame={LIME} depth={0.08} />
+      <Sign p={[0, 2.86, 0.06]} w={6.4} h={0.8} spec={{ title: 'XPLOREST', sub: 'BACKPACKERS HOSTEL', bg: '#FFF6E5', fg: '#1F4E8C', logo: LOGOS.xplorest }} frame={LIME} depth={0.08} />
       {[1, 2].map((f) =>
         [-2, 2].map((wx) => <Win key={`${f}${wx}`} p={[wx, f * FH + 1.65, 0]} w={1.3} h={1.45} frame={LIME} curtain={(f + wx) % 3 === 0 ? '#D9846B' : null} />),
       )}
@@ -970,7 +971,7 @@ export function MarketWorld() {
           w={RAHEES.w - 0.2}
           wall="#F1C9A5"
           accent="#2F6B4F"
-          sign={{ title: 'RAHEES BI ROAMBAY', sub: 'BACKPACKER HOSTEL · GARDEN', bg: '#2F6B4F', fg: '#F4E3B0' }}
+          sign={{ title: 'RAHEES BI ROAMBAY', sub: 'RAHEES · BACKPACKER HOSTEL · GARDEN', bg: '#2F6B4F', fg: '#F4E3B0', logo: LOGOS.roambay }}
           seed={781}
         />
         <Xplorest />

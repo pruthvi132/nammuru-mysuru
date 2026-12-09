@@ -17,6 +17,7 @@ import { KerbLines } from '../gokulam/World'
 import { GardenHostel } from '../../world/GardenHostel'
 import { Coworks } from '../../world/mysuru/Cowork'
 import { coworksIn } from '../../coworking'
+import { LOGOS } from '../../logos'
 import { ROW_ST, SIDE_POST, SIDE_ST, mgColliders, GREEN, LEO, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
 
 const EXT = 120
@@ -236,7 +237,7 @@ export function ManasagangotriWorld() {
           depth={LEO.depth}
           wall="#E3E0D5"
           accent="#3D2A5C"
-          sign={{ title: 'LEO VISHROAM', sub: 'HOSTEL · GARDEN · WORK DESKS', bg: '#3D2A5C', fg: '#F4E3B0' }}
+          sign={{ title: 'LEO VISHROAM', sub: 'HOSTEL · GARDEN · WORK DESKS', bg: '#3D2A5C', fg: '#F4E3B0', logo: LOGOS.leovishroam }}
           seed={791}
         />
         {/* the Green Hotel: whitewashed, green shutters; the Malgudi Coffee Shop inside */}
@@ -248,7 +249,7 @@ export function ManasagangotriWorld() {
           depth={GREEN.depth}
           wall="#F7F4EC"
           accent="#2F6B4F"
-          sign={{ title: 'THE GREEN HOTEL', sub: 'MALGUDI COFFEE SHOP · CHITTARANJAN PALACE', bg: '#2F6B4F', fg: '#F7F4EC' }}
+          sign={{ title: 'THE GREEN HOTEL', sub: 'MALGUDI COFFEE SHOP · CHITTARANJAN PALACE', bg: '#F7F4EC', fg: '#2F6B4F', logo: LOGOS.greenhotel }}
           seed={792}
         />
         <Canteen />

@@ -227,7 +227,13 @@ export function farFacadeTex(wall: string) {
 // Signboards (Kannada + English, hand-painted)
 // ---------------------------------------------------------------------------
 
-export type SignSpec = { title: string; kn?: string; sub?: string; bg: string; fg: string }
+/**
+ * A place's own logo on its signboard (an image from public/logos). A crest or monogram (mark) stands beside the
+ * lettering; a wordmark takes the name's place. plate puts a light panel behind it where the board's colour would
+ * swallow it.
+ */
+export type SignLogo = { src: string; aspect: number; mark?: boolean; plate?: string }
+export type SignSpec = { title: string; kn?: string; sub?: string; bg: string; fg: string; logo?: SignLogo }
 
 export function fontVar(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || 'sans-serif'
@@ -281,19 +287,40 @@ export function signTexture(spec: SignSpec, w: number, h: number) {
   ctx.strokeRect(bw * 1.3, bw * 1.3, W - bw * 2.6, H - bw * 2.6)
   ctx.globalAlpha = 1
 
-  type Line = { text: string; font: (s: number) => string; size: number }
+  type Line = { text: string; font: (s: number) => string; size: number; logo?: boolean }
+  const logo = spec.logo
   const lines: Line[] = []
   if (spec.kn) lines.push({ text: spec.kn, font: (s) => `700 ${s}px ${kn}`, size: 0.25 })
-  lines.push({ text: spec.title, font: (s) => `italic 800 ${s}px ${display}`, size: spec.kn || spec.sub ? 0.36 : 0.56 })
+  // a squarish wordmark needs more height than a long one to read
+  const word = !!logo && !logo.mark
+  const grow = word && logo.aspect < 2.5 ? 1.35 : 1
+  lines.push({ text: spec.title, font: (s) => `italic 800 ${s}px ${display}`, size: (spec.kn || spec.sub ? 0.36 : 0.56) * grow, logo: word })
   if (spec.sub) lines.push({ text: spec.sub, font: (s) => `600 ${s}px ${body}`, size: 0.13 })
   const gap = 0.05
   const total = lines.reduce((a, l) => a + l.size, 0) + gap * (lines.length - 1)
   let y = ((1 - total) / 2) * H
 
+  // a crest stands at the left; the lettering centres in what's left
+  let left = 0
+  let mark: [number, number, number, number] | null = null
+  if (logo?.mark) {
+    const bh = H * 0.62
+    const bw = bh * Math.min(Math.max(logo.aspect, 0.7), 2.1)
+    mark = [H * 0.16, (H - bh) / 2, bw, bh]
+    left = mark[0] + bw + H * 0.08
+  }
+  const cx = (left + W) / 2
+  let slot: [number, number, number] | null = null // a wordmark's place: centre y, height, max width
+
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  const maxW = W * 0.86
+  const maxW = (W - left) * 0.86
   for (const l of lines) {
+    if (l.logo) {
+      slot = [y + (l.size * H) / 2, l.size * H * 1.18, maxW]
+      y += (l.size + gap) * H
+      continue
+    }
     let size = l.size * H
     ctx.font = l.font(size)
     const m = ctx.measureText(l.text).width
@@ -303,9 +330,9 @@ export function signTexture(spec: SignSpec, w: number, h: number) {
     }
     const cy = y + (l.size * H) / 2
     ctx.fillStyle = 'rgba(0,0,0,0.2)'
-    ctx.fillText(l.text, W / 2 + size * 0.03, cy + size * 0.05)
+    ctx.fillText(l.text, cx + size * 0.03, cy + size * 0.05)
     ctx.fillStyle = spec.fg
-    ctx.fillText(l.text, W / 2, cy)
+    ctx.fillText(l.text, cx, cy)
     y += (l.size + gap) * H
   }
 
@@ -315,7 +342,38 @@ export function signTexture(spec: SignSpec, w: number, h: number) {
     ctx.fillStyle = r() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'
     ctx.fillRect(r() * W, r() * H, 2 + r() * 3, 2 + r() * 3)
   }
-  return toTex(c, false)
+  const tex = toTex(c, false)
+  if (logo) {
+    const img = new Image()
+    img.decoding = 'async'
+    img.onload = () => {
+      let x: number, top: number, dw: number, dh: number
+      if (mark) {
+        const [bx, by, bw, bh] = mark
+        dh = Math.min(bh, bw / logo.aspect)
+        dw = dh * logo.aspect
+        x = bx + (bw - dw) / 2
+        top = by + (bh - dh) / 2
+      } else {
+        const [sy, sh, sw] = slot!
+        dh = Math.min(sh, sw / logo.aspect)
+        dw = dh * logo.aspect
+        x = cx - dw / 2
+        top = sy - dh / 2
+      }
+      if (logo.plate) {
+        const p = dh * 0.12
+        ctx.fillStyle = logo.plate
+        ctx.beginPath()
+        ctx.roundRect(x - p, top - p, dw + p * 2, dh + p * 2, p * 1.2)
+        ctx.fill()
+      }
+      ctx.drawImage(img, x, top, dw, dh)
+      tex.needsUpdate = true
+    }
+    img.src = logo.src
+  }
+  return tex
 }
 
 /**

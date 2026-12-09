@@ -5,6 +5,7 @@ import { collegeColliders } from '../../layout'
 import type { CollegeSpec } from '../../world/mysuru/College'
 import type { SignSpec } from '../../textures'
 import { coworksIn, footprint as cwFootprint } from '../../coworking'
+import { LOGOS } from '../../logos'
 
 // Gokulam 3rd Stage, Mysuru — the café, yoga and indie builder district.
 // Calmer and greener than the Palace Quarter: a wide avenue (Gokulam Main Road) with a planted
@@ -77,11 +78,11 @@ export const BUNGALOWS: Bungalow[] = [
   },
   {
     x: -21.5, z: -18, rot: 0, w: 11, d: 9, floors: 3, wall: '#E9D8B4', accent: C.SILK_MAROON, tanks: 1, balconies: 'alt', seed: 302, gate: -18.5,
-    hostel: { title: 'PALACE HOSTEL', sub: 'BY BORRBO · DORMS · YOGA ROOM · TERRACE', bg: '#2B2F45', fg: C.WALL_BUTTER },
+    hostel: { title: 'PALACE HOSTEL', sub: 'PALACE HOSTEL · DORMS · YOGA ROOM · TERRACE', bg: '#2B2F45', fg: C.WALL_BUTTER, logo: LOGOS.borrbo },
   },
   {
     x: -15, z: -32, rot: H, w: 10, d: 9, floors: 2, wall: C.WALL_BUTTER, accent: C.TERRACOTTA, tanks: 1, balconies: 'all', seed: 303, gate: -29,
-    hostel: { title: 'ROAMBAY GOKULAM', sub: 'BACKPACKER HOSTEL · DORMS · KITCHEN', bg: '#7A2E2A', fg: '#F4E3B0' },
+    hostel: { title: 'ROAMBAY GOKULAM', sub: 'GOKULAM · BACKPACKER HOSTEL · DORMS', bg: '#7A2E2A', fg: '#F4E3B0', logo: LOGOS.roambay },
   },
   {
     x: 36, z: -18, rot: 0, w: 11, d: 9, floors: 3, wall: C.WALL_MINT, accent: '#2F6B4F', tanks: 1, balconies: 'alt', seed: 304, gate: 38.5,
@@ -119,12 +120,12 @@ export const TRIPPR_BOARD: [number, number] = [TRIPPR.x - TRIPPR.d / 2 - 0.9, -4
 export const GOKULAM_COLLEGES: CollegeSpec[] = [
   {
     id: 'vvce', x: 15, z: -32, rot: -H, w: 12, d: 11, floors: 4, style: 'modern', wall: '#E4DFD5', accent: C.SILK_MAROON,
-    sign: { title: 'VIDYAVARDHAKA COLLEGE OF ENGINEERING', kn: 'ವಿದ್ಯಾವರ್ಧಕ ಎಂಜಿನಿಯರಿಂಗ್ ಕಾಲೇಜು', sub: 'VVCE · GOKULAM 3RD STAGE', bg: C.SILK_MAROON, fg: '#FFF6E5' },
+    sign: { title: 'VIDYAVARDHAKA COLLEGE OF ENGINEERING', kn: 'ವಿದ್ಯಾವರ್ಧಕ ಎಂಜಿನಿಯರಿಂಗ್ ಕಾಲೇಜು', sub: 'VVCE · GOKULAM 3RD STAGE', bg: C.SILK_MAROON, fg: '#FFF6E5', logo: LOGOS.vvce },
     board: { lx: 4.4, bz: 2.0, w: 4.2 },
   },
   {
     id: 'nie', x: 2, z: 36, rot: Math.PI, w: 12, d: 10, floors: 3, style: 'modern', wall: '#E6E0D2', accent: C.OCHRE,
-    sign: { title: 'NIE', kn: 'ಎನ್‌ಐಇ', sub: 'THE NATIONAL INSTITUTE OF ENGINEERING', bg: '#1C1F2B', fg: C.TURMERIC },
+    sign: { title: 'NIE', kn: 'ಎನ್‌ಐಇ', sub: 'THE NATIONAL INSTITUTE OF ENGINEERING', bg: '#1C1F2B', fg: C.TURMERIC, logo: LOGOS.nie },
     board: { lx: 4.2, bz: 2.0, w: 3.4 },
   },
 ]

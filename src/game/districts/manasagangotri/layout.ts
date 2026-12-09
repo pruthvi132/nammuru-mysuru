@@ -3,6 +3,7 @@ import { BASE, collegeColliders, type AABB, type TreeSpec } from '../../layout'
 import { portalColliders } from '../palace'
 import type { CollegeSpec } from '../../world/mysuru/College'
 import { coworksIn, footprint } from '../../coworking'
+import { LOGOS } from '../../logos'
 
 // Manasagangotri, Mysuru — the University of Mysore's campus, on the shore of Kukkarahalli Lake.
 //
@@ -28,12 +29,12 @@ export const MG_COLLEGES: CollegeSpec[] = [
   },
   {
     id: 'sjce', x: 26, z: 15, rot: Math.PI, w: 13, d: 10, floors: 3, style: 'modern', wall: '#DCD6CB', accent: '#2F5D7A',
-    sign: { title: 'SJCE', kn: 'ಎಸ್‌ಜೆಸಿಇ', sub: 'JSS SCIENCE & TECHNOLOGY UNIVERSITY', bg: '#2F5D7A', fg: '#FFF6E5' },
+    sign: { title: 'SJCE', kn: 'ಎಸ್‌ಜೆಸಿಇ', sub: 'JSS SCIENCE & TECHNOLOGY UNIVERSITY', bg: '#2F5D7A', fg: '#FFF6E5', logo: LOGOS.jss },
     board: { lx: -4.4, bz: 2.0, w: 3.6 },
   },
   {
     id: 'aiish', x: -34, z: 16, rot: Math.PI, w: 12, d: 10, floors: 2, style: 'modern', wall: '#E8E2D4', accent: '#1F8A70',
-    sign: { title: 'AIISH', kn: 'ಅಖಿಲ ಭಾರತ ವಾಕ್ ಶ್ರವಣ ಸಂಸ್ಥೆ', sub: 'ALL INDIA INSTITUTE OF SPEECH AND HEARING', bg: '#1F8A70', fg: '#FFF6E5' },
+    sign: { title: 'AIISH', kn: 'ಅಖಿಲ ಭಾರತ ವಾಕ್ ಶ್ರವಣ ಸಂಸ್ಥೆ', sub: 'ALL INDIA INSTITUTE OF SPEECH AND HEARING', bg: '#1F8A70', fg: '#FFF6E5', logo: LOGOS.aiish },
     board: { lx: 4.2, bz: 2.0, w: 3.6 },
   },
 ]
