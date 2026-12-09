@@ -73,8 +73,16 @@ export const STORKS: [number, number, number][] = [
   [-26, -18.5, 2.8],
 ]
 
+/** A side street south off University Road past SJCE (x0..x1, up to z1), which turns east along the co-working row
+ *  (z0..z1, from x0 on); its footpath runs in front of the buildings up to walk. Saraswathipuram is next door. */
+export const SIDE_ST = { x0: 12.6, x1: 18.4, z1: 21 }
+export const ROW_ST = { x0: 12.6, z0: 21, z1: 25, walk: 26.5 }
+export const onSideStreets = (x: number, z: number) =>
+  (x > SIDE_ST.x0 && x < SIDE_ST.x1 && z > ROAD && z <= SIDE_ST.z1) || (x > ROW_ST.x0 && z > ROW_ST.z0 && z < ROW_ST.z1)
+
 export function mgGround(x: number, z: number) {
   if (Math.abs(z) < ROAD) return 0
+  if (onSideStreets(x, z)) return 0
   if (z > ROAD && Math.abs(x) < DRIVE) return 0
   return BASE
 }
@@ -111,13 +119,11 @@ for (const g of [GREEN]) {
   box(g.x + g.w / 2 - 0.15, g.x + g.w / 2 + 0.15, g.wall, g.wall + g.setback, 0, 1.7)
 }
 mgColliders.push(...portalColliders(MG_PORTAL.x, MG_PORTAL.z, MG_PORTAL.face))
-// the co-working lane past SJCE (Saraswathipuram and Kuvempunagar, next door)
-export const CW_LANE = { x0: 7, x1: 48, z0: 21.2, z1: 26.5 }
 for (const c of coworksIn('manasagangotri')) {
   const [x0, x1, z0, z1] = footprint(c)
   box(x0, x1, z0, z1)
 }
-// the lane's sign post
-box(CW_LANE.x0 + 1.25, CW_LANE.x0 + 1.55, CW_LANE.z0 + 0.3, CW_LANE.z0 + 0.6, 0, 2.6)
-box(CW_LANE.x0 + 4.45, CW_LANE.x0 + 4.75, CW_LANE.z0 + 0.3, CW_LANE.z0 + 0.6, 0, 2.6)
+// the side street's sign post, on the University Road footpath
+export const SIDE_POST = { x: 21.2, z: 7.2 }
+for (const s of [-1, 1]) box(SIDE_POST.x + s * 1.45 - 0.15, SIDE_POST.x + s * 1.45 + 0.15, SIDE_POST.z - 0.15, SIDE_POST.z + 0.15, 0, 2.6)
 void H

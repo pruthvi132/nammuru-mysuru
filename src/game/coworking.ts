@@ -1,7 +1,8 @@
 import type { DistrictId } from './districts/registry'
 
-// MYSURU'S CO-WORKING SPACES, each in the nearest district the city has built so far (Vijayanagar, Saraswathipuram
-// and Hebbal aren't built yet, so their spaces stand in next door; every card says where the space really is).
+// MYSURU'S CO-WORKING SPACES, each on a street in the nearest district the city has built so far (Vijayanagar,
+// Saraswathipuram and Hebbal aren't built yet, so their spaces stand in next door; every card says where the space
+// really is).
 // Logos are the spaces' own, taken from their websites (public/coworking). A space without a website gets a
 // painted name board instead.
 
@@ -45,9 +46,11 @@ export type Cowork = {
 
 const S = Math.PI // facing −Z
 const N = 0 // facing +Z
+const E = Math.PI / 2 // facing +X
+const W = -Math.PI / 2 // facing −X
 
 export const COWORKS: Cowork[] = [
-  // --- Manasagangotri: a lane past SJCE, for Saraswathipuram, Kuvempunagar, TK Layout and RR Nagar -------------
+  // --- Manasagangotri: the side street past SJCE, for Saraswathipuram, Kuvempunagar, TK Layout and RR Nagar ------
   {
     id: 'wekreate',
     back: 3.4,
@@ -120,7 +123,7 @@ export const COWORKS: Cowork[] = [
     map: 'Smart Cubicles, L3S Arcade, Ring Road, Rajarajeshwari Nagar, Mysuru',
   },
 
-  // --- Gokulam: BM Habitat on the avenue; Vijayanagar and Hebbal's spaces on the lanes behind ----------------------
+  // --- Gokulam: BM Habitat on the avenue, Mikro Grafeio on 4th Cross, Vijayanagar and Hebbal's on the cross street ---
   {
     id: 'myofficespace',
     back: 3.6,
@@ -138,11 +141,11 @@ export const COWORKS: Cowork[] = [
   },
   {
     id: 'mikrografeio',
-    back: 2.8,
+    back: 4.6,
     name: 'Mikro Grafeio',
     district: 'gokulam',
     area: 'GOKULAM MAIN ROAD',
-    x: 27.5, z: -31, rot: N, w: 9, d: 8, floors: 3,
+    x: -15, z: -45, rot: E, w: 10, d: 9, floors: 3,
     wall: '#EEE7DA', accent: '#D58A36',
     logo: { src: '/coworking/mikrografeio.png', aspect: 2.443, plate: '#FFFFFF' },
     sub: 'BEYOND WORKSPACES · MANAGED OFFICES',
@@ -162,7 +165,7 @@ export const COWORKS: Cowork[] = [
     logo: { src: '/coworking/greencoworks.png', aspect: 1.012, plate: '#FFFFFF', ink: '#1F7A68' },
     sub: '80 FEET BASAVAPURA MAIN ROAD · 4TH STAGE',
     story:
-      'Desks on the first floor of a building on 80 Feet Basavapura Main Road, Vijayanagar 4th Stage. Vijayanagar isn’t built yet, so it stands here behind the Gokulam bungalows for now.',
+      'Desks on the first floor of a building on 80 Feet Basavapura Main Road, Vijayanagar 4th Stage. Vijayanagar isn’t built yet, so it stands here on a cross street off 4th Cross for now.',
     map: 'Green Coworks, Basavapura Main Road, Vijayanagar 4th Stage, Mysuru',
     site: 'https://greencoworks.com/',
   },
@@ -197,14 +200,14 @@ export const COWORKS: Cowork[] = [
     site: 'https://www.regus.com/en-gb/india/mysuru/coworking',
   },
 
-  // --- Palace Quarter: past the park, for the Mall of Mysore on MG Road ------------------------------------------
+  // --- Palace Quarter: on Palace Road, for the Mall of Mysore on MG Road nearby ------------------------------------
   {
     id: 'sproutbox',
-    back: 5,
+    back: 3.4,
     name: 'SproutBox',
     district: 'palace',
     area: 'MALL OF MYSORE',
-    x: 39, z: 26.5, rot: N, w: 10, d: 9, floors: 4,
+    x: 14.5, z: -31, rot: W, w: 12, d: 11, floors: 4,
     wall: '#ECE8DE', accent: '#3A8341',
     logo: { src: '/coworking/sproutbox.png', aspect: 6.206, plate: '#FFFFFF' },
     sub: '4TH FLOOR · MALL OF MYSORE · MG ROAD',

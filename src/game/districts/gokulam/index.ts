@@ -1,5 +1,5 @@
 import { registerDistrict, type Surface } from '../active'
-import { BEEDU, BORRBO, BREW_LAB, GOKULAM_PORTAL, KALIDASA_POST, ROAMBAY_GK, TRIPPR, ZOSTEL, gateAt, gateLine, GOKULAM_TREES, MAIN, MEDIAN, MEDIAN_GAP, SECTOR_PARK, SHIP_CLUB, SIDE, gokulamColliders, gokulamGround } from './layout'
+import { BEEDU, BORRBO, BREW_LAB, GOKULAM_PORTAL, KALIDASA_POST, ROAMBAY_GK, TRIPPR, ZOSTEL, gateAt, gateLine, GOKULAM_TREES, MAIN, MEDIAN, MEDIAN_GAP, SECTOR_PARK, SHIP_CLUB, SIDE, XROAD, gokulamColliders, gokulamGround } from './layout'
 import { coworkLandmarks } from '../../coworking'
 
 // Gokulam 3rd Stage, Mysuru — the café, yoga and indie builder district.
@@ -7,6 +7,7 @@ import { coworkLandmarks } from '../../coworking'
 function surface(x: number, z: number): Surface {
   if (Math.abs(z) < MEDIAN && Math.abs(x) > MEDIAN_GAP) return 'grass'
   if (Math.abs(z) < MAIN || (z < -MAIN && Math.abs(x) < SIDE)) return 'asphalt'
+  if (x < -SIDE && z > XROAD.z0 && z < XROAD.z1) return 'asphalt' // the cross street
   if (x > SECTOR_PARK.x0 && x < SECTOR_PARK.x1 && z > SECTOR_PARK.z0 && z < SECTOR_PARK.z1) {
     const onPath = (Math.abs(x - 27.5) < 0.8 && z < 18) || (Math.abs(z - 18.4) < 0.8 || Math.abs(z - 30.4) < 0.8) || Math.abs(x - 19.5) < 0.8 || Math.abs(x - 35.5) < 0.8
     return onPath ? 'pavers' : 'grass'

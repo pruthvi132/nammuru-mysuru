@@ -43,6 +43,9 @@ import {
   SECTOR_PARK,
   SHIP_CLUB,
   SIDE,
+  XROAD,
+  XROAD_POST,
+  sideWallEnd,
 } from './layout'
 
 const EXT = 120
@@ -64,6 +67,7 @@ function GokulamGround() {
     marks.push([x, -4.85, 3, 0.16, 0], [x, 4.85, 3, 0.16, 0]) // lane dashes
   }
   for (let z = -14; z > -EXT; z -= 6) marks.push([0, z, 0.16, 3, 0]) // sector road centre line
+  for (let x = -10; x > -EXT; x -= 6) marks.push([x, (XROAD.z0 + XROAD.z1) / 2, 2.2, 0.14, 0]) // the cross street's
   for (let i = -3; i <= 3; i++) {
     // zebra across the sector road mouth
     marks.push([i * 1.2, -10.4, 0.6, 2.6, 0])
@@ -78,7 +82,8 @@ function GokulamGround() {
       <mesh geometry={plane(1400, 1400)} material={mat('#B9AD8A', { grade: false })} position={[0, -0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} />
       <mesh geometry={plane(EXT * 2, EXT * 2)} material={road} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
       {slab(-EXT, EXT, MAIN, EXT, walk)}
-      {slab(-EXT, -SIDE, -EXT, -MAIN, walk)}
+      {slab(-EXT, -SIDE, -EXT, XROAD.z0, walk)}
+      {slab(-EXT, -SIDE, XROAD.z1, -MAIN, walk)}
       {slab(SIDE, EXT, -EXT, -MAIN, walk)}
       {/* median planter: low kerbed bed of grass */}
       {slab(-EXT, -MEDIAN_GAP, -MEDIAN, MEDIAN, mat(C.CONCRETE_WARM), BASE + 0.05)}
@@ -131,7 +136,10 @@ const KERBS: [number, number, number, number][] = [
   [-60, MAIN + 0.13, 60, MAIN + 0.13],
   [-60, -MAIN - 0.13, -SIDE, -MAIN - 0.13],
   [SIDE, -MAIN - 0.13, 60, -MAIN - 0.13],
-  [-SIDE - 0.13, -MAIN, -SIDE - 0.13, -60],
+  [-SIDE - 0.13, -MAIN, -SIDE - 0.13, XROAD.z1 + 0.13],
+  [-SIDE - 0.13, XROAD.z0 - 0.13, -SIDE - 0.13, -60],
+  [-60, XROAD.z0 - 0.13, -SIDE - 0.13, XROAD.z0 - 0.13],
+  [-60, XROAD.z1 + 0.13, -SIDE - 0.13, XROAD.z1 + 0.13],
   [SIDE + 0.13, -MAIN, SIDE + 0.13, -60],
   [-60, MEDIAN + 0.13, -MEDIAN_GAP, MEDIAN + 0.13],
   [-60, -MEDIAN - 0.13, -MEDIAN_GAP, -MEDIAN - 0.13],
@@ -423,7 +431,7 @@ function SectorPark() {
 function Bungalow(b: (typeof BUNGALOWS)[number]) {
   const front = b.rot === 0
   const wallAt = front ? b.z + b.d / 2 + 2.4 : b.x + b.d / 2 + 2.4
-  const span = (front ? [b.x - b.w / 2 - 1, b.x + b.w / 2 + 1] : [b.z - b.w / 2 - 1, b.z + b.w / 2 + 1]) as [number, number]
+  const span = (front ? [b.x - b.w / 2 - 1, b.x + b.w / 2 + 1] : [b.z - b.w / 2 - 1, sideWallEnd(b)]) as [number, number]
   const seg = (a: number, c: number): [[number, number], [number, number]] => (front ? [[a, wallAt], [c, wallAt]] : [[wallAt, a], [wallAt, c]])
   const [l0, l1] = seg(span[0], b.gate - 1.3)
   const [r0, r1] = seg(b.gate + 1.3, span[1])
@@ -561,6 +569,13 @@ export function GokulamWorld() {
           t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} />,
         )}
         <Coworks list={coworksIn('gokulam')} />
+        {/* the cross street's sign: Vijayanagar's and Hebbal's co-working, standing in here */}
+        <group position={[XROAD_POST.x, BASE, XROAD_POST.z]} rotation={[0, Math.PI / 2, 0]}>
+          {[-1, 1].map((sx) => (
+            <Box key={sx} s={[0.12, 2.3, 0.12]} p={[sx * 1.3, 1.15, -0.06]} c={C.GRILLE} metal={0.4} rough={0.5} grade={false} />
+          ))}
+          <Sign p={[0, 1.8, 0]} w={2.9} h={1.0} spec={{ title: 'VIJAYANAGAR', kn: 'ವಿಜಯನಗರ', sub: 'CO-WORKING · HEBBAL', bg: C.BMTC_BLUE, fg: '#FFF6E5' }} frame={C.WALL_WHITE} depth={0.06} />
+        </group>
         <YogaMats />
         <ZostelExtras />
         <BeeduRoof />

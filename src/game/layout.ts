@@ -133,7 +133,6 @@ export const BUS_STOP = { x: 24, z: 6.9, rot: Math.PI }
 const H = Math.PI / 2
 export const FILLERS: BuildingSpec[] = [
   { x: -14.5, z: -46, rot: H, w: 12, d: 11, floors: 3, wall: C.HERITAGE_CREAM, accent: C.TERRACOTTA, seed: 6 },
-  { x: 14.5, z: -31, rot: -H, w: 12, d: 11, floors: 3, wall: C.SANDSTONE, stilt: true, seed: 4 },
   { x: -14.5, z: 30.5, rot: H, w: 12, d: 11, floors: 3, wall: C.WALL_SALMON, accent: C.WALL_WHITE, seed: 9 },
   { x: -31.5, z: -14, rot: 0, w: 12, d: 11, floors: 3, wall: C.WALL_MINT, accent: C.TERRACOTTA, seed: 10 },
 ]
@@ -273,7 +272,7 @@ box(21.8, 26.2, 5.6, 7.95, 2.5, 3.2) // roof (camera)
 
 for (const b of FILLERS) footprint(b.x, b.z, b.w, b.d, b.rot)
 
-// SproutBox, past the gardens (really on the fourth floor of the Mall of Mysore on MG Road)
+// SproutBox on Palace Road (really on the fourth floor of the Mall of Mysore on MG Road, nearby)
 for (const c of COWORKS.filter((w) => w.district === 'palace')) {
   const [x0, x1, z0, z1] = cwFootprint(c)
   box(x0, x1, z0, z1)

@@ -1,14 +1,14 @@
 import { registerDistrict, type Surface } from '../active'
-import { BUND, CANTEEN, CW_LANE, DRIVE, GATE_Z, GREEN, MG_PORTAL, MG_TREES, ROAD, mgColliders, mgGround, LEO } from './layout'
+import { BUND, CANTEEN, ROW_ST, DRIVE, GATE_Z, GREEN, MG_PORTAL, MG_TREES, ROAD, mgColliders, mgGround, LEO, onSideStreets } from './layout'
 import { coworkLandmarks } from '../../coworking'
 
 // Manasagangotri — the University of Mysore campus by Kukkarahalli Lake.
 
 function surface(x: number, z: number): Surface {
-  if (Math.abs(z) < ROAD || (z > ROAD && Math.abs(x) < DRIVE)) return 'asphalt'
+  if (Math.abs(z) < ROAD || (z > ROAD && Math.abs(x) < DRIVE) || onSideStreets(x, z)) return 'asphalt'
   if (z > BUND.z0 && z < BUND.z1) return 'kota' // the bund's stone walkway
   if (Math.hypot(x - MG_PORTAL.x, z - MG_PORTAL.z) < 3.4) return 'kota'
-  if (x > CW_LANE.x0 && z > CW_LANE.z0 && z < CW_LANE.z1) return 'pavers' // the co-working lane
+  if (x > ROW_ST.x0 && z >= ROW_ST.z1 && z < ROW_ST.walk) return 'pavers' // the footpath along the co-working row
   if (z > ROAD + 4 && Math.abs(x) > DRIVE + 1.5) return 'grass' // campus lawns
   return 'pavers'
 }

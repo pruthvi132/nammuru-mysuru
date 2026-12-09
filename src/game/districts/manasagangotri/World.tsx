@@ -17,7 +17,7 @@ import { KerbLines } from '../gokulam/World'
 import { GardenHostel } from '../../world/GardenHostel'
 import { Coworks } from '../../world/mysuru/Cowork'
 import { coworksIn } from '../../coworking'
-import { CW_LANE, mgColliders, GREEN, LEO, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
+import { ROW_ST, SIDE_POST, SIDE_ST, mgColliders, GREEN, LEO, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
 
 const EXT = 120
 const KOTA = '#CFC6B4'
@@ -34,6 +34,10 @@ function Ground() {
   const paint = mat(C.ROAD_PAINT, { rough: 0.9, grade: false })
   const dashes: number[] = []
   for (let x = -EXT; x < EXT; x += 6) if (Math.abs(x) > 6) dashes.push(x)
+  // centre lines down the side street and along the co-working row: [x, z, w, l]
+  const sideDashes: [number, number, number, number][] = []
+  for (let z = ROAD + 2.5; z < SIDE_ST.z1 - 1; z += 4) sideDashes.push([(SIDE_ST.x0 + SIDE_ST.x1) / 2, z, 0.14, 2.2])
+  for (let x = SIDE_ST.x1 + 2.5; x < EXT; x += 4) sideDashes.push([x, (ROW_ST.z0 + ROW_ST.z1) / 2, 2.2, 0.14])
   return (
     <>
       <mesh geometry={plane(1400, 1400)} material={mat('#AFA787', { grade: false })} position={[0, -0.6, 0]} rotation={[-Math.PI / 2, 0, 0]} />
@@ -42,16 +46,23 @@ function Ground() {
       {dashes.map((x) => (
         <mesh key={x} geometry={plane(3, 0.16)} material={paint} position={[x, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} />
       ))}
-      {/* south: footpath, then the campus lawns */}
+      {/* south: footpath, then the campus lawns; east of the drive, the side street past SJCE and the co-working row */}
       {slab(-EXT, -DRIVE, ROAD, ROAD + 4, walk)}
-      {slab(DRIVE, EXT, ROAD, ROAD + 4, walk)}
+      {slab(DRIVE, SIDE_ST.x0, ROAD, ROAD + 4, walk)}
+      {slab(SIDE_ST.x1, EXT, ROAD, ROAD + 4, walk)}
       {slab(-EXT, -DRIVE, ROAD + 4, EXT, lawn)}
-      {slab(DRIVE, EXT, ROAD + 4, EXT, lawn)}
+      {slab(DRIVE, SIDE_ST.x0, ROAD + 4, EXT, lawn)}
+      {slab(SIDE_ST.x1, EXT, ROAD + 4, ROW_ST.z0, lawn)}
+      {slab(ROW_ST.x0, EXT, ROW_ST.z1, ROW_ST.walk, walk)}
+      {slab(ROW_ST.x0, EXT, ROW_ST.walk, EXT, lawn)}
+      <mesh geometry={plane(SIDE_ST.x1 - SIDE_ST.x0, SIDE_ST.z1 - ROAD)} material={road} position={[(SIDE_ST.x0 + SIDE_ST.x1) / 2, 0.001, (ROAD + SIDE_ST.z1) / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
+      <mesh geometry={plane(EXT - ROW_ST.x0, ROW_ST.z1 - ROW_ST.z0)} material={road} position={[(EXT + ROW_ST.x0) / 2, 0.001, (ROW_ST.z0 + ROW_ST.z1) / 2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
+      {sideDashes.map(([x, z, w, l], i) => (
+        <mesh key={`s${i}`} geometry={plane(w, l)} material={paint} position={[x, 0.012, z]} rotation={[-Math.PI / 2, 0, 0]} />
+      ))}
       {/* north: grass verge under the rain trees, then the bund's stone walk */}
       {slab(-EXT, EXT, BUND.z1, -ROAD, lawn)}
       {slab(-EXT, EXT, SHORE, BUND.z1, mat(KOTA, { rough: 0.85 }), BASE + 0.02)}
-      {/* the co-working lane past SJCE */}
-      {slab(CW_LANE.x0, CW_LANE.x1, CW_LANE.z0, CW_LANE.z1, walk, BASE + 0.02)}
     </>
   )
 }
@@ -183,7 +194,13 @@ function PostSign({ p, rot, spec, w = 2.8 }: { p: V3; rot: number; spec: Paramet
 const KERBS: [number, number, number, number][] = [
   [-60, -ROAD - 0.13, 60, -ROAD - 0.13],
   [-60, ROAD + 0.13, -DRIVE, ROAD + 0.13],
-  [DRIVE, ROAD + 0.13, 60, ROAD + 0.13],
+  [DRIVE, ROAD + 0.13, SIDE_ST.x0 - 0.13, ROAD + 0.13],
+  [SIDE_ST.x1 + 0.13, ROAD + 0.13, 60, ROAD + 0.13],
+  // the side street and the co-working row
+  [SIDE_ST.x0 - 0.13, ROAD, SIDE_ST.x0 - 0.13, ROW_ST.z1 + 0.13],
+  [SIDE_ST.x1 + 0.13, ROAD, SIDE_ST.x1 + 0.13, ROW_ST.z0 - 0.13],
+  [SIDE_ST.x1 + 0.13, ROW_ST.z0 - 0.13, 60, ROW_ST.z0 - 0.13],
+  [SIDE_ST.x0 - 0.13, ROW_ST.z1 + 0.13, 60, ROW_ST.z1 + 0.13],
   [-DRIVE - 0.13, ROAD, -DRIVE - 0.13, 24],
   [DRIVE + 0.13, ROAD, DRIVE + 0.13, 24],
 ]
@@ -237,7 +254,7 @@ export function ManasagangotriWorld() {
         <Canteen />
         <Coworks list={coworksIn('manasagangotri')} />
         <PostSign
-          p={[CW_LANE.x0 + 3, BASE, CW_LANE.z0 + 0.45]}
+          p={[SIDE_POST.x, BASE, SIDE_POST.z]}
           rot={Math.PI}
           w={3.2}
           spec={{ title: 'SARASWATHIPURAM', kn: 'ಸರಸ್ವತಿಪುರಂ', sub: 'CO-WORKING · KUVEMPUNAGAR · TK LAYOUT', bg: C.BMTC_BLUE, fg: '#FFF6E5' }}

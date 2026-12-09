@@ -18,6 +18,8 @@ export const MAIN = 8.5 // outer kerb of 27th Main (|z|)
 export const MEDIAN = 1.2 // median half-width
 export const MEDIAN_GAP = 6.5 // the junction opening in the median (|x|)
 export const SIDE = 5.5 // sector road half-width (along Z, north only)
+/** The cross street off 4th Cross, west, behind the bungalows: Vijayanagar's and Hebbal's co-working stand on it. */
+export const XROAD = { z0: -26.9, z1: -23 }
 
 export const GOKULAM_PORTAL = { x: 3, z: 19, face: Math.PI } // faces the avenue
 
@@ -106,11 +108,10 @@ export const HOSTEL_BIKES: [number, number, string][] = [
 export const GOKULAM_FILLERS: BuildingSpec[] = [
   { x: -34, z: 30, rot: Math.PI, w: 12, d: 11, floors: 3, wall: C.WALL_BUTTER, accent: C.TERRACOTTA, seed: 314 },
   { x: -16, z: 33, rot: Math.PI, w: 12, d: 10, floors: 4, wall: C.WALL_POWDER, stilt: true, seed: 315 },
-  { x: -15, z: -45, rot: H, w: 10, d: 9, floors: 3, wall: C.WALL_MINT, accent: C.WALL_WHITE, seed: 312 },
   { x: 15, z: -45, rot: -H, w: 10, d: 9, floors: 3, wall: C.WALL_BUTTER, seed: 313 },
 ]
 /** Trippr: the block at the far end of 4th Cross, with its name on the roof (really in Hebbal, north of Gokulam). */
-export const TRIPPR = GOKULAM_FILLERS[3]
+export const TRIPPR = GOKULAM_FILLERS.find((b) => b.seed === 313)!
 /** Trippr's board on the footpath by its door, between the avenue trees: [x, z]. */
 export const TRIPPR_BOARD: [number, number] = [TRIPPR.x - TRIPPR.d / 2 - 0.9, -40.2]
 
@@ -131,7 +132,7 @@ export const GOKULAM_COLLEGES: CollegeSpec[] = [
 // Rain trees line the sector road and 27th Main; gulmohars in the median.
 export const GOKULAM_TREES: TreeSpec[] = [
   ...[-15, -25, -36, -44].flatMap((z, i) => [
-    { x: -7.6, z, s: 1.05, seed: 401 + i, kind: 'rain' as const },
+    { x: -7.6, z: z === -25 ? -20.4 : z, s: 1.05, seed: 401 + i, kind: 'rain' as const },
     { x: 7.6, z, s: 1.0, seed: 411 + i, kind: 'rain' as const },
   ]),
   // (none in front of the mural — it's meant to be seen)
@@ -146,6 +147,7 @@ export function gokulamGround(x: number, z: number) {
   if (Math.abs(z) < MEDIAN && Math.abs(x) > MEDIAN_GAP) return BASE + 0.05 // median planter
   if (Math.abs(z) < MAIN) return 0
   if (z < -MAIN && Math.abs(x) < SIDE) return 0
+  if (x < -SIDE && z > XROAD.z0 && z < XROAD.z1) return 0
   return BASE
 }
 
@@ -187,6 +189,8 @@ for (const s of GOKULAM_SHOPS) {
   box(s.x - 2, s.x + 2, GOKULAM_SHOP_Z + 2.9, GOKULAM_SHOP_Z + 3.6, 0, 1.1)
   box(s.x - 3, s.x + 3, GOKULAM_SHOP_Z - 4, GOKULAM_SHOP_Z + 4, 2.8, 14)
 }
+/** A side-facing bungalow's compound wall runs a metre past the house, but stops at the cross street. */
+export const sideWallEnd = (b: Bungalow) => Math.min(b.z + b.w / 2 + 1, XROAD.z0 - 0.2)
 // bungalows + their compound walls (gate gap 2.6m)
 for (const b of BUNGALOWS) {
   footprint(b.x, b.z, b.w, b.d, b.rot)
@@ -197,7 +201,7 @@ for (const b of BUNGALOWS) {
   } else {
     const xf = b.x + b.d / 2 + 2.4
     box(xf - 0.15, xf + 0.15, b.z - b.w / 2 - 1, b.gate - 1.3, 0, 1.6)
-    box(xf - 0.15, xf + 0.15, b.gate + 1.3, b.z + b.w / 2 + 1, 0, 1.6)
+    box(xf - 0.15, xf + 0.15, b.gate + 1.3, sideWallEnd(b), 0, 1.6)
   }
 }
 for (const b of GOKULAM_FILLERS) footprint(b.x, b.z, b.w, b.d, b.rot)
@@ -212,8 +216,12 @@ for (const t of GOKULAM_TREES) {
 }
 // the median planter is a low step — walk over it anywhere outside the junction
 gokulamColliders.push(...portalColliders(GOKULAM_PORTAL.x, GOKULAM_PORTAL.z, GOKULAM_PORTAL.face))
-// co-working: MyOfficeSpace on the corner of the avenue and 4th Cross, the rest on the lanes behind the bungalows
+// co-working: MyOfficeSpace on the corner of the avenue and 4th Cross, Mikro Grafeio on 4th Cross, the rest on the
+// cross street
 for (const c of coworksIn('gokulam')) {
   const [x0, x1, z0, z1] = cwFootprint(c)
   box(x0, x1, z0, z1)
 }
+// the cross street's sign, on the 4th Cross footpath
+export const XROAD_POST = { x: -6.7, z: -29.6 }
+for (const s of [-1, 1]) box(XROAD_POST.x - 0.15, XROAD_POST.x + 0.15, XROAD_POST.z + s * 1.3 - 0.15, XROAD_POST.z + s * 1.3 + 0.15, 0, 2.6)
