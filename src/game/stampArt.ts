@@ -65,6 +65,7 @@ const KIND_WORD: Record<Place['kind'], string> = {
   street: 'STREET',
   nature: 'NATURE',
   stay: 'STAY',
+  work: 'WORK',
 }
 
 // small marks, in a 24-unit box
@@ -75,11 +76,14 @@ const ICONS: Record<Place['kind'], string[]> = {
   college: ['M12 3.5l10.5 5.2L12 14 1.5 8.7z', 'M5.5 11.5v4.6c3.6 2.6 9.4 2.6 13 0v-4.6L12 14.8z', 'M20.6 9.6h1v6h-1z'],
   street: ['M11 2.5h2v19h-2z', 'M4 5h12.5l3 2.8-3 2.8H4z', 'M20 12.5H7.5l-3 2.8 3 2.8H20z'],
   stay: ['M2.5 11.2 12 3.5l9.5 7.7v9.8h-19z'],
+  // a laptop on a desk
+  work: ['M5 5h14a1 1 0 0 1 1 1v9H4V6a1 1 0 0 1 1-1z', 'M1.5 16.5h21l-1.6 3H3.1z'],
 }
 const ICON_CUTS: Partial<Record<Place['kind'], string>> = {
   heritage: 'M6.6 21v-3.4a1.3 1.3 0 0 1 2.6 0V21zM10.7 21v-3.8a1.3 1.3 0 0 1 2.6 0V21zM14.8 21v-3.4a1.3 1.3 0 0 1 2.6 0V21z',
   nature: 'M6.5 18.6 17.8 6.4l.5.5L7 19.1z',
   stay: 'M10 21v-5.5h4V21z',
+  work: 'M6 7h12v6H6z',
 }
 
 function icon(ctx: CanvasRenderingContext2D, kind: Place['kind'], x: number, y: number, size: number, ink: string) {

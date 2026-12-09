@@ -1,6 +1,7 @@
 import { colliders, groundHeight, LANDMARKS, PARK, ROAD, TREES, type AABB } from '../layout'
 import { SPOTS } from '../people/spots'
 import { registerDistrict, type Surface } from './active'
+import { coworkLandmarks } from '../coworking'
 
 // The Palace Quarter (Devaraja Mohalla) — the first district (layout.ts holds the hand-placed scene).
 
@@ -36,7 +37,7 @@ registerDistrict({
   colliders: [...colliders, ...portalColliders(PALACE_PORTAL.x, PALACE_PORTAL.z, PALACE_PORTAL.face)],
   ground: (x, z) => groundHeight(x, z) + (Math.hypot(x - PALACE_PORTAL.x, z - PALACE_PORTAL.z) < PLINTH ? 0.1 : 0),
   surface,
-  landmarks: [{ x: PALACE_PORTAL.x, z: PALACE_PORTAL.z, r: 6, label: 'PORTAL PLAZA' }, ...LANDMARKS],
+  landmarks: [{ x: PALACE_PORTAL.x, z: PALACE_PORTAL.z, r: 6, label: 'PORTAL PLAZA' }, ...coworkLandmarks('palace'), ...LANDMARKS],
   area: 'DEVARAJA MOHALLA',
   spawn: { x: 1.6, z: 21, face: Math.PI },
   portal: PALACE_PORTAL,

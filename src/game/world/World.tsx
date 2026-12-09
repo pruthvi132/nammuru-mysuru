@@ -20,6 +20,8 @@ import { PalaceLights } from './mysuru/Palace'
 import { College, CollegeSignpost } from './mysuru/College'
 import { Bunting, DasaraElephant, TrinTrinDock } from './mysuru/Dasara'
 import { ClockHands, ClockTower, MarketStall, Tonga } from './mysuru/Street'
+import { Coworks } from './mysuru/Cowork'
+import { coworksIn } from '../coworking'
 
 export function World() {
   return (
@@ -30,6 +32,7 @@ export function World() {
         <ShopRow />
         <Apartment />
         <StartupHouse />
+        <Coworks list={coworksIn('palace')} />
         <Park />
         <BusStop />
         {FILLERS.map((b) => (

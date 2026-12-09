@@ -1,5 +1,6 @@
 import { registerDistrict, type Surface } from '../active'
 import { BEEDU, BORRBO, BREW_LAB, GOKULAM_PORTAL, KALIDASA_POST, ROAMBAY_GK, TRIPPR, ZOSTEL, gateAt, gateLine, GOKULAM_TREES, MAIN, MEDIAN, MEDIAN_GAP, SECTOR_PARK, SHIP_CLUB, SIDE, gokulamColliders, gokulamGround } from './layout'
+import { coworkLandmarks } from '../../coworking'
 
 // Gokulam 3rd Stage, Mysuru — the café, yoga and indie builder district.
 
@@ -22,6 +23,7 @@ registerDistrict({
   surface,
   landmarks: [
     { x: GOKULAM_PORTAL.x, z: GOKULAM_PORTAL.z, r: 6, label: 'PORTAL PLAZA' },
+    ...coworkLandmarks('gokulam'),
     { x: SHIP_CLUB.x, z: 11, r: 8.5, label: 'THE SHALA HOUSE' },
     { x: ZOSTEL.gate, z: gateLine(ZOSTEL) + 1.4, r: 5.5, label: 'ZOSTEL MYSORE' },
     { x: BORRBO.gate, z: gateLine(BORRBO) + 1.4, r: 5.5, label: 'PALACE HOSTEL BY BORRBO' },

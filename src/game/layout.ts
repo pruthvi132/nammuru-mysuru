@@ -1,4 +1,5 @@
 import { C } from '@/lib/palette'
+import { COWORKS, footprint as cwFootprint } from './coworking'
 import type { SignSpec } from './textures'
 import type { CollegeSpec } from './world/mysuru/College'
 
@@ -271,6 +272,12 @@ box(21.8, 26.2, 7.2, 7.95, 0, 3) // bus stop back panel + bench
 box(21.8, 26.2, 5.6, 7.95, 2.5, 3.2) // roof (camera)
 
 for (const b of FILLERS) footprint(b.x, b.z, b.w, b.d, b.rot)
+
+// SproutBox, past the gardens (really on the fourth floor of the Mall of Mysore on MG Road)
+for (const c of COWORKS.filter((w) => w.district === 'palace')) {
+  const [x0, x1, z0, z1] = cwFootprint(c)
+  box(x0, x1, z0, z1)
+}
 
 /** A box given in a building's own frame (local +Z = its street front), turned into the world. */
 export function localBox(out: AABB[], b: { x: number; z: number; rot: number }, lx0: number, lx1: number, lz0: number, lz1: number, y0 = 0, y1 = 30) {

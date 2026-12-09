@@ -14,3 +14,6 @@ export function requestJump(district: DistrictId, x: number, z: number, tx: numb
   // the same range the look controls allow; steeper and the follow camera ends up in the ground or a wall
   jump.to = { district, x, z, yaw: yawTo(x, z, tx, tz), pitch: Math.min(0.8, Math.max(-0.2, pitch)) }
 }
+
+// dev: jump from the console or a test (window.__jump('gokulam', x, z, tx, tz))
+if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'production') (window as unknown as { __jump?: typeof requestJump }).__jump = requestJump

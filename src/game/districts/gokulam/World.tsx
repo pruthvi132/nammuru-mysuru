@@ -18,6 +18,8 @@ import { Background } from '../../world/Background'
 import { College } from '../../world/mysuru/College'
 import { StaticMerge } from '../../world/StaticMerge'
 import { Portal } from '../../world/Portal'
+import { Coworks } from '../../world/mysuru/Cowork'
+import { coworksIn } from '../../coworking'
 import {
   gokulamColliders,
   BREW_LAB,
@@ -558,6 +560,7 @@ export function GokulamWorld() {
         {GOKULAM_TREES.map((t) =>
           t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} />,
         )}
+        <Coworks list={coworksIn('gokulam')} />
         <YogaMats />
         <ZostelExtras />
         <BeeduRoof />

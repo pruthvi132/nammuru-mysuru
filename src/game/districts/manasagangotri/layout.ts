@@ -2,6 +2,7 @@ import { C } from '@/lib/palette'
 import { BASE, collegeColliders, type AABB, type TreeSpec } from '../../layout'
 import { portalColliders } from '../palace'
 import type { CollegeSpec } from '../../world/mysuru/College'
+import { coworksIn, footprint } from '../../coworking'
 
 // Manasagangotri, Mysuru — the University of Mysore's campus, on the shore of Kukkarahalli Lake.
 //
@@ -59,7 +60,7 @@ export const MG_TREES: TreeSpec[] = [
     { x: 5.6, z, s: 1.0, seed: 515 + i, kind: 'rain' as const },
   ]),
   { x: -14, z: 22, s: 1.3, seed: 521, kind: 'rain' },
-  { x: 16, z: 26, s: 0.9, seed: 522, kind: 'gulmohar' },
+  { x: 9.5, z: 44, s: 0.9, seed: 522, kind: 'gulmohar' },
   { x: -24, z: 28, s: 0.85, seed: 523, kind: 'gulmohar' },
 ]
 
@@ -110,4 +111,13 @@ for (const g of [GREEN]) {
   box(g.x + g.w / 2 - 0.15, g.x + g.w / 2 + 0.15, g.wall, g.wall + g.setback, 0, 1.7)
 }
 mgColliders.push(...portalColliders(MG_PORTAL.x, MG_PORTAL.z, MG_PORTAL.face))
+// the co-working lane past SJCE (Saraswathipuram and Kuvempunagar, next door)
+export const CW_LANE = { x0: 7, x1: 48, z0: 21.2, z1: 26.5 }
+for (const c of coworksIn('manasagangotri')) {
+  const [x0, x1, z0, z1] = footprint(c)
+  box(x0, x1, z0, z1)
+}
+// the lane's sign post
+box(CW_LANE.x0 + 1.25, CW_LANE.x0 + 1.55, CW_LANE.z0 + 0.3, CW_LANE.z0 + 0.6, 0, 2.6)
+box(CW_LANE.x0 + 4.45, CW_LANE.x0 + 4.75, CW_LANE.z0 + 0.3, CW_LANE.z0 + 0.6, 0, 2.6)
 void H

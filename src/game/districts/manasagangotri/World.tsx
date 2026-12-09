@@ -15,7 +15,9 @@ import { StaticMerge } from '../../world/StaticMerge'
 import { Portal } from '../../world/Portal'
 import { KerbLines } from '../gokulam/World'
 import { GardenHostel } from '../../world/GardenHostel'
-import { mgColliders, GREEN, LEO, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
+import { Coworks } from '../../world/mysuru/Cowork'
+import { coworksIn } from '../../coworking'
+import { CW_LANE, mgColliders, GREEN, LEO, BENCHES, BUND, CANTEEN, DRIVE, GATE_Z, MG_COLLEGES, MG_PORTAL, MG_TREES, ROAD, SHORE, STORKS } from './layout'
 
 const EXT = 120
 const KOTA = '#CFC6B4'
@@ -48,6 +50,8 @@ function Ground() {
       {/* north: grass verge under the rain trees, then the bund's stone walk */}
       {slab(-EXT, EXT, BUND.z1, -ROAD, lawn)}
       {slab(-EXT, EXT, SHORE, BUND.z1, mat(KOTA, { rough: 0.85 }), BASE + 0.02)}
+      {/* the co-working lane past SJCE */}
+      {slab(CW_LANE.x0, CW_LANE.x1, CW_LANE.z0, CW_LANE.z1, walk, BASE + 0.02)}
     </>
   )
 }
@@ -231,6 +235,13 @@ export function ManasagangotriWorld() {
           seed={792}
         />
         <Canteen />
+        <Coworks list={coworksIn('manasagangotri')} />
+        <PostSign
+          p={[CW_LANE.x0 + 3, BASE, CW_LANE.z0 + 0.45]}
+          rot={Math.PI}
+          w={3.2}
+          spec={{ title: 'SARASWATHIPURAM', kn: 'ಸರಸ್ವತಿಪುರಂ', sub: 'CO-WORKING · KUVEMPUNAGAR · TK LAYOUT', bg: C.BMTC_BLUE, fg: '#FFF6E5' }}
+        />
         {MG_COLLEGES.map((c) => (
           <College key={c.id} {...c} />
         ))}

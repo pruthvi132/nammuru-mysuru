@@ -5,6 +5,7 @@ import { PALACE_PORTAL } from '../districts/palace'
 import { BEEDU, BORRBO, GOKULAM_PORTAL, KALIDASA_POST, ROAMBAY_GK, TRIPPR, ZOSTEL, gateAt, gateLine } from '../districts/gokulam/layout'
 import { GATE_Z, GREEN, LEO, MG_PORTAL } from '../districts/manasagangotri/layout'
 import { CH_PORTAL } from '../districts/chamundi/layout'
+import { COWORKS, standAt } from '../coworking'
 
 // THE WALK GUIDE (Nammuru): places worth stopping at, one true line each, and where to stand to see them.
 // Stories are checked facts about the real places; the few cafés and studios drawn for the game say they're made up.
@@ -19,7 +20,7 @@ export type Place = {
   /** what to call it on cards */
   name: string
   kn?: string
-  kind: 'heritage' | 'college' | 'food' | 'nature' | 'street' | 'stay'
+  kind: 'heritage' | 'college' | 'food' | 'nature' | 'street' | 'stay' | 'work'
   story: string
   stand: [number, number]
   look: [number, number]
@@ -28,18 +29,21 @@ export type Place = {
   map?: string
   /** a Wikipedia title to read more */
   wiki?: string
+  /** the place's own website */
+  site?: string
   /** anything to book there (the temple's own e-services, say) */
   book?: { label: string; url: string }
   /** tells its story on the street but isn't listed in the guide (the portals) */
   quiet?: boolean
 }
 
-export type PlaceLink = { kind: 'map' | 'more' | 'book'; label: string; url: string }
+export type PlaceLink = { kind: 'map' | 'site' | 'more' | 'book'; label: string; url: string }
 
-/** What a card can open: the real place on a map, more to read, anything to book. */
+/** What a card can open: the real place on a map, its own website, more to read, anything to book. */
 export function placeLinks(p: Place): PlaceLink[] {
   const out: PlaceLink[] = []
   if (p.map) out.push({ kind: 'map', label: 'OPEN IN MAPS', url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.map)}` })
+  if (p.site) out.push({ kind: 'site', label: 'VISIT THEIR SITE', url: p.site })
   if (p.wiki) out.push({ kind: 'more', label: 'READ MORE', url: `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(p.wiki)}&go=Go` })
   if (p.book) out.push({ kind: 'book', label: p.book.label, url: p.book.url })
   return out
@@ -263,6 +267,23 @@ export const PLACES: Place[] = [
     stand: [9, 4.5],
     look: [9, 9.5],
   },
+  // --- Co-working (coworking.ts holds the buildings) --------------------------------------------------
+  ...COWORKS.map((c): Place => {
+    const stand = standAt(c)
+    return {
+      id: `cowork-${c.id}`,
+      name: c.name,
+      district: c.district,
+      label: c.name.toUpperCase(),
+      kind: 'work',
+      story: c.story,
+      stand,
+      look: [c.x, c.z],
+      pitch: -0.2,
+      map: c.map,
+      site: c.site,
+    }
+  }),
 ]
 
 // --- Chamundi Hill ---------------------------------------------------------------------------------
@@ -862,6 +883,7 @@ export const KIND_LABEL: Record<Place['kind'], string> = {
   nature: 'NATURE',
   street: 'STREET',
   stay: 'STAY',
+  work: 'CO-WORKING',
 }
 
 /** Rotating lines while the city loads. */

@@ -9882,3 +9882,14 @@ body:has(.wd) .touch-tip {
   letter-spacing: 0.1em;
   color: #8a5530;
 }
+
+.nm-kind--work {
+  background: #3a5a40;
+  color: var(--cream);
+}
+
+/* a place's own website */
+.nm-link--site {
+  background: #2f5d7a;
+  color: var(--cream);
+}

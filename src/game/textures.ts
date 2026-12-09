@@ -318,6 +318,61 @@ export function signTexture(spec: SignSpec, w: number, h: number) {
   return toTex(c, false)
 }
 
+/**
+ * A board carrying a business's own logo (an image from public/): the plate is drawn at once and the logo lands on
+ * it when the image arrives. An icon without a wordmark gets the name lettered beside it.
+ */
+export function logoTexture(logo: { src: string; aspect: number; plate: string; ink?: string }, name: string, w: number, h: number) {
+  let H = 384
+  let W = Math.round((H * w) / h)
+  if (W > 2048) {
+    W = 2048
+    H = Math.round((2048 * h) / w)
+  }
+  const [c, ctx] = canvas(W, H)
+  ctx.fillStyle = logo.plate
+  ctx.fillRect(0, 0, W, H)
+  const g = ctx.createLinearGradient(0, 0, 0, H)
+  g.addColorStop(0, 'rgba(255,255,255,0.06)')
+  g.addColorStop(1, 'rgba(0,0,0,0.08)')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, W, H)
+  const tex = toTex(c, false)
+  const img = new Image()
+  img.decoding = 'async'
+  img.onload = () => {
+    const pad = H * 0.13
+    const boxW = W - pad * 2
+    const boxH = H - pad * 2
+    if (logo.ink) {
+      // icon on the left, the name beside it
+      const ih = boxH
+      const iw = ih * logo.aspect
+      ctx.drawImage(img, pad, pad, iw, ih)
+      const display = fontVar('--font-display')
+      const room = boxW - iw - pad * 0.6
+      let size = H * 0.34
+      ctx.font = `italic 800 ${size}px ${display}`
+      const m = ctx.measureText(name.toUpperCase()).width
+      if (m > room) {
+        size *= room / m
+        ctx.font = `italic 800 ${size}px ${display}`
+      }
+      ctx.fillStyle = logo.ink
+      ctx.textAlign = 'left'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(name.toUpperCase(), pad + iw + pad * 0.6, H / 2)
+    } else {
+      const k = Math.min(boxW / logo.aspect, boxH)
+      const dw = k * logo.aspect
+      ctx.drawImage(img, (W - dw) / 2, (H - k) / 2, dw, k)
+    }
+    tex.needsUpdate = true
+  }
+  img.src = logo.src
+  return tex
+}
+
 // ---------------------------------------------------------------------------
 // Ground decals (alpha-tested)
 // ---------------------------------------------------------------------------

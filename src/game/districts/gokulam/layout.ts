@@ -4,6 +4,7 @@ import { portalColliders } from '../palace'
 import { collegeColliders } from '../../layout'
 import type { CollegeSpec } from '../../world/mysuru/College'
 import type { SignSpec } from '../../textures'
+import { coworksIn, footprint as cwFootprint } from '../../coworking'
 
 // Gokulam 3rd Stage, Mysuru — the café, yoga and indie builder district.
 // Calmer and greener than the Palace Quarter: a wide avenue (Gokulam Main Road) with a planted
@@ -211,3 +212,8 @@ for (const t of GOKULAM_TREES) {
 }
 // the median planter is a low step — walk over it anywhere outside the junction
 gokulamColliders.push(...portalColliders(GOKULAM_PORTAL.x, GOKULAM_PORTAL.z, GOKULAM_PORTAL.face))
+// co-working: MyOfficeSpace on the corner of the avenue and 4th Cross, the rest on the lanes behind the bungalows
+for (const c of coworksIn('gokulam')) {
+  const [x0, x1, z0, z1] = cwFootprint(c)
+  box(x0, x1, z0, z1)
+}
