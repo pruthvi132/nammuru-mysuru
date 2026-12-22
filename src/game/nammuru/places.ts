@@ -2,10 +2,19 @@ import type { DistrictId } from '../districts/registry'
 import { FOOT_Z, GOPURAM, MAHISHASURA, NANDI, STAIR, TOP_Z, VIEW } from '../districts/chamundi/layout'
 import { CART, CHIKKA, SODA, GATE, GURU, MARKET_FRONT, MK_PORTAL, RAHEES, ROAMBAY, SHOP_FRONT, STALLS, XPLOREST, eatery } from '../districts/market/layout'
 import { PALACE_PORTAL } from '../districts/palace'
+import { BUS_STOP, COLLEGES, ELEPHANT, LOTS, MARKET_STALL, TONGA, TOWN_HALL, TRIN_TRIN } from '../layout'
+import { lotPoint } from '../districts/palace/lots'
+import { DG_ISLAND, GATE_WALK, kerb, PALACE_AT } from '../districts/palace/streets'
 import { BEEDU, BORRBO, GOKULAM_PORTAL, KALIDASA_POST, ROAMBAY_GK, TRIPPR, ZOSTEL, gateAt, gateLine } from '../districts/gokulam/layout'
 import { GATE_Z, GREEN, LEO, MG_PORTAL } from '../districts/manasagangotri/layout'
 import { CH_PORTAL } from '../districts/chamundi/layout'
 import { COWORKS, standAt } from '../coworking'
+
+/** A spot `d` in front of something placed facing its street. */
+const front = (p: { x: number; z: number; rot: number }, d: number): [number, number] => [p.x + Math.sin(p.rot) * d, p.z + Math.cos(p.rot) * d]
+const college = (id: string) => COLLEGES.find((c) => c.id === id)!
+const collegeAt = (id: string): [number, number] => [college(id).x, college(id).z]
+const collegeStand = (id: string) => front(college(id), college(id).d / 2 + 4.5)
 
 // THE WALK GUIDE (Nammuru): places worth stopping at, one true line each, and where to stand to see them.
 // Stories are checked facts about the real places; the few cafés and studios drawn for the game say they're made up.
@@ -55,13 +64,13 @@ export const PLACES: Place[] = [
     id: 'palace',
     name: 'Amba Vilas Palace',
     district: 'palace',
-    label: 'PALACE ROAD',
+    label: 'NORTH GATE',
     kn: 'ಅಂಬಾ ವಿಲಾಸ ಅರಮನೆ',
     kind: 'heritage',
-    story: 'Amba Vilas Palace switches on nearly 100,000 bulbs on Sundays and public holidays, 7 to 8 PM. Stand here and look down the road.',
-    stand: [0, -50],
-    look: [0, -150],
-    pitch: 0.04,
+    story: 'Amba Vilas Palace switches on nearly 100,000 bulbs on Sundays and public holidays, 7 to 8 PM. Stand across Albert Victor Road from the north gate and look through.',
+    stand: [30.2, 3.4],
+    look: [PALACE_AT.x, PALACE_AT.z],
+    pitch: -0.1,
   },
   {
     id: 'clock',
@@ -70,10 +79,10 @@ export const PLACES: Place[] = [
     label: 'DODDA GADIYARA',
     kn: 'ದೊಡ್ಡ ಗಡಿಯಾರ',
     kind: 'heritage',
-    story: 'The big clock tower: 75 feet tall, built in 1927, with Kannada numerals on its face. Look up at the dial.',
-    stand: [20, 35],
-    look: [20, 20],
-    pitch: -0.5,
+    story: 'The big clock tower: 75 feet tall, built in 1927, with Kannada numerals on its face. It stands on its own island where Ashoka Road forks. Look up at the dial.',
+    stand: [DG_ISLAND.x - 9.5, DG_ISLAND.z + 4],
+    look: [DG_ISLAND.x, DG_ISLAND.z],
+    pitch: -0.4,
   },
   {
     id: 'elephant',
@@ -82,9 +91,9 @@ export const PLACES: Place[] = [
     label: 'JAMBOO SAVARI',
     kn: 'ಜಂಬೂ ಸವಾರಿ',
     kind: 'heritage',
-    story: 'At Dasara an elephant carries the 750 kg golden howdah from the palace to Bannimantap. This one is in full dress.',
-    stand: [-3, -50],
-    look: [-15, -80],
+    story: 'At Dasara an elephant carries the 750 kg golden howdah from the palace to Bannimantap. This one waits in full dress inside the north gate.',
+    stand: [GATE_WALK.x - 1.2, 39.5],
+    look: [ELEPHANT.x, ELEPHANT.z],
     pitch: 0.06,
   },
   {
@@ -94,9 +103,9 @@ export const PLACES: Place[] = [
     label: 'TRIN TRIN',
     kn: 'ಟ್ರಿನ್ ಟ್ರಿನ್',
     kind: 'street',
-    story: 'India’s first public bicycle share, launched here in 2017. The yellow bikes are named after the sound of their bells.',
-    stand: [16.8, 3.2],
-    look: [16.8, 7.4],
+    story: 'India’s first public bicycle share, launched here in 2017. The yellow bikes are named after the sound of their bells; this dock is by the City Bus Stand.',
+    stand: front(TRIN_TRIN, 3.4),
+    look: [TRIN_TRIN.x, TRIN_TRIN.z],
     pitch: 0.2,
   },
   {
@@ -107,19 +116,22 @@ export const PLACES: Place[] = [
     kn: 'ಟಾಂಗಾ',
     kind: 'street',
     story: 'Horse-drawn tongas still wait for riders on the roads around the palace.',
-    stand: [2.5, -23],
-    look: [-3.6, -27],
+    stand: (() => {
+      const k = kerb('avr-w', 0, 0.9, 'R')
+      return [k.x + k.nx * 1.2, k.z + k.nz * 1.2] as [number, number]
+    })(),
+    look: [TONGA.x, TONGA.z],
   },
   {
     id: 'mysorepak',
-    name: 'Mysore Pak and silk row',
+    name: 'Mysore Pak Stores',
     district: 'palace',
-    label: 'SAYYAJI RAO ROAD',
+    label: 'MYSORE PAK STORES',
     kn: 'ಮೈಸೂರು ಪಾಕ್',
     kind: 'food',
-    story: 'Mysore Pak, silk and sandalwood on one shopfront row. The pak, the story goes, was first made in the palace kitchens.',
-    stand: [33, -3.6],
-    look: [33, -12],
+    story: 'Mysore Pak and sandalwood on Albert Victor Road, silk round the corner on Sayyaji Rao Road. The pak, the story goes, was first made in the palace kitchens. The shops are made up.',
+    stand: lotPoint(LOTS.shops[3], 42, -3.2),
+    look: lotPoint(LOTS.shops[3], 42, -12),
     pitch: 0.12,
   },
   {
@@ -129,9 +141,9 @@ export const PLACES: Place[] = [
     label: "MAHARAJA'S COLLEGE",
     kn: 'ಮಹಾರಾಜ ಕಾಲೇಜು',
     kind: 'college',
-    story: 'R. K. Narayan studied here and Radhakrishnan taught philosophy here from 1918 to 1921. Kuvempu taught here too.',
-    stand: [-6, -31],
-    look: [-14.5, -31],
+    story: 'R. K. Narayan studied here and Radhakrishnan taught philosophy here from 1918 to 1921. Kuvempu taught here too. The real college is west of here, past K.R. Circle.',
+    stand: collegeStand('maharajas'),
+    look: collegeAt('maharajas'),
   },
   {
     id: 'mmc',
@@ -140,9 +152,9 @@ export const PLACES: Place[] = [
     label: 'MYSORE MEDICAL COLLEGE',
     kn: 'ಮೈಸೂರು ವೈದ್ಯಕೀಯ ಕಾಲೇಜು',
     kind: 'college',
-    story: 'Founded in 1924. Find it on the east side of the quarter, past the shops.',
-    stand: [38.5, 5.5],
-    look: [38.5, 14],
+    story: 'Founded in 1924. The real campus is up Sayyaji Rao Road to the north; this one stands at the top of the quarter.',
+    stand: collegeStand('mmc'),
+    look: collegeAt('mmc'),
   },
   {
     id: 'maharanis',
@@ -151,9 +163,9 @@ export const PLACES: Place[] = [
     label: "MAHARANI'S COLLEGE",
     kn: 'ಮಹಾರಾಣಿ ಕಾಲೇಜು',
     kind: 'college',
-    story: 'Arts, science and commerce, a short walk south toward the palace.',
-    stand: [6.5, -46],
-    look: [14.5, -46],
+    story: 'Arts, science and commerce. The real college is west of here, along D. Devaraja Urs Road and beyond.',
+    stand: collegeStand('maharanis'),
+    look: collegeAt('maharanis'),
   },
   {
     id: 'cava',
@@ -162,9 +174,9 @@ export const PLACES: Place[] = [
     label: 'CAVA · ACADEMY OF VISUAL ARTS',
     kn: 'ಚಾಮರಾಜೇಂದ್ರ ದೃಶ್ಯಕಲಾ ಅಕಾಡೆಮಿ',
     kind: 'college',
-    story: 'Began in 1906 as the Chamarajendra Technical Institute. Students’ sculptures stand out front.',
-    stand: [-31.5, 5.5],
-    look: [-31.5, 14],
+    story: 'Began in 1906 as the Chamarajendra Technical Institute. Students’ sculptures stand out front. The real campus is a short walk north of Devaraja Market.',
+    stand: collegeStand('cava'),
+    look: collegeAt('cava'),
   },
 
   // --- Gokulam --------------------------------------------------------------------------------------
@@ -480,25 +492,28 @@ PLACES.push(
     id: 'sayyajirao',
     name: 'Sayyaji Rao Road',
     district: 'palace',
-    label: 'SAYYAJI RAO CIRCLE',
+    label: 'SAYYAJI RAO ROAD',
     kn: 'ಸಯ್ಯಾಜಿ ರಾವ್ ರಸ್ತೆ',
     kind: 'street',
-    story: 'The old town’s main street is named for Sayajirao Gaekwad III of Baroda, a friend of Mysuru’s Maharaja, after his visit in 1893. Baroda has a Chamaraja Road in return.',
-    stand: [0, 7],
-    look: [0, -30],
+    story: 'The old town’s main street is named for Sayajirao Gaekwad III of Baroda, a friend of Mysuru’s Maharaja, after his visit in 1893. Baroda has a Chamaraja Road in return. It runs north from K.R. Circle to Devaraja Market.',
+    stand: (() => {
+      const k = kerb('srr-n', 2, 0.6, 'L')
+      return [k.x + k.nx * 1.5, k.z + k.nz * 1.5] as [number, number]
+    })(),
+    look: [-48.7, -54],
     map: 'Sayyaji Rao Road, Mysuru',
     wiki: 'Sayajirao Road',
   },
   {
     id: 'townhall',
-    name: 'Town Hall gardens',
+    name: 'Town Hall',
     district: 'palace',
-    label: 'TOWN HALL GARDENS',
+    label: 'TOWN HALL',
     kn: 'ಟೌನ್ ಹಾಲ್',
     kind: 'heritage',
-    story: 'Named for the real Town Hall opposite the clock tower: the Rangacharlu Memorial Hall, begun in 1884 in memory of Dewan C. V. Rangacharlu. The garden here is drawn for the game.',
-    stand: [7, 7],
-    look: [20, 20],
+    story: 'The Rangacharlu Memorial Hall, begun in 1884 in memory of Dewan C. V. Rangacharlu, looks over its grounds toward the clock tower. The building here is a stand-in.',
+    stand: [TOWN_HALL.x, TOWN_HALL.z + TOWN_HALL.d / 2 + 9],
+    look: [TOWN_HALL.x, TOWN_HALL.z],
     map: 'Rangacharlu Memorial Hall, Mysuru',
     wiki: 'C V Rangacharlu Memorial Hall',
   },
@@ -509,9 +524,9 @@ PLACES.push(
     label: 'CITY BUS STOP',
     kn: 'ಬಸ್ ನಿಲ್ದಾಣ',
     kind: 'street',
-    story: 'KSRTC’s city buses run the old town. The city bus stand is a few minutes’ walk from the palace and the Town Hall.',
-    stand: [24, 2.5],
-    look: [24, 8],
+    story: 'KSRTC’s city buses run the old town from the City Bus Stand, right here on Albert Victor Road between K.R. Circle and the palace.',
+    stand: front(BUS_STOP, 3.2),
+    look: [BUS_STOP.x, BUS_STOP.z],
     map: 'Mysore City Bus Stand',
   },
   {
@@ -521,9 +536,9 @@ PLACES.push(
     label: 'INDRA CAFÉ’S PARAS',
     kn: 'ಇಂದ್ರ ಕೆಫೆ ಪಾರಸ್',
     kind: 'food',
-    story: 'An old-school tiffin room on Sayyaji Rao Road since 1956: ghee roast Mysore masala dose, quick service, and a sweet counter famous for its butter Mysore pak. The real one is a short walk from the palace; the building here is a stand-in.',
-    stand: [14.5, -3],
-    look: [14.5, -11],
+    story: 'An old-school tiffin room on Sayyaji Rao Road since 1956: ghee roast Mysore masala dose, quick service, and a sweet counter famous for its butter Mysore pak. It sits where the real one does, just up from K.R. Circle; the building here is a stand-in.',
+    stand: lotPoint(LOTS.cafe, 14.5, -3.4),
+    look: lotPoint(LOTS.cafe, 14.5, -11),
     map: 'Indra Cafe Paras, Sayyaji Rao Road, Mysuru',
   },
   {
@@ -534,8 +549,8 @@ PLACES.push(
     kn: 'ಚಂದನ ಲ್ಯಾಬ್ಸ್',
     kind: 'street',
     story: 'A startup in an old two-storey house, the way plenty of Mysuru teams begin. Chandana means sandalwood; the company is made up.',
-    stand: [-15, 4.5],
-    look: [-15, 12],
+    stand: lotPoint(LOTS.labs, -15, 4.6),
+    look: lotPoint(LOTS.labs, -15, 12),
   },
   {
     id: 'flowerstall',
@@ -544,9 +559,9 @@ PLACES.push(
     label: 'FLOWER & KUMKUM STALL',
     kn: 'ಹೂವು ಕುಂಕುಮ',
     kind: 'street',
-    story: 'Marigold, jasmine and kumkum for the morning pooja. The biggest heaps in town are at Devaraja Market.',
-    stand: [-34, -3],
-    look: [-34, -8],
+    story: 'Marigold, jasmine and kumkum for the morning pooja. The biggest heaps in town are at Devaraja Market, just up Sayyaji Rao Road.',
+    stand: front(MARKET_STALL, 3),
+    look: [MARKET_STALL.x, MARKET_STALL.z],
     map: 'Devaraja Market, Mysuru',
   },
   {
@@ -557,8 +572,8 @@ PLACES.push(
     kn: 'ಚಾಮುಂಡಿ ರೆಸಿಡೆನ್ಸಿ',
     kind: 'street',
     story: 'Flats above shops, washing on the balconies, a water tank on every roof. The building is made up; the street isn’t.',
-    stand: [-16, -4],
-    look: [-16, -12],
+    stand: lotPoint(LOTS.residency, -16, -3.6),
+    look: lotPoint(LOTS.residency, -16, -12),
   },
   {
     id: 'anokhi',
@@ -826,7 +841,8 @@ for (const [district, pose] of [
     kn: 'ಪ್ರಯಾಣ',
     kind: 'street',
     story: 'Walk into the ring and pick where to go: the palace, Gokulam, the lake, the hill or the market. In the game they’re a step apart.',
-    stand: [pose.x, pose.z - 6.5],
+    // in front of the ring, on the side it faces
+    stand: [pose.x + Math.sin(pose.face) * 6.5, pose.z + Math.cos(pose.face) * 6.5],
     look: [pose.x, pose.z],
     quiet: true,
   })

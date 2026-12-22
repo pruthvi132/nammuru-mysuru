@@ -66,7 +66,7 @@ export function CityMap() {
       const size = Math.max(9, S / 62)
       const roads = (ROAD_LABELS[def.id] ?? []).map((l) => {
         const [px, py] = to(l.x, l.z)
-        return drawRoadName(ctx, l.name, px, py, !l.alongX, size, font)
+        return drawRoadName(ctx, l.name, px, py, l.angle ?? (l.alongX ? 0 : -Math.PI / 2), size, font)
       })
       const { path, dest } = useRoute.getState()
       if (dest) drawRoute(ctx, path, to, Math.max(3, S / 150))
@@ -184,6 +184,14 @@ export function CityMap() {
             <p className="nm-map-hint">Tap a place, or anywhere on the street, for directions.</p>
           )}
         </footer>
+        {district === 'palace' && (
+          <p className="nm-map-credit">
+            Streets from{' '}
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+              © OpenStreetMap contributors
+            </a>
+          </p>
+        )}
       </div>
     </div>
   )

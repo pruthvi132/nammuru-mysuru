@@ -107,13 +107,16 @@ export function drawYou(ctx: CanvasRenderingContext2D, px: number, py: number, a
 }
 
 /** A road's name, lettered on the map, small caps with a light halo so it reads over anything. */
-export function drawRoadName(ctx: CanvasRenderingContext2D, text: string, px: number, py: number, vertical: boolean, size: number, font: string): [number, number, number, number] {
+export function drawRoadName(ctx: CanvasRenderingContext2D, text: string, px: number, py: number, angle: number, size: number, font: string): [number, number, number, number] {
   ctx.save()
   ctx.font = `600 ${size}px ${font}`
   const half = ctx.measureText(text).width / 2 + 2
-  const box: [number, number, number, number] = vertical ? [px - size * 0.7, py - half, px + size * 0.7, py + half] : [px - half, py - size * 0.7, px + half, py + size * 0.7]
+  // the box the turned text covers, for keeping place names off it
+  const ex = Math.abs(Math.cos(angle)) * half + Math.abs(Math.sin(angle)) * size * 0.7
+  const ey = Math.abs(Math.sin(angle)) * half + Math.abs(Math.cos(angle)) * size * 0.7
+  const box: [number, number, number, number] = [px - ex, py - ey, px + ex, py + ey]
   ctx.translate(px, py)
-  if (vertical) ctx.rotate(-Math.PI / 2)
+  ctx.rotate(angle)
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.lineJoin = 'round'

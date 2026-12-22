@@ -2,6 +2,7 @@ import { BOUNDS } from '../layout'
 import type { DistrictDef } from '../districts/active'
 import type { DistrictId } from '../districts/registry'
 import { SHORE } from '../districts/manasagangotri/layout'
+import { CIRCLES, STREETS } from '../districts/palace/streets'
 
 // THE MAP: each district drawn from its own ground (what you walk on: road, footpath, lawn, stone) and its buildings
 // (the colliders tall enough to be one), north up. Drawn once per district into a canvas the mini-map and the full
@@ -79,10 +80,21 @@ export function baseMap(def: DistrictDef): HTMLCanvasElement {
   ctx.strokeStyle = C.buildingEdge
   ctx.lineWidth = 1.2
   for (const b of def.colliders) {
-    const w = b.max[0] - b.min[0]
-    const d = b.max[2] - b.min[2]
+    const w = b.obb ? b.obb.hx * 2 : b.max[0] - b.min[0]
+    const d = b.obb ? b.obb.hz * 2 : b.max[2] - b.min[2]
     if (b.max[1] - b.min[1] < 2.6 || w < 1.2 || d < 1.2 || w > 40 || d > 40) continue
     if (water && water((b.min[0] + b.max[0]) / 2, (b.min[2] + b.max[2]) / 2)) continue
+    if (b.obb) {
+      const o = b.obb
+      ctx.save()
+      ctx.translate((o.x + EXTENT) * PX, (o.z + EXTENT) * PX)
+      // canvas y is world z: the box's local x axis is (c, -s) there
+      ctx.transform(o.c, -o.s, o.s, o.c, 0, 0)
+      ctx.fillRect(-o.hx * PX, -o.hz * PX, o.hx * 2 * PX, o.hz * 2 * PX)
+      ctx.strokeRect(-o.hx * PX + 0.5, -o.hz * PX + 0.5, o.hx * 2 * PX - 1, o.hz * 2 * PX - 1)
+      ctx.restore()
+      continue
+    }
     const x = (b.min[0] + EXTENT) * PX
     const y = (b.min[2] + EXTENT) * PX
     ctx.fillRect(x, y, w * PX, d * PX)
@@ -92,13 +104,48 @@ export function baseMap(def: DistrictDef): HTMLCanvasElement {
   return c
 }
 
-/** Road names to letter on the map, where they read best: [x, z, along-x?]. Real names only. */
-export const ROAD_LABELS: Partial<Record<DistrictId, { name: string; x: number; z: number; alongX: boolean }[]>> = {
-  palace: [
-    { name: 'SAYYAJI RAO ROAD', x: 27, z: 0, alongX: true },
-    { name: 'SAYYAJI RAO ROAD', x: -27, z: 0, alongX: true },
-    { name: 'PALACE ROAD', x: 0, z: -30, alongX: false },
-  ],
+type RoadLabel = { name: string; x: number; z: number; alongX?: boolean; angle?: number }
+
+/** The Palace Quarter's street names, along each named street's stretch inside the quarter (kept upright). */
+function palaceLabels(): RoadLabel[] {
+  const out: RoadLabel[] = []
+  const B = 40
+  for (const s of STREETS) {
+    if (!s.name) continue
+    for (let i = 1; i < s.pts.length; i++) {
+      const [ax, az] = s.pts[i - 1]
+      const [bx, bz] = s.pts[i]
+      // the part of the segment inside the quarter
+      let t0 = 0
+      let t1 = 1
+      for (const [p, d] of [
+        [ax, bx - ax],
+        [az, bz - az],
+      ]) {
+        if (Math.abs(d) < 1e-6) {
+          if (Math.abs(p) > B) t1 = -1
+          continue
+        }
+        const ta = (-B - p) / d
+        const tb = (B - p) / d
+        t0 = Math.max(t0, Math.min(ta, tb))
+        t1 = Math.min(t1, Math.max(ta, tb))
+      }
+      if (t1 - t0 < 0.05 || Math.hypot(bx - ax, bz - az) * (t1 - t0) < 14) continue
+      const t = (t0 + t1) / 2
+      let angle = Math.atan2(bz - az, bx - ax)
+      if (angle > Math.PI / 2) angle -= Math.PI
+      if (angle < -Math.PI / 2) angle += Math.PI
+      out.push({ name: s.name, x: ax + (bx - ax) * t, z: az + (bz - az) * t, angle })
+    }
+  }
+  for (const c of CIRCLES) if (Math.abs(c.x) < B && Math.abs(c.z) < B) out.push({ name: c.id === 'kr' ? 'K.R. CIRCLE' : c.name, x: c.x, z: c.z + c.outer + 2.2, angle: 0 })
+  return out
+}
+
+/** Road names to letter on the map, where they read best. Real names only. */
+export const ROAD_LABELS: Partial<Record<DistrictId, RoadLabel[]>> = {
+  palace: palaceLabels(),
   gokulam: [
     { name: 'GOKULAM MAIN ROAD', x: 20, z: 0, alongX: true },
     { name: 'GOKULAM MAIN ROAD', x: -26, z: 0, alongX: true },

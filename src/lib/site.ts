@@ -36,7 +36,7 @@ export const IS_PRODUCTION = process.env.VERCEL_ENV === 'production'
 export const ANALYTICS_ON = IS_PRODUCTION && !!GA_ID
 
 /** This city's source code (AGPL-3.0). Linked from the pause menu. */
-/** What a shared link says (WhatsApp, X, LinkedIn…), under a real night-time frame of Palace Road (app/opengraph-image.jpg).
+/** What a shared link says (WhatsApp, X, LinkedIn…), under a real night-time frame of the palace's north gate (app/opengraph-image.jpg).
  *  WhatsApp chats show only the photo, the title and the address for a big preview, so the title carries the pitch on
  *  its own (two lines at most); the description shows in Status, small previews and other apps, and WhatsApp asks for
  *  80 characters or fewer. The tab title and search snippet stay plain (SITE_TITLE, SITE_DESCRIPTION). */

@@ -1,4 +1,5 @@
 import { BOUNDS } from './layout'
+import { obbLocal } from './boxes'
 import { active } from './districts/active'
 
 // Walkability grid + A* over the district, for "take me to them".
@@ -18,7 +19,16 @@ function build() {
     const i1 = Math.min(N - 1, cell(b.max[0] + INFLATE))
     const j0 = Math.max(0, cell(b.min[2] - INFLATE))
     const j1 = Math.min(N - 1, cell(b.max[2] + INFLATE))
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) g[j * N + i] = 1
+    const o = b.obb
+    for (let j = j0; j <= j1; j++)
+      for (let i = i0; i <= i1; i++) {
+        if (o) {
+          // a turned box blocks only the cells it really covers
+          const [lx, lz] = obbLocal(o, center(i), center(j))
+          if (Math.abs(lx) > o.hx + INFLATE + CELL / 2 || Math.abs(lz) > o.hz + INFLATE + CELL / 2) continue
+        }
+        g[j * N + i] = 1
+      }
   }
   return g
 }

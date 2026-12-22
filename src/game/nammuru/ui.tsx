@@ -299,7 +299,7 @@ function WalkGuide() {
       <button className={`nm-lights${lights <= 0 ? ' nm-lights--on' : ''}`} onClick={() => goTo(PLACES[0])}>
         <span className="nm-lights-k">AMBA VILAS LIGHTS</span>
         <span className="nm-lights-v">{lightsLabel(lights)}</span>
-        <span className="nm-lights-s">Sundays 7–8 PM, Mysuru time · tap to stand on Palace Road</span>
+        <span className="nm-lights-s">Sundays 7–8 PM, Mysuru time · tap to stand at the palace’s north gate</span>
       </button>
       <div className="nm-filters">
         {FILTERS.map((x) => (

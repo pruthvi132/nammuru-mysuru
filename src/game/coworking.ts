@@ -1,4 +1,5 @@
 import type { DistrictId } from './districts/registry'
+import { kerb } from './districts/palace/streets'
 
 // MYSURU'S CO-WORKING SPACES, each on a street in the nearest district the city has built so far (Vijayanagar,
 // Saraswathipuram and Hebbal aren't built yet, so their spaces stand in next door; every card says where the space
@@ -47,7 +48,6 @@ export type Cowork = {
 const S = Math.PI // facing −Z
 const N = 0 // facing +Z
 const E = Math.PI / 2 // facing +X
-const W = -Math.PI / 2 // facing −X
 
 export const COWORKS: Cowork[] = [
   // --- Manasagangotri: the side street past SJCE, for Saraswathipuram, Kuvempunagar, TK Layout and RR Nagar ------
@@ -200,14 +200,20 @@ export const COWORKS: Cowork[] = [
     site: 'https://www.regus.com/en-gb/india/mysuru/coworking',
   },
 
-  // --- Palace Quarter: on Palace Road, for the Mall of Mysore on MG Road nearby ------------------------------------
+  // --- Palace Quarter: on Ashoka Road, standing in for the Mall of Mysore on MG Road ---------------------------------
   {
     id: 'sproutbox',
-    back: 3.4,
+    back: 2.2,
     name: 'SproutBox',
     district: 'palace',
     area: 'MALL OF MYSORE',
-    x: 14.5, z: -31, rot: W, w: 12, d: 11, floors: 4,
+    // a stand-in on Ashoka Road, across the Town Hall grounds from Dodda Gadiyara
+    ...(() => {
+      const k = kerb('ash-s', 0, 0.68, 'L')
+      const d = 8
+      return { x: k.x + k.nx * (2.4 + d / 2), z: k.z + k.nz * (2.4 + d / 2), rot: k.rot, w: 12, d }
+    })(),
+    floors: 4,
     wall: '#ECE8DE', accent: '#3A8341',
     logo: { src: '/coworking/sproutbox.png', aspect: 6.206, plate: '#FFFFFF' },
     sub: '4TH FLOOR · MALL OF MYSORE · MG ROAD',

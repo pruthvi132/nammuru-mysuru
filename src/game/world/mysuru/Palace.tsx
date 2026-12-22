@@ -10,18 +10,21 @@ import { daylight } from '../../scene/time'
 import { palaceGlow, palaceLitTarget } from '../../scene/illumination'
 import { useGame } from '../../store'
 import { Box, Cyl, type V3 } from '../kit'
+import { BASTIONS, FORT_RUNS, NORTH_GATE, PALACE_AT } from '../../districts/palace/streets'
 
-// AMBA VILAS — Mysore Palace, at the far end of Palace Road (Nammuru Mysuru).
-// Background only: you see it down the street, over the fort wall, never walk to it.
+// AMBA VILAS — Mysore Palace, south of Albert Victor Road behind the fort wall, seen through the north gate.
+// Background only: you see it through the gate and over the wall, never walk to it.
 // Three storeys of grey granite, deep pink marble domes on the towers, and a five-storey central
 // tower under a gilded dome. Facade faces +Z (toward the city). Everything is built from the kit, so
 // StaticMerge bakes it with the rest of the district; the bulbs are one InstancedMesh outside the merge.
 
 /** Real proportions (about 75 m × 48 m, the tower ~45 m), scaled up by `s` so it holds its own at the end of the street. */
 export const PALACE = { x: 0, z: -150, w: 74, d: 46, h: 17, s: 1.3 }
-export const FORT_Z = -100
-/** The city's last blocks stop here; between them and the fort is the open maidan. */
-export const MAIDAN_Z = -64
+/** The palace's front, on the ground, for the halo and the paved approach. */
+export const palaceFront = (extra = 0) => {
+  const f = (PALACE.d / 2 + 4 + extra) * PALACE.s
+  return { x: PALACE_AT.x + Math.sin(PALACE_AT.rot) * f, z: PALACE_AT.z + Math.cos(PALACE_AT.rot) * f }
+}
 
 const P0 = 1.6 // plinth height
 const GRANITE = C.PALACE_GRANITE
@@ -173,59 +176,56 @@ function Stone() {
   )
 }
 
-/** The fort wall in front of the palace grounds, with the gate on Palace Road. */
-function Fort() {
-  const WALL = '#C7A574'
-  const H2 = 5
-  const merlons: number[] = []
-  for (let x = -118; x <= 118; x += 2.2) if (Math.abs(x) > 8.5) merlons.push(x)
-  return (
-    <group position={[0, 0, FORT_Z]}>
-      {[-1, 1].map((s) => (
-        <group key={s}>
-          <Box s={[110, H2, 2]} p={[s * 63, H2 / 2, 0]} c={WALL} />
-          {/* gate bastions */}
-          <Box s={[5, 10, 5]} p={[s * 6.5, 5, 0]} c={WALL} />
-          <Box s={[5.6, 0.5, 5.6]} p={[s * 6.5, 10, 0]} c={BAND} />
-          <Dome p={[s * 6.5, 10.25, 0]} r={2.2} />
-        </group>
-      ))}
-      {merlons.map((x) => (
-        <Box key={x} s={[1.1, 0.9, 2]} p={[x, H2 + 0.45, 0]} c={WALL} shadow={false} />
-      ))}
-      {/* the gateway: lintel, a pink dome over the arch */}
-      <Box s={[8, 2.4, 3]} p={[0, 8.6, 0]} c={WALL} />
-      <Box s={[8.6, 0.4, 3.4]} p={[0, 9.9, 0]} c={BAND} />
-      <Dome p={[0, 10.1, 0]} r={1.8} />
-      {/* the royal crest over the gateway */}
-      <Box s={[2.2, 1.3, 0.2]} p={[0, 8.6, 1.55]} c={C.PALACE_GOLD} metal={0.5} rough={0.4} grade={false} shadow={false} />
-    </group>
-  )
-}
+const WALL = '#C7A574'
+const WALL_H = 4.2
+const runAngle = (x0: number, z0: number, x1: number, z1: number) => Math.atan2(-(z1 - z0), x1 - x0)
 
-/** The maidan in front of the fort, the palace lawns inside it, the paved approach through the gate. */
-function Grounds() {
-  const mz0 = MAIDAN_Z - 2
-  const mz1 = FORT_Z + 1.5
-  const front = PALACE.z + (PALACE.d / 2 + PORCH.d) * PALACE.s
+/** The fort wall as OSM draws the compound's north edge, with its two bastions and the north gate between. */
+function FortWalls() {
+  const g = NORTH_GATE
+  const pier = 1.6
   return (
     <>
-      {[-1, 1].map((sx) => (
-        <Box key={sx} s={[120, 0.2, mz0 - mz1]} p={[sx * 66, 0.08, (mz0 + mz1) / 2]} c={C.GRASS} grade={false} shadow={false} radius={0.02} />
+      {FORT_RUNS.map(([x0, z0, x1, z1], i) => {
+        const l = Math.hypot(x1 - x0, z1 - z0)
+        const n = Math.floor(l / 2.2)
+        return (
+          <group key={i} position={[(x0 + x1) / 2, 0, (z0 + z1) / 2]} rotation={[0, runAngle(x0, z0, x1, z1), 0]}>
+            <Box s={[l, WALL_H, 1.6]} p={[0, WALL_H / 2, 0]} c={WALL} />
+            <Box s={[l + 0.2, 0.3, 1.9]} p={[0, WALL_H, 0]} c={BAND} shadow={false} />
+            {Array.from({ length: n }, (_, k) => -l / 2 + 1.1 + k * 2.2).map((x) => (
+              <Box key={x} s={[1.1, 0.9, 1.6]} p={[x, WALL_H + 0.6, 0]} c={WALL} shadow={false} />
+            ))}
+          </group>
+        )
+      })}
+      {BASTIONS.map(([x0, x1, z0, z1], i) => (
+        <group key={i} position={[(x0 + x1) / 2, 0, (z0 + z1) / 2]}>
+          <Box s={[x1 - x0, 6, z1 - z0]} p={[0, 3, 0]} c={WALL} />
+          <Box s={[x1 - x0 + 0.5, 0.5, z1 - z0 + 0.5]} p={[0, 6, 0]} c={BAND} />
+          <Dome p={[0, 6.25, -(z1 - z0) / 2 + 1.5]} r={1.3} />
+        </group>
       ))}
-      <Box s={[320, 0.2, 160]} p={[0, 0.08, FORT_Z - 1 - 80]} c={C.GRASS} grade={false} shadow={false} radius={0.02} />
-      <Box s={[12, 0.08, FORT_Z - 1 - front + 1]} p={[0, 0.22, (FORT_Z - 1 + front - 1) / 2]} c={C.PAVER} grade={false} shadow={false} radius={0.02} />
+      {/* the gateway: two piers, the lintel, a pink dome over the arch, the royal crest */}
+      <group position={[g.x, 0, g.z]}>
+        {[-1, 1].map((sx) => (
+          <Box key={sx} s={[pier, 8, 2.6]} p={[sx * (g.open / 2 + pier / 2), 4, 0]} c={WALL} />
+        ))}
+        <Box s={[g.open + pier * 2, 2, 2.6]} p={[0, 8.6, 0]} c={WALL} />
+        <Box s={[g.open + pier * 2 + 0.6, 0.4, 3]} p={[0, 9.8, 0]} c={BAND} />
+        <Dome p={[0, 10, 0]} r={1.8} />
+        <Box s={[2.2, 1.3, 0.2]} p={[0, 8.6, -1.4]} c={C.PALACE_GOLD} metal={0.5} rough={0.4} grade={false} shadow={false} />
+      </group>
     </>
   )
 }
 
-/** Amba Vilas, its fort wall and grounds (static: goes inside StaticMerge). */
+/** Amba Vilas and the fort wall (static: goes inside StaticMerge). The lawns and the gate walk are on the ground. */
 export function Palace() {
   return (
     <>
-      <Grounds />
-      <Fort />
-      <group position={[PALACE.x, 0, PALACE.z]} scale={PALACE.s}>
+      <FortWalls />
+      <group position={[PALACE_AT.x, 0, PALACE_AT.z]} rotation={[0, PALACE_AT.rot, 0]} scale={PALACE.s}>
         <Stone />
       </group>
     </>
@@ -303,21 +303,30 @@ function bulbPoints(): V3[] {
   // chhatris
   for (const x of [-30, -20, 20, 30]) domeLines(out, x, P0 + H + 0.25 + 2.5, FRONT - 1.6, 1.15, false)
   const s = PALACE.s
-  return out.map(([x, y, z]) => [x * s + PALACE.x, y * s, z * s + PALACE.z] as V3)
+  const c = Math.cos(PALACE_AT.rot)
+  const n = Math.sin(PALACE_AT.rot)
+  return out.map(([x, y, z]) => [PALACE_AT.x + (x * c + z * n) * s, y * s, PALACE_AT.z + (-x * n + z * c) * s] as V3)
 }
 
 function fortBulbs(): V3[] {
   const out: V3[] = []
-  const z = FORT_Z + 1.35
-  line(out, [-118, 5.95, z], [-9, 5.95, z], 1.1)
-  line(out, [9, 5.95, z], [118, 5.95, z], 1.1)
-  for (const s of [-1, 1]) {
-    line(out, [s * 4, 0.3, z + 1.5], [s * 4, 10, z + 1.5], 0.7)
-    line(out, [s * 9, 0.3, z + 1.5], [s * 9, 10, z + 1.5], 0.7)
-    domeLines(out, s * 6.5, 10.25, FORT_Z, 2.2)
+  // along the top of each wall, on its street (north) side
+  for (const [x0, z0, x1, z1] of FORT_RUNS) {
+    const l = Math.hypot(x1 - x0, z1 - z0)
+    const nx = (z1 - z0) / l
+    const nz = -(x1 - x0) / l
+    const o = 1.05
+    line(out, [x0 + nx * o, WALL_H + 0.95, z0 + nz * o], [x1 + nx * o, WALL_H + 0.95, z1 + nz * o], 1.1)
   }
-  line(out, [-4, 10.2, z + 0.4], [4, 10.2, z + 0.4], 0.7)
-  domeLines(out, 0, 10.1, FORT_Z, 1.8)
+  const g = NORTH_GATE
+  const zf = g.z - 1.45
+  for (const sx of [-1, 1]) {
+    line(out, [g.x + sx * (g.open / 2 + 1.7), 0.3, zf], [g.x + sx * (g.open / 2 + 1.7), 9.6, zf], 0.7)
+    line(out, [g.x + sx * (g.open / 2 + 0.1), 0.3, zf], [g.x + sx * (g.open / 2 + 0.1), 7.6, zf], 0.7)
+  }
+  line(out, [g.x - g.open / 2 - 1.7, 10, zf], [g.x + g.open / 2 + 1.7, 10, zf], 0.7)
+  domeLines(out, g.x, 10, g.z, 1.8)
+  for (const [x0, x1, z0, z1] of BASTIONS) domeLines(out, (x0 + x1) / 2, 6.25, (z0 + z1) / 2 - (z1 - z0) / 2 + 1.5, 1.3)
   return out
 }
 
@@ -344,7 +353,7 @@ export function PalaceLights() {
     // say so once per evening, the moment it switches on while you're in the city
     if (target && !announced.current && useGame.getState().phase === 'play') {
       announced.current = true
-      useGame.getState().showToast('AMBA VILAS IS LIT · LOOK DOWN PALACE ROAD', 'good')
+      useGame.getState().showToast('AMBA VILAS IS LIT · LOOK THROUGH THE NORTH GATE', 'good')
     }
     if (!target) announced.current = false
     const v = palaceGlow.value
@@ -355,13 +364,13 @@ export function PalaceLights() {
     material.color.copy(BULB).multiplyScalar(9 * g * g)
     halo.opacity = 0.34 * g
   })
-  const front = PALACE.z + (PALACE.d / 2 + PORCH.d + 0.8) * PALACE.s
+  const front = palaceFront(0.8)
   const hw = (PALACE.w / 2 + 4) * PALACE.s
   return (
     <>
       <instancedMesh ref={ref} args={[geometry, material, pts.length]} frustumCulled={false} />
       {/* the warm haze the bulbs throw on the granite and the air in front of it */}
-      <mesh material={halo} position={[0, 30, front]} frustumCulled={false}>
+      <mesh material={halo} position={[front.x, 30, front.z]} rotation={[0, PALACE_AT.rot, 0]} frustumCulled={false}>
         <planeGeometry args={[hw * 2.2, 80]} />
       </mesh>
     </>

@@ -1,7 +1,11 @@
 import type { Status } from '../status'
+import { COCONUT_CART, LOTS } from '../layout'
+import { lotPoint, lotRot, type Lot } from '../districts/palace/lots'
+import { kerb } from '../districts/palace/streets'
 // SAMPLE PROFILES — fictional people and companies, for prototyping only.
 // Replace with real, consented profiles (or connect Supabase) before sharing publicly.
-// Spots are in the Palace Quarter's coordinates (layout.ts) or Gokulam's (districts/gokulam/layout.ts).
+// Spots are in the Palace Quarter's coordinates (layout.ts) or Gokulam's (districts/gokulam/layout.ts). Palace Quarter
+// spots were first set around its old crossroads; `on` moves each with its scene onto the real street.
 
 export type Profile = {
   id: string
@@ -35,6 +39,18 @@ export type Profile = {
 
 const PI = Math.PI
 
+/** An old-frame spot, moved with its scene (the café, the park…) onto the real street. */
+function on(l: Lot, x: number, z: number, face: number) {
+  const [nx, nz] = lotPoint(l, x, z)
+  return { x: nx, z: nz, face: lotRot(l, face) }
+}
+const COCONUT: Lot = { from: { x: 6.6, z: 18.2, rot: 0 }, to: COCONUT_CART }
+/** A stroll along Albert Victor Road's south footpath, from the bus stand to Curzon Park. */
+const AVR_WALK: [number, number][] = [0.3, 0.5].map((t) => {
+  const k = kerb('avr-w', 0, t, 'R')
+  return [k.x + k.nx * 1.3, k.z + k.nz * 1.3]
+})
+
 export const PEOPLE: Profile[] = [
   {
     id: 'ananya',
@@ -50,7 +66,7 @@ export const PEOPLE: Profile[] = [
     openToWork: false,
     links: {},
     character: 'designer',
-    spot: { x: 11, z: -5.85, face: PI },
+    spot: on(LOTS.cafe, 11, -5.85, PI),
   },
   {
     id: 'priya',
@@ -65,7 +81,7 @@ export const PEOPLE: Profile[] = [
     openToWork: false,
     links: {},
     character: 'founder',
-    spot: { x: 14.0, z: -5.95, face: PI - 0.5 },
+    spot: on(LOTS.cafe, 14.0, -5.95, PI - 0.5),
   },
   {
     id: 'nikhil',
@@ -78,7 +94,7 @@ export const PEOPLE: Profile[] = [
     openToWork: false,
     links: {},
     character: 'investor',
-    spot: { x: 15.15, z: -6.95, face: -0.97 },
+    spot: on(LOTS.cafe, 15.15, -6.95, -0.97),
   },
   {
     id: 'arjun',
@@ -107,12 +123,13 @@ export const PEOPLE: Profile[] = [
     openToWork: true,
     links: {},
     character: 'rockstar',
-    path: [
+    // the walking loop in Curzon Park
+    path: ([
       [13, 13],
       [27, 13],
       [27, 27],
       [13, 27],
-    ],
+    ] as [number, number][]).map(([x, z]) => lotPoint(LOTS.park, x, z)),
     pause: 0.8,
   },
   {
@@ -129,7 +146,7 @@ export const PEOPLE: Profile[] = [
     openToWork: false,
     links: {},
     character: 'creative',
-    spot: { x: -16.2, z: 7.15, face: PI },
+    spot: on(LOTS.labs, -16.2, 7.15, PI),
   },
   {
     id: 'rohan',
@@ -158,10 +175,7 @@ export const PEOPLE: Profile[] = [
     openToWork: false,
     links: {},
     character: 'pm',
-    path: [
-      [-6.4, -11],
-      [-6.4, -25],
-    ],
+    path: AVR_WALK,
     pause: 3,
   },
   {
@@ -191,7 +205,7 @@ export const PEOPLE: Profile[] = [
     openToWork: false,
     links: {},
     character: 'moonshot',
-    spot: { x: 6.6, z: 16.6, face: 0 },
+    spot: on(COCONUT, 6.6, 16.6, 0),
   },
   {
     id: 'sam',
@@ -205,6 +219,6 @@ export const PEOPLE: Profile[] = [
     openToWork: true,
     links: {},
     character: 'bot',
-    spot: { x: 17.5, z: 23, face: -0.6 },
+    spot: on(LOTS.park, 17.5, 23, -0.6),
   },
 ]

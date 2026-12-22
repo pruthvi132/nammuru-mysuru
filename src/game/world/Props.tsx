@@ -272,7 +272,8 @@ function Dustbin({ x, z }: { x: number; z: number }) {
   )
 }
 
-export function StreetLife() {
+/** `cross` adds the drain covers and kerb grime laid along the old crossroads (districts still built on it). */
+export function StreetLife({ cross = true }: { cross?: boolean }) {
   return (
     <>
       <CoconutCart />
@@ -294,8 +295,8 @@ export function StreetLife() {
       {MANHOLES.map(([x, z], i) => (
         <Manhole key={i} x={x} z={z} />
       ))}
-      <DrainCovers />
-      <KerbGrime />
+      {cross && <DrainCovers />}
+      {cross && <KerbGrime />}
       <Crates {...CRATES} />
       <Dustbin {...DUSTBIN} />
     </>

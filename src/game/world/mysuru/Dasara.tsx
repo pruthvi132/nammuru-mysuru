@@ -9,7 +9,7 @@ import { lampMat, mat } from '../../materials'
 import { Box, Cyl, Sign, type V3 } from '../kit'
 
 // Dasara and the everyday city (Nammuru Mysuru): the howdah elephant waiting on the maidan, Trin Trin's yellow
-// bicycles, red-and-yellow bunting over Palace Road. All static: they go inside StaticMerge.
+// bicycles, red-and-yellow bunting over Albert Victor Road. All static: they go inside StaticMerge.
 
 const HIDE = '#7C7A78'
 const HIDE_DARK = '#66625F'

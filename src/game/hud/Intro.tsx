@@ -13,6 +13,7 @@ import { holdClock, useClock } from '../scene/time'
 import { forceLights } from '../scene/illumination'
 import { clockText, mysuruHour } from '../scene/daylight'
 import { requestJump } from '../player/jump'
+import { PALACE_AT } from '../districts/palace/streets'
 import { LOADING_LINES } from '../nammuru/places'
 import { useNammuru } from '../nammuru/platform'
 import { lightsLabel, untilLights } from '../nammuru/ui'
@@ -22,9 +23,9 @@ type MomentId = 'now' | 'sunrise' | 'lights'
 type Moment = { id: MomentId; k: string; title: string; kn: string; line: string; hour: number | null; lights?: boolean }
 
 const MOMENTS: Moment[] = [
-  { id: 'now', k: 'RIGHT NOW', title: 'MYSURU, LIVE', kn: 'ಈಗ', line: 'The city on its real clock. Start at Sayyaji Rao Circle.', hour: null },
+  { id: 'now', k: 'RIGHT NOW', title: 'MYSURU, LIVE', kn: 'ಈಗ', line: 'The city on its real clock. Start by the palace’s north gate.', hour: null },
   { id: 'sunrise', k: '6:20 AM', title: 'SUNRISE ON THE BUND', kn: 'ಕುಕ್ಕರಹಳ್ಳಿ ಕೆರೆ', line: 'Kukkarahalli Lake as the walkers come out.', hour: 6.33 },
-  { id: 'lights', k: '7:15 PM', title: 'PALACE LIGHTS', kn: 'ಅರಮನೆ ದೀಪಾಲಂಕಾರ', line: 'Palace Road with every bulb on.', hour: 19.25, lights: true },
+  { id: 'lights', k: '7:15 PM', title: 'PALACE LIGHTS', kn: 'ಅರಮನೆ ದೀಪಾಲಂಕಾರ', line: 'Through the north gate, every bulb on.', hour: 19.25, lights: true },
 ]
 
 /** Hold the city at a moment's hour (the title screen's sky changes behind you as you pick). */
@@ -163,7 +164,7 @@ export function Intro() {
       useNammuru.setState({ told: { id: 'kere', at: Date.now() } })
     } else if (m.id === 'lights') {
       g.setDistrict('palace')
-      requestJump('palace', 0, -50, 0, -150, 0.04)
+      requestJump('palace', 30.2, 3.4, PALACE_AT.x, PALACE_AT.z, -0.1)
       useNammuru.setState({ told: { id: 'palace', at: Date.now() } })
     } else if (me) {
       // signed-in players start in the district they live in
@@ -247,7 +248,7 @@ export function Intro() {
                   {MOMENTS[sel].id === 'sunrise'
                     ? 'WALK THE BUND ▸'
                     : MOMENTS[sel].id === 'lights'
-                      ? 'STAND ON PALACE ROAD ▸'
+                      ? 'STAND AT THE NORTH GATE ▸'
                       : me
                         ? `ENTER ${districtInfo(homeDistrict(me.location)).title} AS ${me.name.split(' ')[0].toUpperCase()} ▸`
                         : 'ENTER THE PALACE QUARTER ▸'}

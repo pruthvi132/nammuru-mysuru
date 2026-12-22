@@ -10200,3 +10200,16 @@ body:has(.wd) .touch-tip {
     font-size: 16px;
   }
 }
+
+.nm-map-credit {
+  padding: 0 16px 10px;
+  margin-top: -6px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  color: rgba(255, 246, 229, 0.5);
+}
+
+.nm-map-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
