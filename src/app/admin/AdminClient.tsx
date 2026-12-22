@@ -132,6 +132,7 @@ export default function AdminClient() {
   const [reports, setReports] = useState<Report[]>([])
   const [tab, setTab] = useState<Tab>('queue')
   const [err, setErr] = useState<string | null>(null)
+  const [note, setNote] = useState<string | null>(null)
   const [q, setQ] = useState('')
 
   const load = useCallback(async () => {
@@ -229,6 +230,11 @@ export default function AdminClient() {
       {err && (
         <div className="adm-err" onClick={() => setErr(null)}>
           {err}
+        </div>
+      )}
+      {note && (
+        <div className="adm-err adm-note" onClick={() => setNote(null)}>
+          {note}
         </div>
       )}
 
@@ -383,7 +389,7 @@ export default function AdminClient() {
 
               <div className="adm-list">
                 {shown.map((a) => (
-                  <Card key={a.id} a={a} member={members.has(a.user_id)} onDone={load} onError={setErr} />
+                  <Card key={a.id} a={a} member={members.has(a.user_id)} onDone={load} onError={setErr} onNote={setNote} />
                 ))}
               </div>
             </>
@@ -394,7 +400,19 @@ export default function AdminClient() {
   )
 }
 
-function Card({ a, member, onDone, onError }: { a: App; member: boolean; onDone: () => void; onError: (e: string) => void }) {
+function Card({
+  a,
+  member,
+  onDone,
+  onError,
+  onNote,
+}: {
+  a: App
+  member: boolean
+  onDone: () => void
+  onError: (e: string) => void
+  onNote: (m: string) => void
+}) {
   const [mode, setMode] = useState<'idle' | 'rejecting'>('idle')
   const [reason, setReason] = useState(a.reason ?? '')
   const [busy, setBusy] = useState(false)
@@ -411,8 +429,11 @@ function Card({ a, member, onDone, onError }: { a: App; member: boolean; onDone:
       body: JSON.stringify({ id: a.id }),
     })
     setBusy(false)
-    const r = (await res.json().catch(() => ({}))) as { ok?: boolean; state?: string; error?: string }
+    const r = (await res.json().catch(() => ({}))) as { ok?: boolean; state?: string; error?: string; email?: string; to?: string }
     if (!r.ok) return onError(`Couldn’t approve (${r.state ?? r.error ?? res.status}).`)
+    if (r.email === 'sent') onNote(`Approved. The welcome email went to ${r.to}.`)
+    else if (r.email === 'failed') onError(`Approved, but the welcome email to ${r.to} didn’t go. Check the email settings.`)
+    else onError(`Approved, but no email was sent: email isn’t set up yet (RESEND_API_KEY in Vercel).`)
     onDone()
   }
 

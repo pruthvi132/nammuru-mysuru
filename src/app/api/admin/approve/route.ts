@@ -1,11 +1,11 @@
-import { after } from 'next/server'
 import { asUser, bearer } from '@/lib/server/connect'
 import { emailApproved, getApplication } from '@/lib/server/applications'
 import { siteOrigin } from '@/lib/server/env'
 import { json } from '@/lib/server/supabaseAdmin'
 
 // ACCEPT from the admin page (CLAUDE.md 5E-B): approve_application() as the reviewer (it checks
-// is_admin() itself: the profile goes live, invite codes are issued), then the "you're in" email.
+// is_admin() itself: the profile goes live, invite codes are issued), then the "you're in" email, sent before we
+// answer so the review queue can say whether it went.
 export async function POST(req: Request) {
   const token = bearer(req)
   if (!token) return json({ ok: false, state: 'signed_out' }, 401)
@@ -18,9 +18,13 @@ export async function POST(req: Request) {
   if (!r.ok) return json(r, r.state === 'not_admin' ? 403 : 409)
 
   const app = await getApplication(id)
+  let email: 'sent' | 'skipped' | 'failed' = 'skipped'
   if (app) {
-    const origin = siteOrigin(req)
-    after(() => emailApproved(app, origin).catch((e) => console.error('[admin] approve email', e)))
+    const sent = await emailApproved(app, siteOrigin(req)).catch((e) => {
+      console.error('[admin] approve email', e)
+      return { ok: false }
+    })
+    email = 'ok' in sent && sent.ok ? 'sent' : 'skipped' in sent && sent.skipped ? 'skipped' : 'failed'
   }
-  return json(r)
+  return json({ ...r, email, to: app?.email })
 }
