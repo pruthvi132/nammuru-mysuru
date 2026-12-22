@@ -21,3 +21,9 @@ export const SFX_EXT = process.env.NAMMURU_SFX_EXT || 'm4a'
 
 /** True in the hosted build (Claude sign-in, db, live room). */
 export const HOSTED = process.env.NAMMURU_HOSTED === '1'
+
+/**
+ * A file from /public (a logo, say). The hosted page is served under a path of its own, so there it's relative;
+ * on the site it stays as written.
+ */
+export const fileUrl = (path: string) => (HOSTED && path.startsWith('/') ? `.${path}` : path)

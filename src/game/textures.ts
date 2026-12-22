@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { fileUrl } from '@/lib/hosting'
 import { C } from '@/lib/palette'
 
 // Painted canvas textures. Flat color fields with soft, hand-made variation —
@@ -371,7 +372,7 @@ export function signTexture(spec: SignSpec, w: number, h: number) {
       ctx.drawImage(img, x, top, dw, dh)
       tex.needsUpdate = true
     }
-    img.src = logo.src
+    img.src = fileUrl(logo.src)
   }
   return tex
 }
@@ -427,7 +428,7 @@ export function logoTexture(logo: { src: string; aspect: number; plate: string; 
     }
     tex.needsUpdate = true
   }
-  img.src = logo.src
+  img.src = fileUrl(logo.src)
   return tex
 }
 
