@@ -8,7 +8,7 @@ import { BASE } from '../../layout'
 import { applyRoomLight, glassMat, lampMat, mat, texMat } from '../../materials'
 import { cyl, gable, plane, rbox, sphere, torus } from '../../geometry'
 import { asphaltTex, paverTex, repeated, rng, roofTileTex, useFontsReady, type SignSpec } from '../../textures'
-import { Awning, Box, Cyl, Door, Parapet, Pot, Shutter, Sign, Tank, Win, type V3 } from '../../world/kit'
+import { Awning, Box, Cyl, Door, Parapet, Pot, Shutter, Sign, Tank, Win, type V3, DoorNo, doorNumber } from '../../world/kit'
 import { Gulmohar, RainTree } from '../../world/Trees'
 import { Background } from '../../world/Background'
 import { StaticMerge } from '../../world/StaticMerge'
@@ -647,6 +647,7 @@ function HouseRow({ x0, x1, front, face, seed }: { x0: number; x1: number; front
           <Box s={[hs.w, 0.3, 0.34]} p={[0, hs.h, 0.08]} c="#F7F1E3" />
           <Box s={[hs.w, 0.2, 0.5]} p={[0, 3.0, 0.2]} c="#F7F1E3" />
           {hs.shop ? <Shutter p={[0, 1.35, 0.04]} w={hs.w - 1.4} h={2.5} /> : <Box s={[1.1, 2.2, 0.08]} p={[-hs.w / 4, 1.1, 0.04]} c={C.WOOD} />}
+          <DoorNo p={hs.shop ? [hs.w / 2 - 0.42, 2.25, 0.012] : [-hs.w / 4 + 0.9, 1.95, 0.012]} text={doorNumber(seed, i)} />
           {hs.shop && <Sign p={[0, 2.68, 0.1]} w={hs.w - 1.2} h={0.5} spec={hs.shop} frame={C.GRILLE} depth={0.05} />}
           {Array.from({ length: hs.h > 6 ? 2 : 1 }, (_, k) => (
             <group key={k}>

@@ -4,7 +4,7 @@ import type { ReactElement } from 'react'
 import { C } from '@/lib/palette'
 import { BASE, FH, type BuildingSpec } from '../layout'
 import { rng } from '../textures'
-import { ACUnit, Balcony, Box, ClothesLine, Cyl, Dish, Door, Mumty, Parapet, Tank, Win } from './kit'
+import { ACUnit, Balcony, Box, ClothesLine, Cyl, Dish, Door, DoorNo, Mumty, Parapet, Tank, Win, doorNumber } from './kit'
 
 const CURTAINS = [C.TERRACOTTA, C.WALL_BUTTER, '#E9E4DA', C.WALL_POWDER, '#D9846B']
 const CLOTHS = [C.FLAME, C.BMTC_BLUE, C.KERB_YELLOW, C.WALL_PINK, C.WALL_WHITE]
@@ -54,6 +54,7 @@ export function Building({
     els.push(<Box key={k++} s={[w * 0.32, FH, d * 0.45]} p={[w * 0.22, FH / 2, -d * 0.24]} c={wall} />)
     els.push(<Box key={k++} s={[w - 0.2, 0.05, d - 0.2]} p={[0, 0.025, 0]} c="#B5AC9C" grade={false} shadow={false} />)
     els.push(<Door key={k++} p={[w * 0.22 - 0.6, 0, -d * 0.24 + d * 0.225]} c={C.WOOD} frame={trim} />)
+    els.push(<DoorNo key={k++} p={[w * 0.22 + 0.25, 1.95, -d * 0.24 + d * 0.225 + 0.012]} text={doorNumber(seed)} />)
   }
 
   const n = Math.max(1, Math.round(w / 3.4))
@@ -66,6 +67,7 @@ export function Building({
       const isBal = f > 0 && (balconies === 'all' || (balconies === 'alt' && (i + f) % 2 === 1))
       if (!stilt && f === 0 && i === 0) {
         els.push(<Door key={k++} p={[bx, 0, d / 2]} frame={trim} c={C.WOOD} />)
+        els.push(<DoorNo key={k++} p={[bx + 0.95, 1.95, d / 2 + 0.012]} text={doorNumber(seed)} />)
       } else if (isBal) {
         els.push(
           <Balcony

@@ -10,6 +10,7 @@ import { forceLights } from '../scene/illumination'
 import { clockText, phaseAt } from '../scene/daylight'
 import { HOSTED } from '@/lib/hosting'
 import { lightsLabel, untilLights } from '../nammuru/ui'
+import { MiniMap } from './MiniMap'
 
 function Keycap({ k, wide }: { k: string; wide?: boolean }) {
   return <span className={`keycap${wide ? ' keycap--wide' : ''}`}>{k}</span>
@@ -74,6 +75,7 @@ export function HUD() {
           </div>
         )}
         <LightsPill hour={hour} />
+        <MiniMap />
       </div>
 
       <div className={`hud-keys${talking ? ' hud-keys--hidden' : ''}`}>

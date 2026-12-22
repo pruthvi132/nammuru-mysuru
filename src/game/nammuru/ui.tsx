@@ -16,6 +16,8 @@ import { KIND_LABEL, PLACES, placeByLabel, placeLinks, type Place } from './plac
 import { STAMPABLE, usePassport } from '../passport'
 import { usePassportShare } from '../hud/usePassportShare'
 import { StampImg } from '../hud/Passport'
+import { CityMap } from '../hud/CityMap'
+import { useRoute } from '../map/route'
 import {
   BACKEND,
   markSeen,
@@ -122,7 +124,7 @@ export function NammuruDock() {
     const onKey = (e: KeyboardEvent) => {
       const g = useGame.getState()
       if (g.phase !== 'play' || isTyping(e) || e.repeat || g.searchOpen || g.paused || g.portalOpen || g.travel) return
-      const map: Record<string, 'walk' | 'katte' | 'chats' | 'work'> = { KeyG: 'walk', KeyK: 'katte', KeyT: 'chats', KeyB: 'work' }
+      const map: Record<string, 'walk' | 'katte' | 'chats' | 'work' | 'map'> = { KeyG: 'walk', KeyK: 'katte', KeyT: 'chats', KeyB: 'work', KeyR: 'map' }
       const want = map[e.code]
       if (!want) {
         if (e.code === 'Escape' && useNammuru.getState().panel) {
@@ -266,6 +268,12 @@ const FILTERS: { id: 'all' | Place['kind']; label: string }[] = [
   { id: 'work', label: 'CO-WORKING' },
 ]
 
+/** Directions on the street to a place in this district: a blue line to follow, read out at the top. */
+function directionsTo(p: Place) {
+  useRoute.getState().go({ x: p.stand[0], z: p.stand[1], label: p.name ?? p.label, district: p.district })
+  openPanel(null)
+}
+
 function WalkGuide() {
   const [f, setF] = useState<(typeof FILTERS)[number]['id']>('all')
   const district = useGame((s) => s.district)
@@ -321,9 +329,16 @@ function WalkGuide() {
                   <p className="nm-story">{p.story}</p>
                   <PlaceLinks p={p} />
                 </div>
-                <button className="btn-primary slant nm-go" onClick={() => goTo(p)}>
-                  <span className="unslant">{p.district === district ? 'GO ▸' : 'TRAVEL ▸'}</span>
-                </button>
+                <div className="nm-go-col">
+                  <button className="btn-primary slant nm-go" onClick={() => goTo(p)}>
+                    <span className="unslant">{p.district === district ? 'GO ▸' : 'TRAVEL ▸'}</span>
+                  </button>
+                  {p.district === district && (
+                    <button className="chip slant nm-dir" onClick={() => directionsTo(p)} title={`Walk to ${p.name ?? p.label} with directions`}>
+                      <span className="unslant chip-name">DIRECTIONS</span>
+                    </button>
+                  )}
+                </div>
               </article>
             ))}
           </section>
@@ -970,6 +985,7 @@ export function NammuruPanels() {
       {panel === 'chats' && !WEB && <Chats />}
       {panel === 'work' && <WorkWall />}
       {panel === 'passport' && <Passport />}
+      {panel === 'map' && <CityMap />}
     </>
   )
 }

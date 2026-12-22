@@ -431,6 +431,37 @@ export function logoTexture(logo: { src: string; aspect: number; plate: string; 
   return tex
 }
 
+/** A house's door number, on a little blue enamel plate (cached: the same number is the same texture). */
+const doorPlates = new Map<string, THREE.CanvasTexture>()
+export function doorNoTexture(text: string) {
+  const hit = doorPlates.get(text)
+  if (hit) return hit
+  const [c, ctx] = canvas(176, 104)
+  ctx.fillStyle = '#F4EFE4'
+  ctx.beginPath()
+  ctx.roundRect(0, 0, 176, 104, 14)
+  ctx.fill()
+  ctx.fillStyle = '#1F4E8C'
+  ctx.beginPath()
+  ctx.roundRect(7, 7, 162, 90, 10)
+  ctx.fill()
+  ctx.strokeStyle = 'rgba(255,255,255,0.85)'
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  ctx.roundRect(13, 13, 150, 78, 7)
+  ctx.stroke()
+  ctx.fillStyle = '#FFFFFF'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  let size = 54
+  ctx.font = `700 ${size}px ${fontVar('--font-body')}`
+  while (ctx.measureText(text).width > 136 && size > 24) ctx.font = `700 ${(size -= 2)}px ${fontVar('--font-body')}`
+  ctx.fillText(text, 88, 55)
+  const t = toTex(c, false)
+  doorPlates.set(text, t)
+  return t
+}
+
 // ---------------------------------------------------------------------------
 // Ground decals (alpha-tested)
 // ---------------------------------------------------------------------------

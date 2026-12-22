@@ -31,6 +31,8 @@ import { Interaction } from './hud/Interaction'
 import { Search } from './hud/Search'
 import { Tracker } from './hud/Tracker'
 import { Trail } from './world/Trail'
+import { RouteLine } from './map/RouteLine'
+import { RouteBanner } from './hud/RouteBanner'
 import { AudioDirector } from './audio/AudioDirector'
 import { startNammuru } from './nammuru/platform'
 import { NammuruDock, NammuruPanels, StoryCard } from './nammuru/ui'
@@ -62,8 +64,8 @@ export default function Game() {
     <div
       className="game-root"
       onMouseDown={(e) => {
-        // only the canvas grabs the mouse — HUD buttons must stay clickable
-        if (!isTouch && e.target instanceof HTMLCanvasElement && useGame.getState().phase === 'play') requestLook(true)
+        // only the world's canvas grabs the mouse: HUD buttons, and the maps (canvases too), must stay clickable
+        if (!isTouch && e.target instanceof HTMLCanvasElement && e.target === e.currentTarget.querySelector('canvas') && useGame.getState().phase === 'play') requestLook(true)
       }}
     >
       <Canvas
@@ -99,6 +101,7 @@ export default function Game() {
           <Player />
           <People />
           <Trail />
+          <RouteLine />
           <AudioDirector />
           <Effects />
           <LiteTone />
@@ -110,6 +113,7 @@ export default function Game() {
       <TouchControls />
       <Interaction />
       <Tracker />
+      <RouteBanner />
       <StoryCard />
       <PassportWatcher />
       <StampToast />

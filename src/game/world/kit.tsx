@@ -6,7 +6,7 @@ import { C } from '@/lib/palette'
 import { glassMat, leafMat, mat, roomGlassMat, texMat } from '../materials'
 import { canopyGeo, chamferBox, cyl, plane, rbox } from '../geometry'
 import { isTouch } from '../device'
-import { rng, shutterTex, signTexture, stripeTex, useFontsReady, repeated, type SignSpec } from '../textures'
+import { doorNoTexture, rng, shutterTex, signTexture, stripeTex, useFontsReady, repeated, type SignSpec } from '../textures'
 
 // The building kit (design.md §6.1). Every building in the district is
 // assembled from these pieces, configured and placed by hand.
@@ -301,6 +301,20 @@ export function Dish({ p, yaw = 0 }: { p: V3; yaw?: number }) {
       <Box s={[0.035, 0.035, 0.45]} p={[0, 0.98, 0.3]} r={[-0.5, 0, 0]} c={C.GRILLE} grade={false} shadow={false} />
     </group>
   )
+}
+
+/** A door number for an ordinary house or shop, from its seed: #4 to #2999, the way Mysuru's long numbering runs. */
+export function doorNumber(seed: number, i = 0) {
+  let h = Math.imul(seed * 31 + i * 7919 + 17, 2654435761) >>> 0
+  h ^= h >>> 15
+  return `#${4 + (h % 2996)}`
+}
+
+/** The door number's plate, flat on a wall. Local +Z is out of the wall. */
+export function DoorNo({ p, r, text }: { p: V3; r?: V3; text: string }) {
+  useFontsReady()
+  const material = useMemo(() => new THREE.MeshStandardMaterial({ map: doorNoTexture(text), roughness: 0.45 }), [text])
+  return <mesh geometry={plane(0.36, 0.21)} material={material} position={p} rotation={r} />
 }
 
 /** Split-AC outdoor unit on a wall bracket. Local +Z = outward from the wall. */

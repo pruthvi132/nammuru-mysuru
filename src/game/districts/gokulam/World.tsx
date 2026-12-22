@@ -45,6 +45,7 @@ import {
   SIDE,
   XROAD,
   XROAD_POST,
+  CORNER_POST,
   sideWallEnd,
 } from './layout'
 
@@ -569,6 +570,16 @@ export function GokulamWorld() {
           t.kind === 'rain' ? <RainTree key={t.seed} p={[t.x, BASE, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} /> : <Gulmohar key={t.seed} p={[t.x, BASE + 0.05, t.z]} s={t.s} seed={t.seed} room={gokulamColliders} />,
         )}
         <Coworks list={coworksIn('gokulam')} />
+        {/* road names on the corner of the avenue and 4th Cross: a blade along each road, readable both ways */}
+        <group position={[CORNER_POST.x, BASE, CORNER_POST.z]}>
+          <Box s={[0.1, 3.1, 0.1]} p={[0, 1.55, 0]} c={C.GRILLE} metal={0.4} rough={0.5} grade={false} />
+          {[0, Math.PI].map((r) => (
+            <Sign key={`a${r}`} p={[0, 2.78, 0]} r={[0, r, 0]} w={2.5} h={0.62} spec={{ title: 'GOKULAM MAIN ROAD', kn: 'ಗೋಕುಲಂ ಮುಖ್ಯ ರಸ್ತೆ', bg: '#2F6B4F', fg: '#FFF6E5' }} frame={C.WALL_WHITE} depth={0.04} />
+          ))}
+          {[Math.PI / 2, -Math.PI / 2].map((r) => (
+            <Sign key={`b${r}`} p={[0, 2.08, 0]} r={[0, r, 0]} w={1.9} h={0.56} spec={{ title: '4TH CROSS', kn: '೪ನೇ ಅಡ್ಡ ರಸ್ತೆ', bg: '#2F6B4F', fg: '#FFF6E5' }} frame={C.WALL_WHITE} depth={0.04} />
+          ))}
+        </group>
         {/* the cross street's sign: Vijayanagar's and Hebbal's co-working, standing in here */}
         <group position={[XROAD_POST.x, BASE, XROAD_POST.z]} rotation={[0, Math.PI / 2, 0]}>
           {[-1, 1].map((sx) => (

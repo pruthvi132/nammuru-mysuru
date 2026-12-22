@@ -223,6 +223,9 @@ for (const c of coworksIn('gokulam')) {
   const [x0, x1, z0, z1] = cwFootprint(c)
   box(x0, x1, z0, z1)
 }
+// the road-name sign on the corner of the avenue and 4th Cross (one post, a blade for each road)
+export const CORNER_POST = { x: -6.5, z: -9.7 }
+box(CORNER_POST.x - 0.15, CORNER_POST.x + 0.15, CORNER_POST.z - 0.15, CORNER_POST.z + 0.15, 0, 3.2)
 // the cross street's sign, on the 4th Cross footpath
 export const XROAD_POST = { x: -6.7, z: -29.6 }
 for (const s of [-1, 1]) box(XROAD_POST.x - 0.15, XROAD_POST.x + 0.15, XROAD_POST.z + s * 1.3 - 0.15, XROAD_POST.z + s * 1.3 + 0.15, 0, 2.6)
