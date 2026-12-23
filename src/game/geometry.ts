@@ -6,6 +6,12 @@ import { isTouch } from './device'
 
 // Cached geometry builders. design.md §6.1: no raw boxes — every box is bevelled.
 
+/**
+ * How round a box's edges are unless it asks otherwise. Real plaster and concrete edges are crisp: a couple of
+ * centimetres at most (it still catches the light). It used to be up to 12 cm, which read as soft toy blocks.
+ */
+const defaultBevel = (smallest: number) => Math.min(smallest * 0.05, 0.022)
+
 const cache = new Map<string, THREE.BufferGeometry>()
 const f = (n: number) => n.toFixed(3)
 
@@ -20,7 +26,7 @@ function cached<T extends THREE.BufferGeometry>(key: string, make: () => T): T {
 
 export function rbox(w: number, h: number, d: number, radius?: number) {
   const m = Math.min(w, h, d)
-  const r = Math.max(0.004, Math.min(radius ?? Math.min(m * 0.12, 0.12), m / 2 - 0.002))
+  const r = Math.max(0.004, Math.min(radius ?? defaultBevel(m), m / 2 - 0.002))
   const seg = m < 0.4 ? 1 : 2
   return cached(`rb|${f(w)}|${f(h)}|${f(d)}|${f(r)}|${seg}`, () => new RoundedBoxGeometry(w, h, d, seg, r))
 }
@@ -33,7 +39,7 @@ export function rbox(w: number, h: number, d: number, radius?: number) {
  */
 export function chamferBox(w: number, h: number, d: number, radius?: number) {
   const m = Math.min(w, h, d)
-  const r = Math.max(0.004, Math.min(radius ?? Math.min(m * 0.12, 0.12), m / 2 - 0.002))
+  const r = Math.max(0.004, Math.min(radius ?? defaultBevel(m), m / 2 - 0.002))
   return cached(`cb|${f(w)}|${f(h)}|${f(d)}|${f(r)}`, () => {
     const H = [w / 2, h / 2, d / 2]
     const pos: number[] = []

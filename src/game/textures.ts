@@ -200,29 +200,121 @@ export function shutterTex() {
   })
 }
 
-/** Simplified window grid for distant blocks — one tile is 2 bays x 2 floors. */
-export function farFacadeTex(wall: string) {
-  return once(`far|${wall}`, () => {
-    const [c, ctx] = canvas(128, 128)
-    ctx.fillStyle = wall
-    ctx.fillRect(0, 0, 128, 128)
-    for (let y = 0; y < 2; y++)
-      for (let x = 0; x < 2; x++) {
-        const px = x * 64 + 18
-        const py = y * 64 + 16
-        ctx.fillStyle = 'rgba(255,255,255,0.35)'
-        ctx.fillRect(px - 4, py - 4, 36, 40)
-        ctx.fillStyle = shade(C.GLASS, 0.05)
-        ctx.fillRect(px, py, 28, 32)
-        ctx.fillStyle = 'rgba(0,0,0,0.12)'
-        ctx.fillRect(px - 8, py - 10, 44, 5)
+/**
+ * The face of a distant block, painted: one tile is 4 bays × 2 floors (12 m × 6.4 m). Window frames and grilles,
+ * curtains, chajjas with their shadow, the odd balcony and AC unit, slim floor bands and rain streaks running down
+ * from them. `glow` is the same tile after dark: about half the rooms lit, warm bulbs or white tubes, the rest black.
+ */
+export function farFacade(wall: string) {
+  const make = () => {
+    const S = 40 // px per metre
+    const W = 12 * S
+    const H = 6.4 * S
+    const [c, g] = canvas(W, H)
+    const [gc, gg] = canvas(W, H)
+    const r = rng(parseInt(wall.slice(1), 16) % 9973)
+    const trim = shade(wall, 0.12)
+    g.fillStyle = wall
+    g.fillRect(0, 0, W, H)
+    gg.fillStyle = '#000'
+    gg.fillRect(0, 0, W, H)
+    // a soft unevenness in the paint
+    blotches(g, W, H, 5, 18, 0.05, 60)
+    const CURT = ['#8E2A3A', '#E2B547', '#9EC3D9', '#C8643C', '#F3EDE1', '#2E8B4E']
+    for (let f = 0; f < 2; f++) {
+      const top = f * 3.2 * S // canvas y grows down: floor 0 is the upper one
+      for (let b = 0; b < 4; b++) {
+        const cx = (b + 0.5) * 3 * S
+        const balcony = r() < 0.22
+        const ww = (balcony ? 1.0 : 1.3) * S
+        const wh = (balcony ? 2.2 : 1.5) * S
+        const wy = top + (balcony ? 0.95 : 0.75) * S
+        const wx = cx - ww / 2
+        // frame, glass with a sky reflection, curtain, grille
+        g.fillStyle = trim
+        g.fillRect(wx - 4, wy - 4, ww + 8, wh + 8)
+        const glass = g.createLinearGradient(wx, wy, wx + ww, wy + wh)
+        glass.addColorStop(0, '#3E5770')
+        glass.addColorStop(0.45, '#2A3A4A')
+        glass.addColorStop(1, '#1E2832')
+        g.fillStyle = glass
+        g.fillRect(wx, wy, ww, wh)
+        const curtain = r() < 0.6 ? CURT[Math.floor(r() * CURT.length)] : null
+        if (curtain) {
+          g.fillStyle = curtain
+          g.globalAlpha = 0.85
+          g.fillRect(wx + (r() < 0.5 ? 0 : ww * 0.55), wy, ww * 0.45, wh)
+          g.globalAlpha = 1
+        }
+        g.fillStyle = trim
+        g.fillRect(cx - 1.5, wy, 3, wh)
+        if (!balcony && r() < 0.5) {
+          g.fillStyle = 'rgba(30,32,38,0.85)'
+          for (let k = 1; k < 6; k++) g.fillRect(wx + (k * ww) / 6 - 1, wy, 2, wh)
+        }
+        // lit or dark at night
+        const lit = r()
+        if (lit < 0.55) {
+          gg.fillStyle = lit < 0.38 ? '#FFC27A' : '#E4EEF0'
+          gg.fillRect(wx, wy, ww, wh)
+          if (curtain) {
+            gg.fillStyle = curtain
+            gg.globalAlpha = 0.7
+            gg.fillRect(wx + (r() < 0.5 ? 0 : ww * 0.55), wy, ww * 0.45, wh)
+            gg.globalAlpha = 1
+          }
+        }
+        // the chajja over it, and its shadow
+        const sy = wy - 10
+        const sh = g.createLinearGradient(0, sy + 6, 0, sy + 26)
+        sh.addColorStop(0, 'rgba(20,15,10,0.35)')
+        sh.addColorStop(1, 'rgba(20,15,10,0)')
+        g.fillStyle = sh
+        g.fillRect(wx - 14, sy + 6, ww + 28, 20)
+        g.fillStyle = trim
+        g.fillRect(wx - 14, sy, ww + 28, 6)
+        // rain streaks from the chajja corners
+        for (const ex of [wx - 12, wx + ww + 10]) {
+          if (r() < 0.6) {
+            const st = g.createLinearGradient(0, sy, 0, sy + 50 + r() * 40)
+            st.addColorStop(0, 'rgba(40,40,36,0.28)')
+            st.addColorStop(1, 'rgba(40,40,36,0)')
+            g.fillStyle = st
+            g.fillRect(ex, sy + 6, 3, 90)
+          }
+        }
+        if (balcony) {
+          // slab, low wall and rail
+          g.fillStyle = trim
+          g.fillRect(cx - 1.4 * S, wy + wh - 0.55 * S, 2.8 * S, 0.55 * S)
+          g.fillStyle = 'rgba(0,0,0,0.25)'
+          g.fillRect(cx - 1.4 * S, wy + wh, 2.8 * S, 5)
+          g.fillStyle = '#3A3D46'
+          g.fillRect(cx - 1.4 * S, wy + wh - 0.95 * S, 2.8 * S, 3)
+          for (let k = 0; k <= 10; k++) g.fillRect(cx - 1.4 * S + (k * 2.8 * S) / 10, wy + wh - 0.95 * S, 2, 0.4 * S)
+        } else if (r() < 0.25) {
+          // an AC unit beside the window
+          g.fillStyle = '#E4DFD6'
+          g.fillRect(wx + ww + 14, wy + wh - 26, 34, 24)
+          g.fillStyle = '#9A958C'
+          g.fillRect(wx + ww + 18, wy + wh - 22, 18, 16)
+        }
       }
-    ctx.fillStyle = 'rgba(0,0,0,0.08)'
-    ctx.fillRect(0, 60, 128, 4)
-    ctx.fillRect(0, 124, 128, 4)
-    return toTex(c)
-  })
+      // the floor band at the foot of this floor, with its shadow and the streaks below it
+      const by = top + 3.2 * S - 6
+      g.fillStyle = trim
+      g.fillRect(0, by, W, 6)
+      g.fillStyle = 'rgba(20,15,10,0.2)'
+      g.fillRect(0, by + 6, W, 3)
+    }
+    return [toTex(c), toTex(gc)] as const
+  }
+  const key = `farv2|${wall}`
+  let pair = farPairs.get(key)
+  if (!pair) farPairs.set(key, (pair = make()))
+  return { map: pair[0], glow: pair[1] }
 }
+const farPairs = new Map<string, readonly [THREE.CanvasTexture, THREE.CanvasTexture]>()
 
 // ---------------------------------------------------------------------------
 // Signboards (Kannada + English, hand-painted)

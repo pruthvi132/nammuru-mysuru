@@ -81,8 +81,8 @@ function windowGlass() {
 
 /** Window placed on a wall surface (local +Z = outward). Frame protrudes so the glass reads as recessed. */
 export function Win({ p, r, w = 1.3, h = 1.5, frame = C.WALL_WHITE, grille = false, shade = true, shadeColor, curtain, door }: WinProps) {
-  const t = 0.13
-  const dp = 0.16
+  const t = 0.09
+  const dp = 0.12
   const bars = grille ? Math.max(2, Math.round(w / 0.3)) : 0
   const glass = useMemo(windowGlass, [])
   return (
@@ -91,13 +91,14 @@ export function Win({ p, r, w = 1.3, h = 1.5, frame = C.WALL_WHITE, grille = fal
       {!door && <Box s={[w + t * 2, t, dp]} p={[0, -h / 2 - t / 2, dp / 2]} c={frame} />}
       <Box s={[t, h, dp]} p={[-w / 2 - t / 2, 0, dp / 2]} c={frame} />
       <Box s={[t, h, dp]} p={[w / 2 + t / 2, 0, dp / 2]} c={frame} />
-      <Box s={[0.07, h, 0.06]} p={[0, 0, 0.04]} c={frame} shadow={false} />
+      <Box s={[0.05, h, 0.05]} p={[0, 0, 0.035]} c={frame} shadow={false} />
       <mesh geometry={plane(w, h)} material={glass} position={[0, 0, 0.012]} receiveShadow />
       {curtain && (
         <mesh geometry={plane(w * 0.42, h * 0.94)} material={mat(curtain, { grade: false })} position={[-w * 0.27, 0, 0.018]} />
       )}
       {!door && <Box s={[w + 0.46, 0.1, 0.3]} p={[0, -h / 2 - t - 0.05, 0.15]} c={frame} />}
-      {shade && <Box s={[w + 0.7, 0.11, 0.6]} p={[0, h / 2 + t + 0.14, 0.3]} c={shadeColor ?? frame} />}
+      {/* the chajja: a thin concrete sunshade */}
+      {shade && <Box s={[w + 0.6, 0.08, 0.55]} p={[0, h / 2 + t + 0.14, 0.275]} c={shadeColor ?? frame} />}
       {Array.from({ length: bars }, (_, i) => (
         <Box
           key={i}
@@ -318,6 +319,48 @@ export function DoorNo({ p, r, text }: { p: V3; r?: V3; text: string }) {
 }
 
 /** Split-AC outdoor unit on a wall bracket. Local +Z = outward from the wall. */
+/** A rainwater pipe down a wall, with its shoe at the bottom. Origin = foot, on the wall surface. */
+export function DownPipe({ p, h }: { p: V3; h: number }) {
+  return (
+    <group position={p}>
+      <Cyl rt={0.055} h={h - 0.3} p={[0, h / 2 + 0.15, 0.1]} c="#5E6168" rough={0.5} />
+      <Cyl rt={0.055} h={0.3} p={[0, 0.2, 0.2]} r={[0.9, 0, 0]} c="#5E6168" rough={0.5} />
+      {[0.25, 0.5, 0.75].map((t) => (
+        <Box key={t} s={[0.14, 0.04, 0.08]} p={[0, h * t, 0.05]} c="#5E6168" rough={0.5} grade={false} shadow={false} />
+      ))}
+    </group>
+  )
+}
+
+/** The electricity meter board beside the front door: a grey box, its two meters behind little windows. */
+export function MeterBox({ p }: { p: V3 }) {
+  return (
+    <group position={p}>
+      <Box s={[0.5, 0.62, 0.16]} p={[0, 0, 0.08]} c="#8E98A3" metal={0.3} rough={0.5} grade={false} />
+      <Box s={[0.16, 0.12, 0.02]} p={[-0.11, 0.12, 0.165]} c="#24262B" rough={0.3} grade={false} shadow={false} />
+      <Box s={[0.16, 0.12, 0.02]} p={[0.11, 0.12, 0.165]} c="#24262B" rough={0.3} grade={false} shadow={false} />
+      <Cyl rt={0.02} h={1.2} p={[0.18, 0.9, 0.06]} c={C.GRILLE} rough={0.5} shadow={false} />
+    </group>
+  )
+}
+
+/** A column stub on the roof with its reinforcing rods left sticking up, waiting for the next floor. */
+export function Rebar({ p }: { p: V3 }) {
+  return (
+    <group position={p}>
+      <Box s={[0.3, 0.55, 0.3]} p={[0, 0.275, 0]} c={C.CONCRETE_AGED} />
+      {[
+        [-0.08, -0.08],
+        [0.08, -0.08],
+        [-0.08, 0.08],
+        [0.08, 0.08],
+      ].map(([x, z], i) => (
+        <Cyl key={i} rt={0.011} h={0.75} p={[x, 0.9, z]} r={[(i % 2 ? 1 : -1) * 0.05, 0, (i < 2 ? 1 : -1) * 0.05]} c="#6B4A35" metal={0.4} rough={0.7} shadow={false} seg={5} />
+      ))}
+    </group>
+  )
+}
+
 export function ACUnit({ p, r }: { p: V3; r?: V3 }) {
   return (
     <group position={p} rotation={r}>

@@ -3,7 +3,7 @@
 import * as THREE from 'three'
 import { useMemo } from 'react'
 import { C } from '@/lib/palette'
-import { BASE, POLE_RUNS } from '../layout'
+import { BASE, FH, FILLERS, POLE_RUNS } from '../layout'
 import { mat, sodiumMat } from '../materials'
 import { Box } from './kit'
 
@@ -65,6 +65,23 @@ function Cables() {
           out.push(new THREE.TubeGeometry(sagCurve(a, b, sag), 20, 0.028, 5, false))
         }
       }
+    }
+    // service wires: each house takes its supply from the nearest pole, a drooping line to a hook under its roof
+    for (const bld of FILLERS) {
+      const H = bld.floors * FH
+      const c = Math.cos(bld.rot)
+      const sn = Math.sin(bld.rot)
+      const lx = bld.w / 2 - 0.6
+      const lz = bld.d / 2 + 0.05
+      const hook = new THREE.Vector3(bld.x + lx * c + lz * sn, BASE + H - 0.5, bld.z - lx * sn + lz * c)
+      let best: THREE.Vector3 | null = null
+      let bestD = 22
+      for (const run of POLE_RUNS)
+        for (const [x, z] of run) {
+          const dd = Math.hypot(x - hook.x, z - hook.z)
+          if (dd < bestD) (bestD = dd), (best = new THREE.Vector3(x, BASE + ARM - 0.25, z))
+        }
+      if (best) out.push(new THREE.TubeGeometry(sagCurve(best, hook, 0.35 + bestD * 0.04), 16, 0.014, 4, false))
     }
     return out
   }, [])

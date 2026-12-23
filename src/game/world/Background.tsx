@@ -2,8 +2,8 @@
 
 import { C } from '@/lib/palette'
 import { rbox } from '../geometry'
-import { mat, texMat } from '../materials'
-import { farFacadeTex, repeated, rng } from '../textures'
+import { farFacadeMat, mat } from '../materials'
+import { farFacade, rng } from '../textures'
 import { RainTree } from './Trees'
 import { Palace } from './mysuru/Palace'
 import { FAR_STREETS, PALACE_COMPOUND } from '../districts/palace/osm'
@@ -103,12 +103,29 @@ function palaceTreeOk(x: number, z: number) {
 }
 
 function FarBlock({ b: [x, z, w, d, h, wall, rot = 0] }: { b: Far }) {
-  const m = texMat(`far|${wall}|${w}|${h}`, () => repeated(farFacadeTex(wall), w / 6, h / 6.4), { rough: 0.9, grade: true })
+  const m = farFacadeMat(wall, w, h, farFacade(wall))
+  const trim = mat(C.WALL_WHITE)
+  const floors = Math.round(h / 3.2)
+  const seed = Math.abs(Math.round(x * 7 + z * 13))
+  const P = 0.9 // parapet height
   return (
     <group position={[x, 0.15, z]} rotation={[0, rot, 0]}>
-      <mesh geometry={rbox(w, h, d, 0.15)} material={m} position={[0, h / 2, 0]} castShadow receiveShadow />
-      <mesh geometry={rbox(w + 0.2, 0.7, d + 0.2, 0.08)} material={mat(C.WALL_WHITE)} position={[0, h + 0.35, 0]} />
-      <mesh geometry={rbox(1.4, 1.4, 1.4, 0.3)} material={mat(C.TANK, { grade: false })} position={[w / 4, h + 1.4, -d / 4]} />
+      <mesh geometry={rbox(w, h, d, 0.02)} material={m} position={[0, h / 2, 0]} castShadow receiveShadow />
+      {/* slim floor bands in relief, catching the light */}
+      {Array.from({ length: floors - 1 }, (_, f) => (
+        <mesh key={f} geometry={rbox(w + 0.1, 0.15, d + 0.1, 0.02)} material={trim} position={[0, (f + 1) * 3.2, 0]} />
+      ))}
+      {/* parapet round the roof, not a slab */}
+      {[1, -1].map((s) => (
+        <mesh key={`pz${s}`} geometry={rbox(w, P, 0.22, 0.02)} material={mat(wall, { grade: false })} position={[0, h + P / 2, (s * (d - 0.22)) / 2]} />
+      ))}
+      {[1, -1].map((s) => (
+        <mesh key={`px${s}`} geometry={rbox(0.22, P, d - 0.44, 0.02)} material={mat(wall, { grade: false })} position={[(s * (w - 0.22)) / 2, h + P / 2, 0]} />
+      ))}
+      {/* roof clutter: the stair-head room, a water tank or two */}
+      <mesh geometry={rbox(2.8, 2.5, 2.8, 0.02)} material={mat(wall, { grade: false })} position={[-w / 4, h + 1.25, d / 4]} castShadow />
+      <mesh geometry={rbox(1.3, 1.4, 1.3, 0.3)} material={mat(C.TANK, { grade: false })} position={[w / 4, h + 0.7, -d / 4]} castShadow />
+      {seed % 2 === 0 && <mesh geometry={rbox(1.3, 1.4, 1.3, 0.3)} material={mat(C.TANK, { grade: false })} position={[w / 4 - 1.8, h + 0.7, -d / 4]} />}
     </group>
   )
 }

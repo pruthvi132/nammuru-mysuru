@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { C } from '@/lib/palette'
 import { SURF_BUMP, SURF_DETAIL, SURF_NOISE, applySurface, surfaceKindOf, type Surface, type SurfaceKind } from './scene/surfaces'
+import { applyInterior, windowRoomOf, type WindowRoom } from './scene/windows'
 
 // Shared, cached materials. Same color + settings => same material instance,
 // which lets StaticMerge collapse the city into a handful of draw calls.
@@ -77,13 +78,12 @@ export function applyGroundGrade(m: THREE.Material) {
 }
 
 let glass: THREE.MeshStandardMaterial | null = null
+/** Window glass with a room behind it (scene/windows.ts): reflects the sky, dim inside by day, dark at night. */
 export function glassMat() {
-  return (glass ??= new THREE.MeshStandardMaterial({
-    color: C.GLASS,
-    roughness: 0.1,
-    metalness: 0.4,
-    envMapIntensity: 1.5,
-  }))
+  if (glass) return glass
+  glass = new THREE.MeshStandardMaterial({ color: C.GLASS, roughness: 0.06, metalness: 0, envMapIntensity: 2 })
+  applyInterior(glass, 'off', lights)
+  return glass
 }
 
 // NIGHT LIGHTS (design.md §7.3: at night only real light sources emit). One shared value, 0 by day,
@@ -111,26 +111,32 @@ export function applyRoomLight(m: THREE.Material, room: Room) {
 }
 
 const rooms = new Map<Room, THREE.MeshStandardMaterial>()
-/** Glass with a room behind it that lights up at night. */
+/** Glass with a room behind it that lights up at night (a warm bulb or a white tube light). */
 export function roomGlassMat(room: Room) {
   let m = rooms.get(room)
   if (!m) {
     m = glassMat().clone()
-    applyRoomLight(m, room)
+    applyInterior(m, room, lights)
     rooms.set(room, m)
   }
   return m
 }
 
+/** A merged material's special shader: weathered surfaces, an opening lit at night, or a window with its room. */
+export type MergeKind = SurfaceKind | Room | `win-${WindowRoom}`
+
 /** Which special shader a material carries, so StaticMerge can give the merged copy the same one. */
-export function surfaceKind(m: THREE.Material): SurfaceKind | Room | null {
+export function surfaceKind(m: THREE.Material): MergeKind | null {
   const k = m.customProgramCacheKey()
+  const w = windowRoomOf(m)
+  if (w) return `win-${w}`
   return k === 'room-warm' ? 'warm' : k === 'room-tube' ? 'tube' : surfaceKindOf(m)
 }
 
 /** The merged copy's shader: surfaces read what each piece is made of from a baked `surf` attribute. */
-export function applySurfaceKind(m: THREE.Material, kind: SurfaceKind | Room | null) {
+export function applySurfaceKind(m: THREE.Material, kind: MergeKind | null) {
   if (kind === 'painted' || kind === 'detail') applySurface(m, { grade: kind === 'painted', attr: true })
+  else if (kind === 'win-off' || kind === 'win-warm' || kind === 'win-tube') applyInterior(m, kind.slice(4) as WindowRoom, lights)
   else if (kind) applyRoomLight(m, kind)
 }
 
@@ -281,6 +287,34 @@ export function texMat(
   if (o.grade) applyGroundGrade(m)
   else if (ground !== 'plain' || o.vary) applyGroundDetail(m, ground, o.kerb)
   texCache.set(key, m)
+  return m
+}
+
+const farCache = new Map<string, THREE.MeshStandardMaterial>()
+/** A distant block's painted face (textures.ts farFacade), weathered, with about half its rooms lit after dark. */
+export function farFacadeMat(wall: string, w: number, h: number, maps: { map: THREE.Texture; glow: THREE.Texture }) {
+  const key = `${wall}|${w}|${h}`
+  let m = farCache.get(key)
+  if (m) return m
+  const rep = (t: THREE.Texture) => {
+    const c = t.clone()
+    c.repeat.set(w / 12, h / 6.4)
+    c.needsUpdate = true
+    return c
+  }
+  m = new THREE.MeshStandardMaterial({ map: rep(maps.map), emissiveMap: rep(maps.glow), emissive: '#FFFFFF', roughness: 0.9 })
+  applySurface(m, {
+    grade: true,
+    kind: 'plaster',
+    key: 'far',
+    also: (shader) => {
+      shader.uniforms.uLights = lights
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform float uLights;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= uLights * 0.9;')
+    },
+  })
+  farCache.set(key, m)
   return m
 }
 

@@ -118,12 +118,16 @@ float surfRust = 0.0;
   float salt = ( smoothstep( tide - 0.05, tide - 0.01, P.y ) - smoothstep( tide - 0.01, tide + 0.03, P.y ) );
   col = mix( col, col * vec3( 0.8, 0.77, 0.72 ), below * damp * 0.6 );
   col = mix( col, col * 1.08 + 0.02, salt * damp * 0.7 );
-  // rain streaks: a few walls black with them, most only faintly
+  // rain streaks: thin dark runs down from each ledge (the floor bands, every 3.2 m), fading as they go down;
+  // a few walls are black with them, most only faintly
   float streaky = smoothstep( 0.35, 0.8, sNoise( suv * vec2( 0.06, 0.04 ) + n.xz * 3.0 + 19.0 ) );
-  float s1 = sNoise( vec2( suv.x * 2.7, suv.y * 0.16 ) );
-  float s2 = sNoise( vec2( suv.x * 7.3 + 4.0, suv.y * 0.3 + 1.0 ) );
-  float streak = smoothstep( 0.46, 0.86, s1 * 0.65 + s2 * 0.35 ) * vert * ( 0.25 + 0.75 * streaky ) * porous;
-  col = mix( col, col * vec3( 0.56, 0.58, 0.54 ), streak * 0.65 );
+  float ledge = fract( ( P.y - 0.15 ) / 3.2 );
+  float run = ledge * ledge;
+  float s1 = sNoise( vec2( suv.x * 6.5, suv.y * 0.35 ) );
+  float s2 = sNoise( vec2( suv.x * 15.0 + 4.0, suv.y * 0.6 + 1.0 ) );
+  float lines = smoothstep( 0.62, 0.9, s1 * 0.6 + s2 * 0.4 );
+  float streak = lines * run * vert * ( 0.3 + 0.7 * streaky ) * porous;
+  col = mix( col, col * vec3( 0.58, 0.6, 0.56 ), streak * 0.7 );
 #endif
 
   // the surface itself, only where a pixel is small enough to show it (and not at all on slow phones)
@@ -259,10 +263,14 @@ normal = surfBump( - vViewPosition, normal, vec2( dFdx( surfH ), dFdy( surfH ) )
  * Give a material its weathered surface. `kind` is the surface (uniform), or, with `attr`, read per vertex from a
  * baked `surf` attribute (StaticMerge: many surfaces in one draw). `grade` adds the street weathering.
  */
-export function applySurface(m: THREE.Material, o: { grade: boolean; kind?: Surface; attr?: boolean }) {
+export function applySurface(
+  m: THREE.Material,
+  o: { grade: boolean; kind?: Surface; attr?: boolean; also?: (shader: THREE.WebGLProgramParametersWithUniforms) => void; key?: string },
+) {
   const id = SURFACE_ID[o.kind ?? 'plaster']
   m.userData.surf = id
   m.onBeforeCompile = (shader) => {
+    o.also?.(shader)
     shader.uniforms.uSurfDetail = SURF_DETAIL
     if (!o.attr) shader.uniforms.uSurf = { value: id }
     const defs = `${o.attr ? '#define SURF_ATTR\n' : ''}${o.grade ? '#define PAINT_GRADE\n' : ''}`
@@ -280,7 +288,7 @@ export function applySurface(m: THREE.Material, o: { grade: boolean; kind?: Surf
         .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${FRAG_METAL}`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${FRAG_NORMAL}`)
   }
-  m.customProgramCacheKey = () => `surf-${o.grade ? 'g' : 'd'}${o.attr ? '-a' : ''}`
+  m.customProgramCacheKey = () => `surf-${o.grade ? 'g' : 'd'}${o.attr ? '-a' : ''}${o.key ? `-${o.key}` : ''}`
 }
 
 /** 'painted' (built forms, weathered at the foot) or 'detail' (everything else made with mat()). */
