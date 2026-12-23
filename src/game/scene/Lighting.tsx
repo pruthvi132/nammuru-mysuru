@@ -10,6 +10,8 @@ import { flag, quality, showQualityDebug, useDebugToggles, useQuality } from '..
 import { daylight, tickDaylight, useClock } from './time'
 import { lights } from '../materials'
 import { lightsOn } from './daylight'
+import { haze } from './atmosphere'
+import { SURF_DETAIL } from './surfaces'
 
 const SHADOWS = flag('shadows') // diagnostics: 'off' | 'static'
 
@@ -30,6 +32,7 @@ const _z = new THREE.Vector3()
 const sunAxes = () => _m.lookAt(SUN_DIR, _zero, _up).extractBasis(LIGHT_X, LIGHT_Y, _z)
 sunAxes()
 const _center = new THREE.Vector3()
+const _glow = new THREE.Color()
 
 export function Lighting() {
   const sun = useRef<THREE.DirectionalLight>(null!)
@@ -37,6 +40,8 @@ export function Lighting() {
   const rim = useRef<THREE.DirectionalLight>(null!)
   const dbgShadows = useDebugToggles((s) => s.shadows)
   const lite = useQuality((s) => s.lite)
+  // slow phones skip the fine surface detail (the cracks, grain and joints)
+  SURF_DETAIL.value = lite ? 0 : 1
   const scene = useThree((s) => s.scene)
   // the reflections are baked once; rebake every 10 minutes of the clock
   const envKey = useClock((s) => Math.floor(s.hour * 6))
@@ -80,6 +85,9 @@ export function Lighting() {
       lights.value = lightsOn(l.night)
       if (scene.fog) scene.fog.color.set(l.fog)
       if (scene.background instanceof THREE.Color) scene.background.set(l.fog)
+      // the air: how thick, and how it glows toward the sun (atmosphere.ts)
+      _glow.set(l.sun)
+      haze.set([SUN_DIR.x, SUN_DIR.y, SUN_DIR.z, l.hazeD, _glow.r, _glow.g, _glow.b, l.hazeGlow], 0)
     }
     const playing = SHADOWS !== 'static' && useGame.getState().phase !== 'intro' && player.pos
     const want = playing ? 34 : 62

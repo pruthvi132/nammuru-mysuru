@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { useMemo } from 'react'
 import { C } from '@/lib/palette'
 import { BASE, FH } from '../../layout'
-import { glassMat, roomGlassMat } from '../../materials'
+import { glassMat, roomGlassMat, signMat } from '../../materials'
 import { plane } from '../../geometry'
 import { logoTexture, signTexture, useFontsReady } from '../../textures'
 import { ACUnit, Box, Parapet, Sign, Tank, Win } from '../kit'
@@ -37,7 +37,7 @@ function RoofBoard({ c, H }: { c: Cowork; H: number }) {
     const map = c.logo
       ? logoTexture(c.logo, c.name, bw, bh)
       : signTexture({ title: c.name.toUpperCase(), sub: 'CO-WORKING', bg: c.board!.bg, fg: c.board!.fg }, bw, bh)
-    return new THREE.MeshStandardMaterial({ map, roughness: 0.6 })
+    return signMat(map, 0.6)
   }, [c, bw, bh])
   const lift = 1.15
   const y = H + lift + bh / 2

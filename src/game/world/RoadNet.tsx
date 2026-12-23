@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { C } from '@/lib/palette'
 import { BASE } from '../layout'
-import { mat, texMat } from '../materials'
+import { groundMat, mat, texMat, type KerbMask } from '../materials'
 import { asphaltTex, grassTex, paverTex, repeated } from '../textures'
 import { footpathPieces, onFootpath, REACH, type Piece } from '../districts/palace/ground'
 import { PALACE_COMPOUND } from '../districts/palace/osm'
@@ -40,6 +40,43 @@ function kerbTexture() {
   return t
 }
 
+/**
+ * Where the kerbs are, for the road's wear: the footpath drawn white on black, then blurred (shrunk and grown back),
+ * so it fades out over the first few metres of carriageway. Dust and sand gather there; oil and polish in the middle.
+ */
+let kerbs: KerbMask | null = null
+function kerbMask(): KerbMask {
+  if (kerbs) return kerbs
+  const S = 512
+  const c = document.createElement('canvas')
+  c.width = c.height = S
+  const g = c.getContext('2d')!
+  g.fillStyle = '#000'
+  g.fillRect(0, 0, S, S)
+  const px = (v: number) => ((v + REACH) / (REACH * 2)) * S
+  g.fillStyle = '#fff'
+  g.beginPath()
+  for (const p of footpathPieces())
+    for (const ring of [p.outer, ...p.holes])
+      ring.forEach(([x, z], i) => (i ? g.lineTo(px(x), px(z)) : g.moveTo(px(x), px(z))))
+  g.fill('evenodd')
+  // blur: down to 96 px (≈2.75 m a pixel) and back up, smoothed both ways
+  const small = document.createElement('canvas')
+  small.width = small.height = 96
+  const sg = small.getContext('2d')!
+  sg.imageSmoothingQuality = 'high'
+  sg.drawImage(c, 0, 0, 96, 96)
+  const out = document.createElement('canvas')
+  out.width = out.height = 256
+  const og = out.getContext('2d')!
+  og.imageSmoothingQuality = 'high'
+  og.drawImage(small, 0, 0, 256, 256)
+  const tex = new THREE.CanvasTexture(out)
+  tex.flipY = false
+  tex.colorSpace = THREE.NoColorSpace
+  return (kerbs = { tex, box: new THREE.Vector4(-REACH, -REACH, REACH * 2, REACH * 2) })
+}
+
 function Footpath() {
   const geo = useMemo(() => {
     const g = new THREE.ExtrudeGeometry(footpathPieces().map(shapeOf), { depth: BASE, bevelEnabled: false, curveSegments: 1 })
@@ -47,8 +84,8 @@ function Footpath() {
     return g
   }, [])
   const mats = useMemo(() => {
-    const top = texMat('rn-pavers', () => repeated(paverTex(), 1, 1), { rough: 0.9 })
-    const side = new THREE.MeshStandardMaterial({ map: kerbTexture(), roughness: 0.75 })
+    const top = texMat('rn-pavers', () => repeated(paverTex(), 1, 1), { rough: 0.9, ground: 'paver' })
+    const side = groundMat(kerbTexture(), 'kerb', 0.75)
     return [top, side]
   }, [])
   useLayoutEffect(() => () => geo.dispose(), [geo])
@@ -142,9 +179,9 @@ function Markings() {
 }
 
 export function RoadNet() {
-  const asphalt = texMat('rn-asphalt', () => repeated(asphaltTex(), (REACH * 2) / 10, (REACH * 2) / 10), { rough: 0.92, vary: true })
+  const asphalt = texMat('rn-asphalt', () => repeated(asphaltTex(), (REACH * 2) / 10, (REACH * 2) / 10), { rough: 0.84, ground: 'asphalt', kerb: kerbMask() })
   const grass = texMat('rn-grass', () => repeated(grassTex(), 0.25, 0.25), { rough: 0.95 })
-  const kota = mat(C.KOTA, { rough: 0.8, grade: false })
+  const kota = mat(C.KOTA, { rough: 0.8, grade: false, surface: 'stone' })
   const gateWalk: [number, number][] = [
     [GATE_WALK.x - GATE_WALK.hw, GATE_WALK.z0],
     [GATE_WALK.x + GATE_WALK.hw, GATE_WALK.z0],

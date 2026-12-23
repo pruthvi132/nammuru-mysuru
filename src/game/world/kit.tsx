@@ -3,7 +3,7 @@
 import * as THREE from 'three'
 import { useMemo } from 'react'
 import { C } from '@/lib/palette'
-import { glassMat, leafMat, mat, roomGlassMat, texMat } from '../materials'
+import { glassMat, leafMat, mat, roomGlassMat, signMat, texMat } from '../materials'
 import { canopyGeo, chamferBox, cyl, plane, rbox } from '../geometry'
 import { isTouch } from '../device'
 import { doorNoTexture, rng, shutterTex, signTexture, stripeTex, useFontsReady, repeated, type SignSpec } from '../textures'
@@ -250,7 +250,7 @@ type SignProps = { p: V3; r?: V3; w: number; h: number; spec: SignSpec; frame?: 
 export function Sign({ p, r, w, h, spec, frame = C.GRILLE, depth = 0.12 }: SignProps) {
   useFontsReady()
   const material = useMemo(
-    () => new THREE.MeshStandardMaterial({ map: signTexture(spec, w, h), roughness: 0.72 }),
+    () => signMat(signTexture(spec, w, h), 0.72),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [spec.title, spec.kn, spec.sub, spec.bg, spec.fg, spec.logo?.src, w, h],
   )

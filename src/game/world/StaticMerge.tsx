@@ -26,6 +26,19 @@ function surfaceKey(m: THREE.Material): string | null {
   // painted walls and lit-room glass keep their shader on the merged copy
   return `surface|${s.roughness}|${s.metalness}|${s.envMapIntensity}|${s.side}|${s.flatShading}|${surfaceKind(s)}`
 }
+/** Per vertex: [surface id, bevel] (materials.ts / surfaces.ts). Only rounded boxes have bevels. */
+function surfaceAttr(geo: THREE.BufferGeometry, m: THREE.Material) {
+  const n = geo.getAttribute('normal')
+  const count = geo.getAttribute('position').count
+  const arr = new Float32Array(count * 2)
+  const id = (m.userData.surf as number | undefined) ?? 0
+  const bevelled = geo.type === 'RoundedBoxGeometry' && n
+  for (let i = 0; i < count; i++) {
+    arr[i * 2] = id
+    arr[i * 2 + 1] = bevelled ? 1 - Math.max(Math.abs(n.getX(i)), Math.abs(n.getY(i)), Math.abs(n.getZ(i))) : 0
+  }
+  return new THREE.BufferAttribute(arr, 2)
+}
 const surfaces = new Map<string, THREE.MeshStandardMaterial>()
 function surfaceMaterial(key: string, like: THREE.MeshStandardMaterial) {
   let m = surfaces.get(key)
@@ -82,7 +95,12 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       // plain copy: RoundedBoxGeometry.clone() first builds a whole default rounded box
       // (~0.2 ms each × 11k pieces = seconds of frozen screen on every district swap)
       const geo = new THREE.BufferGeometry().copy(m.geometry)
+      // what this piece is made of, and how near each vertex is to a bevelled edge (read in the piece's own frame,
+      // before it's moved into the city: merged, every normal is in world space and a turned wall would look "bevelled")
+      const sk = surfaceKind(m.material)
+      const surf = surface && (sk === 'painted' || sk === 'detail') ? surfaceAttr(m.geometry, m.material) : null
       geo.applyMatrix4(tmp.multiplyMatrices(inv, m.matrixWorld))
+      if (surf) geo.setAttribute('surf', surf)
       if (surface) {
         // bake this piece's paint colour into its vertices (linear, like material.color)
         const col = (m.material as THREE.MeshStandardMaterial).color
@@ -106,7 +124,8 @@ export function StaticMerge({ children }: { children: ReactNode }) {
     const out: THREE.Mesh[] = []
     for (const g of groups.values()) {
       const hasColor = g.geos.every((x) => x.getAttribute('color'))
-      const keep = new Set(['position', 'normal', 'uv', ...(hasColor ? ['color'] : [])])
+      const hasSurf = g.geos.every((x) => x.getAttribute('surf'))
+      const keep = new Set(['position', 'normal', 'uv', ...(hasColor ? ['color'] : []), ...(hasSurf ? ['surf'] : [])])
       let geos = g.geos.map((x) => {
         for (const name of Object.keys(x.attributes)) if (!keep.has(name)) x.deleteAttribute(name)
         if (!x.getAttribute('uv')) x.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(x.getAttribute('position').count * 2), 2))

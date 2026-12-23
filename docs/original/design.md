@@ -123,6 +123,13 @@ Humans, robots, superheroes and aliens all use the same proportions, the same ma
 
 # 5. MATERIALS
 
+> **Update, Dec 2026: grounded, more realistic.** The city keeps its shapes and palette, but surfaces now show what
+> they're made of and how Mysuru weather has worn them: plaster grain and worn paint, granite courses, Mangalore tile
+> rows, wood grain, chipped and rusting steel, cracked and patched asphalt with dust along the kerbs, rain streaks,
+> splash-back and rising damp. All of it is procedural, in world space (`src/game/scene/surfaces.ts`, the ground part
+> in `materials.ts`): still no photo textures, and nothing to download. The light got the same treatment (§7):
+> real haze, sun shafts at golden hour, and street lamps that light the street.
+
 - Use **stylized PBR**: `MeshStandardMaterial` / `MeshPhysicalMaterial`, roughness mostly 0.6–0.9, metalness only on actual metal.
 - Use flat color with soft vertex or gradient variation, not photo textures.
 - Allowed texture detail: subtle hand-painted grime at wall bases, soft gradients from dark at the bottom to light at the top on tall surfaces, and painted signage.
@@ -200,6 +207,11 @@ Build this beautifully before adding anything else.
 Morning, Afternoon, Golden Hour, Sunset, Night and Rain. Each preset is a complete set of colors and intensities for sun, sky, fog and grade. At night, only real light sources (signs, streetlights, windows) emit light.
 
 ## 7.4 Rules
+
+> **Update, Dec 2026.** The air is a height haze that glows toward the sun (`src/game/scene/atmosphere.ts`), so far
+> streets turn warm and hazy at golden hour and misty at dawn; computers also get sun shafts when the sun is low. At
+> night the nearest street lamps (sodium orange on the main roads, warm bulbs in shops) light the road, walls, trees
+> and people through the normal lighting maths; shop boards glow. Contrast between sun and shade is a little stronger.
 
 - Shadows are never pure black.
 - Characters get a subtle rim or back light so they separate from the background.

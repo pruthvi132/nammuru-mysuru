@@ -6,6 +6,7 @@ import { useFrame } from '@react-three/fiber'
 import { canopyGeo } from '../geometry'
 import { SUN_DIR } from './Lighting'
 import { daylight } from './time'
+import { haze } from './atmosphere'
 
 /** Painted gradient sky with a soft sun glow (the moon and a few stars at night), on the city's clock. */
 export function SkyDome() {
@@ -22,6 +23,8 @@ export function SkyDome() {
           sunDir: { value: SUN_DIR },
           sunColor: { value: new THREE.Color(daylight.look.glow) },
           night: { value: daylight.look.night },
+          // the haze's glow toward the sun (atmosphere.ts), so far streets melt into the sky behind them
+          sunHaze: { value: new THREE.Vector4() },
         },
         vertexShader: /* glsl */ `
           varying vec3 vDir;
@@ -35,6 +38,7 @@ export function SkyDome() {
           uniform vec3 sunDir;
           uniform vec3 sunColor;
           uniform float night;
+          uniform vec4 sunHaze;
           varying vec3 vDir;
           float starHash(vec3 p) {
             p = fract(p * 0.3183099 + 0.1);
@@ -54,6 +58,9 @@ export function SkyDome() {
             float star = step(0.9965, starHash(cell)) * smoothstep(0.08, 0.45, d.y);
             col += vec3(0.85, 0.9, 1.0) * star * smoothstep(0.7, 1.0, night) * 0.55;
             if (d.y < 0.0) col = horizon * 0.96;
+            // the same warm haze the streets fade into, low around the sun
+            float hb = 1.0 - smoothstep(0.0, 0.28, h);
+            col += sunHaze.rgb * sunHaze.w * (pow(s, 6.0) * 0.8 + pow(s, 40.0) * 0.6) * hb;
             gl_FragColor = vec4(col, 1.0);
             #include <colorspace_fragment>
           }`,
@@ -68,6 +75,7 @@ export function SkyDome() {
     material.uniforms.horizon.value.set(l.horizon)
     material.uniforms.sunColor.value.set(l.glow)
     material.uniforms.night.value = l.night
+    material.uniforms.sunHaze.value.set(haze[4], haze[5], haze[6], haze[7])
   })
   return (
     <mesh material={material} renderOrder={-1} frustumCulled={false}>

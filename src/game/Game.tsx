@@ -2,9 +2,11 @@
 
 import './districts' // registers every built district (must load first)
 import * as THREE from 'three'
+import './scene/atmosphere' // the city's haze and street-lamp light, patched into three.js before anything compiles
 import { Suspense, useEffect } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { Lighting } from './scene/Lighting'
+import { CityLamps } from './scene/CityLamps'
 import { daylight } from './scene/time'
 import { Clouds, SkyDome } from './scene/Sky'
 import { Effects } from './scene/Effects'
@@ -96,6 +98,7 @@ export default function Game() {
           <SkyDome />
           <Clouds />
           <Lighting />
+          <CityLamps />
           <DistrictWorld />
           <PortalController />
           <Player />

@@ -26,15 +26,19 @@ export type Look = {
   envI: number
   /** 0 day … 1 night: street lamps, lit windows, stars */
   night: number
+  /** how thick the air is (haze per metre at street level): clearest at noon, misty at dawn, dusty at dusk */
+  hazeD: number
+  /** how strongly the haze glows toward the sun (backlit streets at golden hour) */
+  hazeGlow: number
 }
 
 const DAY: Look = {
   sunDir: [-0.55, 0.78, 0.42],
   sun: '#FFD9A0',
-  sunI: 3.1,
+  sunI: 3.3,
   sky: '#A9CFF0',
   ground: '#C9A27A',
-  hemiI: 1.15,
+  hemiI: 0.95,
   rim: '#B8CFF2',
   rimI: 0.55,
   skyTop: '#5FA8E0',
@@ -45,15 +49,17 @@ const DAY: Look = {
   clouds: '#FFFFFF',
   envI: 0.6,
   night: 0,
+  hazeD: 0.0016,
+  hazeGlow: 0.35,
 }
 
 const MORNING: Look = {
   sunDir: [0.62, 0.5, 0.6],
   sun: '#FFE2B8',
-  sunI: 2.6,
+  sunI: 2.9,
   sky: '#BCD6EE',
   ground: '#D6B288',
-  hemiI: 1.05,
+  hemiI: 0.9,
   rim: '#C6D8F2',
   rimI: 0.5,
   skyTop: '#78B3E2',
@@ -64,15 +70,17 @@ const MORNING: Look = {
   clouds: '#FFF6EC',
   envI: 0.55,
   night: 0,
+  hazeD: 0.003,
+  hazeGlow: 0.75,
 }
 
 const GOLDEN: Look = {
-  sunDir: [-0.82, 0.3, 0.5],
-  sun: '#FFB46B',
-  sunI: 2.8,
-  sky: '#EBD3B4',
+  sunDir: [-0.82, 0.22, 0.5],
+  sun: '#FFA95E',
+  sunI: 3.4,
+  sky: '#B9C3D6',
   ground: '#C98F64',
-  hemiI: 1.25,
+  hemiI: 0.85,
   rim: '#9FB8E0',
   rimI: 0.6,
   skyTop: '#6A9ED4',
@@ -83,6 +91,8 @@ const GOLDEN: Look = {
   clouds: '#FFDDB4',
   envI: 0.65,
   night: 0,
+  hazeD: 0.0026,
+  hazeGlow: 1.0,
 }
 
 const DUSK: Look = {
@@ -91,7 +101,7 @@ const DUSK: Look = {
   sunI: 1.5,
   sky: '#ABAEBF',
   ground: '#9A7C68',
-  hemiI: 1.35,
+  hemiI: 1.1,
   rim: '#9AB0DA',
   rimI: 0.55,
   skyTop: '#3F5F94',
@@ -102,6 +112,8 @@ const DUSK: Look = {
   clouds: '#F0B592',
   envI: 0.55,
   night: 0.6,
+  hazeD: 0.0024,
+  hazeGlow: 0.85,
 }
 
 // A real city night, not a blue filter: a dark slate sky with the city's warm amber glow low on the
@@ -110,10 +122,10 @@ const DUSK: Look = {
 const NIGHT: Look = {
   sunDir: [0.35, 0.8, 0.5],
   sun: '#BDC1C9',
-  sunI: 1.0,
+  sunI: 0.75,
   sky: '#7D828D',
   ground: '#6B5C4F',
-  hemiI: 2.0,
+  hemiI: 1.45,
   rim: '#A7AEBC',
   rimI: 0.75,
   skyTop: '#131924',
@@ -124,6 +136,8 @@ const NIGHT: Look = {
   clouds: '#423B3A',
   envI: 0.45,
   night: 1,
+  hazeD: 0.0022,
+  hazeGlow: 0.12,
 }
 
 const DAWN: Look = {
@@ -132,7 +146,7 @@ const DAWN: Look = {
   sunI: 1.3,
   sky: '#A9B3C9',
   ground: '#8E7A6E',
-  hemiI: 1.3,
+  hemiI: 1.1,
   rim: '#A9BEE2',
   rimI: 0.5,
   skyTop: '#4B70A4',
@@ -143,6 +157,8 @@ const DAWN: Look = {
   clouds: '#F4C8B0',
   envI: 0.55,
   night: 0.6,
+  hazeD: 0.0032,
+  hazeGlow: 0.8,
 }
 
 /** [hour, look]. Mysuru: sunrise ~6:10, sunset ~18:15, all year round within half an hour. */
